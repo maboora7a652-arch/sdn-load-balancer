@@ -274,3 +274,9 @@
 - Files: WORK_START_PROMPT_AR.md وHANDOFF.md وPLAN.md وWORK_LOG.md.
 - Checked: مسارات الكود والنتائج المرجعية، حالات SDN_TOPOLOGY وأعداد الاكتشاف الثابتة، أخطاء المعايرة وصياغة البرومبت. Not checked: حالة Ubuntu الفعلية أو إعادة إنتاج التوقف أو كنترولر عام.
 - Decisions from Fouad: المراجعة على نسخة منفصلة؛ النسخة الشغالة لا تُمس. Next step: تسليم البرومبت وملفات المشروع إلى AI على Ubuntu. Last commit before item: c28b12a. لا push في هذا البند.
+
+### 2026-12-07 | Codex | تجميع ملفات تسليم AI للشير
+- Done: تجميع البرومبت وملفات الحالة والتكليف والدليل العربي والسجلات التاريخية في ubuntu/ai-handoff. تضمين المجلد اختياريًا في أدوات التثبيت والتحديث الحالية.
+- Files: ubuntu/ai-handoff وinstall_local.py وupdate_local.py وexperiments/check_sync.py وملفات الحالة.
+- Checked: إعداد VirtualBox يربط sdn_transfer بمجلد المشروع؛ obunto تعمل وGuest Additions7.2.22. Not checked: mount داخل Ubuntu أو وجود نسخة محلية من حزمة التسليم في Home. لا تحكم بالواجهة أو تشغيل أو تغيير للشبكة.
+- Decisions from Fouad: تجميع ملفات استلام AI ونقلها إلى Ubuntu دون المساس بالأصل. Next step: نسخ مجلد التسليم من الشير إلى مجلد Home جديد وفتحه للـAI. Last commit before item: 270deaa. لا push.

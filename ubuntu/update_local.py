@@ -86,7 +86,7 @@ def main():
     for name in ("requirements.txt", "setup.sh", "install_local.py", "update_local.py"):
         if (source / name).is_file():
             mapping.append((source / name, project / name, False))
-    for folder in ("vm-source", "experiments", "dashboard", "c1"):
+    for folder in ("vm-source", "experiments", "dashboard", "c1", "ai-handoff"):
         root = source / folder
         if not root.is_dir():
             continue

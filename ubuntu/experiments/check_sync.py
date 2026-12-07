@@ -20,6 +20,9 @@ class SyncChecks(unittest.TestCase):
                          "dashboard/serve.py", "experiments/grid_demo.py", "c1/first_controller.py"):
                 self.assertEqual((target / name).read_bytes(), (ROOT / name).read_bytes())
             self.assertFalse((target / "ubuntu").exists())
+            if (ROOT / "ai-handoff").is_dir():
+                self.assertEqual((target / "ai-handoff/README.md").read_bytes(),
+                                 (ROOT / "ai-handoff/README.md").read_bytes())
 
     def test_install_refuses_to_replace_an_existing_project(self):
         with tempfile.TemporaryDirectory() as folder:

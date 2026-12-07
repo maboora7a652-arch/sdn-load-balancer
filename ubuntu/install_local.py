@@ -19,6 +19,8 @@ def install_project(source, target):
         for name in ("vm-source", "experiments", "dashboard", "c1"):
             shutil.copytree(source / name, folder / name,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".venv", ".git"))
+        if (source / "ai-handoff").is_dir():
+            shutil.copytree(source / "ai-handoff", folder / "ai-handoff")
         for name in ("run.sh", "setup.sh", "requirements.txt", "README.md", "install_local.py", "update_local.py"):
             shutil.copyfile(source / name, folder / name)
         folder.rename(target)
