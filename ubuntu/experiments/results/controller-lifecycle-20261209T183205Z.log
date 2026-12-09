@@ -1,0 +1,498 @@
+/home/fouad/sdn-lab/.venv/lib/python3.10/site-packages/os_ken/lib/hub.py:160: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app /home/fouad/sdn-project/vm-source/rest_api_controller.py
+loading app os_ken.controller.ofp_handler
+loading app os_ken.topology.switches
+loading app os_ken.controller.ofp_handler
+instantiating app /home/fouad/sdn-project/vm-source/rest_api_controller.py of HostDiscoveryController
+Discovery uses a monotonic clock; LLDP timeout: 10.0s; send guard: 0.01s
+LLDP wait is bounded while ports are present
+instantiating app os_ken.controller.ofp_handler of OFPHandler
+instantiating app os_ken.topology.switches of Switches
+C5 REST API started at http://127.0.0.1:8080
+TOPOLOGY_CHANGE mono=10191.607373392 generation=1 revision=1 switches=1 links=0
+Datapath registered: S1
+Table-miss rule installed on S1
+TOPOLOGY_CHANGE mono=10191.615382489 generation=1 revision=2 switches=2 links=0
+Datapath registered: S2
+Table-miss rule installed on S2
+TOPOLOGY_CHANGE mono=10191.621018272 generation=1 revision=3 switches=2 links=0
+Switch S1 discovered
+TOPOLOGY_CHANGE mono=10191.626702478 generation=1 revision=4 switches=2 links=0
+Switch S2 discovered
+TOPOLOGY_CHANGE mono=10191.626914682 generation=1 revision=5 switches=3 links=0
+Datapath registered: S3
+Table-miss rule installed on S3
+TOPOLOGY_CHANGE mono=10191.627244631 generation=1 revision=6 switches=4 links=0
+Datapath registered: S5
+Table-miss rule installed on S5
+TOPOLOGY_CHANGE mono=10191.627376528 generation=1 revision=7 switches=5 links=0
+Datapath registered: S4
+Table-miss rule installed on S4
+TOPOLOGY_CHANGE mono=10191.636439437 generation=1 revision=8 switches=5 links=1
+Link: S1(port 1) <--> S2(port 1)
+TOPOLOGY_CHANGE mono=10191.637386934 generation=1 revision=9 switches=5 links=1
+Switch S4 discovered
+TOPOLOGY_CHANGE mono=10191.637571826 generation=1 revision=10 switches=5 links=1
+Switch S5 discovered
+TOPOLOGY_CHANGE mono=10191.642665149 generation=1 revision=11 switches=5 links=1
+Switch S3 discovered
+TOPOLOGY_CHANGE mono=10191.643208041 generation=1 revision=12 switches=5 links=2
+Link: S2(port 3) <--> S5(port 2)
+TOPOLOGY_CHANGE mono=10191.644972511 generation=1 revision=13 switches=5 links=3
+Link: S5(port 3) <--> S4(port 1)
+TOPOLOGY_CHANGE mono=10191.645940877 generation=1 revision=14 switches=5 links=4
+Link: S2(port 2) <--> S3(port 1)
+TOPOLOGY_CHANGE mono=10191.660369869 generation=1 revision=15 switches=6 links=4
+Datapath registered: S6
+Table-miss rule installed on S6
+TOPOLOGY_CHANGE mono=10191.662230472 generation=1 revision=16 switches=6 links=4
+Switch S6 discovered
+TOPOLOGY_CHANGE mono=10191.665446851 generation=1 revision=17 switches=6 links=5
+Link: S6(port 1) <--> S3(port 2)
+TOPOLOGY_CHANGE mono=10191.673589975 generation=1 revision=18 switches=6 links=6
+Link: S4(port 2) <--> S1(port 2)
+TOPOLOGY_CHANGE mono=10191.686894449 generation=1 revision=19 switches=6 links=7
+Link: S6(port 2) <--> S5(port 1)
+Host discovered: MAC=00:00:00:00:00:01, Switch=S1, Port=3
+ARP learned: 10.0.0.1 --> 00:00:00:00:00:01
+ARP pending: 10.0.0.6 requested by 10.0.0.1
+ARP Probe: Who has 10.0.0.6? S1 ports [3]
+ARP Probe: Who has 10.0.0.6? S2 ports [4]
+ARP Probe: Who has 10.0.0.6? S4 ports [3]
+ARP Probe: Who has 10.0.0.6? S5 ports [4]
+ARP Probe: Who has 10.0.0.6? S3 ports [3]
+ARP Probe: Who has 10.0.0.6? S6 ports [3]
+Host discovered: MAC=00:00:00:00:00:06, Switch=S6, Port=3
+ARP learned: 10.0.0.6 --> 00:00:00:00:00:06
+Flow installed on S1: Port 3 -> Port 1
+Flow installed on S2: Port 1 -> Port 2
+Flow installed on S3: Port 1 -> Port 2
+Flow installed on S6: Port 1 -> Port 3
+Flow installed on S6: Port 3 -> Port 1
+Flow installed on S3: Port 2 -> Port 1
+Flow installed on S2: Port 2 -> Port 1
+Flow installed on S1: Port 1 -> Port 3
+Dynamic route installed: S1 -> S2 -> S3 -> S6
+Pending ARP resolved: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+TOPOLOGY_CHANGE mono=10195.723617973 generation=1 revision=20 switches=5 links=5
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10195.727486697 generation=1 revision=21 switches=4 links=4
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10195.728091417 generation=1 revision=22 switches=3 links=2
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10195.728268914 generation=1 revision=23 switches=2 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10195.728398768 generation=1 revision=24 switches=1 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10195.728498320 generation=1 revision=25 switches=0 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Network disconnected; controller is waiting for a new topology
+TOPOLOGY_CHANGE mono=10195.740339579 generation=2 revision=26 switches=1 links=0
+Datapath registered: S17
+Table-miss rule installed on S17
+TOPOLOGY_CHANGE mono=10195.742005603 generation=2 revision=27 switches=1 links=0
+Switch S17 discovered
+TOPOLOGY_CHANGE mono=10195.747223185 generation=2 revision=28 switches=2 links=0
+Datapath registered: S18
+Table-miss rule installed on S18
+TOPOLOGY_CHANGE mono=10195.747531913 generation=2 revision=29 switches=3 links=0
+Datapath registered: S20
+Table-miss rule installed on S20
+TOPOLOGY_CHANGE mono=10195.747715348 generation=2 revision=30 switches=4 links=0
+Datapath registered: S9
+Table-miss rule installed on S9
+TOPOLOGY_CHANGE mono=10195.747837100 generation=2 revision=31 switches=5 links=0
+Datapath registered: S19
+Table-miss rule installed on S19
+TOPOLOGY_CHANGE mono=10195.749601911 generation=2 revision=32 switches=6 links=0
+Datapath registered: S10
+Table-miss rule installed on S10
+TOPOLOGY_CHANGE mono=10195.749846872 generation=2 revision=33 switches=7 links=0
+Datapath registered: S2
+Table-miss rule installed on S2
+TOPOLOGY_CHANGE mono=10195.749970982 generation=2 revision=34 switches=8 links=0
+Datapath registered: S3
+Table-miss rule installed on S3
+TOPOLOGY_CHANGE mono=10195.752424839 generation=2 revision=35 switches=8 links=0
+Switch S18 discovered
+TOPOLOGY_CHANGE mono=10195.752527912 generation=2 revision=36 switches=9 links=0
+Datapath registered: S11
+Table-miss rule installed on S11
+TOPOLOGY_CHANGE mono=10195.752701693 generation=2 revision=37 switches=10 links=0
+Datapath registered: S1
+Table-miss rule installed on S1
+TOPOLOGY_CHANGE mono=10195.752831685 generation=2 revision=38 switches=11 links=0
+Datapath registered: S4
+Table-miss rule installed on S4
+TOPOLOGY_CHANGE mono=10195.757488139 generation=2 revision=39 switches=11 links=0
+Switch S10 discovered
+TOPOLOGY_CHANGE mono=10195.757670504 generation=2 revision=40 switches=11 links=0
+Switch S9 discovered
+TOPOLOGY_CHANGE mono=10195.757726587 generation=2 revision=41 switches=11 links=0
+Switch S20 discovered
+TOPOLOGY_CHANGE mono=10195.757775000 generation=2 revision=42 switches=11 links=0
+Switch S19 discovered
+TOPOLOGY_CHANGE mono=10195.757832591 generation=2 revision=43 switches=11 links=0
+Switch S2 discovered
+TOPOLOGY_CHANGE mono=10195.757877648 generation=2 revision=44 switches=12 links=0
+Datapath registered: S12
+Table-miss rule installed on S12
+TOPOLOGY_CHANGE mono=10195.764723324 generation=2 revision=45 switches=12 links=0
+Switch S1 discovered
+TOPOLOGY_CHANGE mono=10195.764853084 generation=2 revision=46 switches=12 links=0
+Switch S11 discovered
+TOPOLOGY_CHANGE mono=10195.764904989 generation=2 revision=47 switches=12 links=0
+Switch S3 discovered
+TOPOLOGY_CHANGE mono=10195.764954340 generation=2 revision=48 switches=12 links=0
+Switch S4 discovered
+TOPOLOGY_CHANGE mono=10195.770265283 generation=2 revision=49 switches=12 links=1
+Link: S9(port 4) <--> S18(port 1)
+TOPOLOGY_CHANGE mono=10195.770708389 generation=2 revision=50 switches=12 links=2
+Link: S20(port 1) <--> S10(port 4)
+TOPOLOGY_CHANGE mono=10195.770781211 generation=2 revision=51 switches=12 links=3
+Link: S9(port 3) <--> S17(port 1)
+TOPOLOGY_CHANGE mono=10195.770859007 generation=2 revision=52 switches=12 links=4
+Link: S2(port 3) <--> S9(port 2)
+TOPOLOGY_CHANGE mono=10195.770926165 generation=2 revision=53 switches=12 links=4
+Switch S12 discovered
+TOPOLOGY_CHANGE mono=10195.771017281 generation=2 revision=54 switches=13 links=4
+Datapath registered: S13
+Table-miss rule installed on S13
+TOPOLOGY_CHANGE mono=10195.771211800 generation=2 revision=55 switches=14 links=4
+Datapath registered: S6
+Table-miss rule installed on S6
+TOPOLOGY_CHANGE mono=10195.771342580 generation=2 revision=56 switches=15 links=4
+Datapath registered: S5
+Table-miss rule installed on S5
+TOPOLOGY_CHANGE mono=10195.771490937 generation=2 revision=57 switches=16 links=4
+Datapath registered: S14
+Table-miss rule installed on S14
+TOPOLOGY_CHANGE mono=10195.776444832 generation=2 revision=58 switches=16 links=5
+Link: S19(port 1) <--> S10(port 3)
+TOPOLOGY_CHANGE mono=10195.776657120 generation=2 revision=59 switches=16 links=6
+Link: S2(port 4) <--> S10(port 2)
+TOPOLOGY_CHANGE mono=10195.776720648 generation=2 revision=60 switches=16 links=7
+Link: S11(port 2) <--> S4(port 3)
+TOPOLOGY_CHANGE mono=10195.776788199 generation=2 revision=61 switches=16 links=8
+Link: S11(port 1) <--> S3(port 3)
+TOPOLOGY_CHANGE mono=10195.776838875 generation=2 revision=62 switches=16 links=9
+Link: S4(port 4) <--> S12(port 2)
+TOPOLOGY_CHANGE mono=10195.776892880 generation=2 revision=63 switches=16 links=10
+Link: S9(port 1) <--> S1(port 3)
+TOPOLOGY_CHANGE mono=10195.776941340 generation=2 revision=64 switches=16 links=11
+Link: S10(port 1) <--> S1(port 4)
+TOPOLOGY_CHANGE mono=10195.776989079 generation=2 revision=65 switches=16 links=12
+Link: S18(port 2) <--> S11(port 4)
+TOPOLOGY_CHANGE mono=10195.777069291 generation=2 revision=66 switches=17 links=12
+Datapath registered: S16
+Table-miss rule installed on S16
+TOPOLOGY_CHANGE mono=10195.777277037 generation=2 revision=67 switches=18 links=12
+Datapath registered: S7
+Table-miss rule installed on S7
+TOPOLOGY_CHANGE mono=10195.781608966 generation=2 revision=68 switches=18 links=12
+Switch S5 discovered
+TOPOLOGY_CHANGE mono=10195.781768449 generation=2 revision=69 switches=18 links=13
+Link: S3(port 4) <--> S12(port 1)
+TOPOLOGY_CHANGE mono=10195.781868550 generation=2 revision=70 switches=18 links=13
+Switch S13 discovered
+TOPOLOGY_CHANGE mono=10195.781924051 generation=2 revision=71 switches=18 links=13
+Switch S6 discovered
+TOPOLOGY_CHANGE mono=10195.781992368 generation=2 revision=72 switches=19 links=13
+Datapath registered: S15
+Table-miss rule installed on S15
+TOPOLOGY_CHANGE mono=10195.782177892 generation=2 revision=73 switches=20 links=13
+Datapath registered: S8
+Table-miss rule installed on S8
+TOPOLOGY_CHANGE mono=10195.786153158 generation=2 revision=74 switches=20 links=14
+Link: S11(port 3) <--> S17(port 2)
+TOPOLOGY_CHANGE mono=10195.786381573 generation=2 revision=75 switches=20 links=14
+Switch S14 discovered
+TOPOLOGY_CHANGE mono=10195.790135998 generation=2 revision=76 switches=20 links=14
+Switch S16 discovered
+TOPOLOGY_CHANGE mono=10195.790290333 generation=2 revision=77 switches=20 links=15
+Link: S13(port 2) <--> S6(port 3)
+TOPOLOGY_CHANGE mono=10195.790360881 generation=2 revision=78 switches=20 links=16
+Link: S13(port 1) <--> S5(port 3)
+TOPOLOGY_CHANGE mono=10195.790437905 generation=2 revision=79 switches=20 links=16
+Switch S7 discovered
+TOPOLOGY_CHANGE mono=10195.793367502 generation=2 revision=80 switches=20 links=17
+Link: S6(port 4) <--> S14(port 2)
+TOPOLOGY_CHANGE mono=10195.793556958 generation=2 revision=81 switches=20 links=18
+Link: S5(port 4) <--> S14(port 1)
+TOPOLOGY_CHANGE mono=10195.793615547 generation=2 revision=82 switches=20 links=18
+Switch S15 discovered
+TOPOLOGY_CHANGE mono=10195.793667986 generation=2 revision=83 switches=20 links=18
+Switch S8 discovered
+TOPOLOGY_CHANGE mono=10195.795402784 generation=2 revision=84 switches=20 links=19
+Link: S7(port 4) <--> S16(port 1)
+TOPOLOGY_CHANGE mono=10195.795556642 generation=2 revision=85 switches=20 links=20
+Link: S13(port 3) <--> S17(port 3)
+TOPOLOGY_CHANGE mono=10195.797154957 generation=2 revision=86 switches=20 links=21
+Link: S7(port 3) <--> S15(port 1)
+TOPOLOGY_CHANGE mono=10195.797266412 generation=2 revision=87 switches=20 links=22
+Link: S8(port 3) <--> S15(port 2)
+TOPOLOGY_CHANGE mono=10195.797327499 generation=2 revision=88 switches=20 links=23
+Link: S8(port 4) <--> S16(port 2)
+TOPOLOGY_CHANGE mono=10195.798740717 generation=2 revision=89 switches=20 links=24
+Link: S15(port 3) <--> S17(port 4)
+TOPOLOGY_CHANGE mono=10195.807388359 generation=2 revision=90 switches=20 links=25
+Link: S12(port 4) <--> S20(port 2)
+TOPOLOGY_CHANGE mono=10195.807577725 generation=2 revision=91 switches=20 links=26
+Link: S14(port 4) <--> S20(port 3)
+TOPOLOGY_CHANGE mono=10195.807624316 generation=2 revision=92 switches=20 links=27
+Link: S16(port 4) <--> S20(port 4)
+TOPOLOGY_CHANGE mono=10195.807669564 generation=2 revision=93 switches=20 links=28
+Link: S12(port 3) <--> S19(port 2)
+TOPOLOGY_CHANGE mono=10195.807712367 generation=2 revision=94 switches=20 links=29
+Link: S14(port 3) <--> S19(port 3)
+TOPOLOGY_CHANGE mono=10195.807754120 generation=2 revision=95 switches=20 links=30
+Link: S16(port 3) <--> S19(port 4)
+TOPOLOGY_CHANGE mono=10195.819136568 generation=2 revision=96 switches=20 links=31
+Link: S13(port 4) <--> S18(port 3)
+TOPOLOGY_CHANGE mono=10195.819561197 generation=2 revision=97 switches=20 links=32
+Link: S15(port 4) <--> S18(port 4)
+Host discovered: MAC=00:00:00:00:00:01, Switch=S1, Port=1
+ARP learned: 10.0.0.1 --> 00:00:00:00:00:01
+ARP pending: 10.0.0.16 requested by 10.0.0.1
+ARP Probe: Who has 10.0.0.16? S2 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S1 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S3 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S4 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S5 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S6 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S7 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S8 ports [1, 2]
+Host discovered: MAC=00:00:00:00:00:10, Switch=S8, Port=2
+ARP learned: 10.0.0.16 --> 00:00:00:00:00:10
+Flow installed on S1: Port 1 -> Port 3
+Flow installed on S9: Port 1 -> Port 3
+Flow installed on S17: Port 1 -> Port 4
+Flow installed on S15: Port 3 -> Port 2
+Flow installed on S8: Port 3 -> Port 2
+Flow installed on S8: Port 2 -> Port 3
+Flow installed on S15: Port 2 -> Port 3
+Flow installed on S17: Port 4 -> Port 1
+Flow installed on S9: Port 3 -> Port 1
+Flow installed on S1: Port 3 -> Port 1
+Dynamic route installed: S1 -> S9 -> S17 -> S15 -> S8
+Pending ARP resolved: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+TOPOLOGY_CHANGE mono=10199.716358768 generation=2 revision=98 switches=19 links=28
+Rebuilding routes after topology change
+Flow installed on S1: Port 1 -> Port 3
+Flow installed on S9: Port 1 -> Port 3
+Flow installed on S17: Port 1 -> Port 4
+Flow installed on S15: Port 3 -> Port 2
+Flow installed on S8: Port 3 -> Port 2
+Flow installed on S8: Port 2 -> Port 3
+Flow installed on S15: Port 2 -> Port 3
+Flow installed on S17: Port 4 -> Port 1
+Flow installed on S9: Port 3 -> Port 1
+Flow installed on S1: Port 3 -> Port 1
+Dynamic route installed: S1 -> S9 -> S17 -> S15 -> S8
+Route rebuild requested for 1 host pairs
+TOPOLOGY_CHANGE mono=10199.721651052 generation=2 revision=99 switches=18 links=27
+Rebuilding routes after topology change
+Flow installed on S1: Port 1 -> Port 3
+Flow installed on S9: Port 1 -> Port 3
+Flow installed on S17: Port 1 -> Port 4
+Flow installed on S15: Port 3 -> Port 2
+Flow installed on S8: Port 3 -> Port 2
+Flow installed on S8: Port 2 -> Port 3
+Flow installed on S15: Port 2 -> Port 3
+Flow installed on S17: Port 4 -> Port 1
+Flow installed on S9: Port 3 -> Port 1
+Flow installed on S1: Port 3 -> Port 1
+Dynamic route installed: S1 -> S9 -> S17 -> S15 -> S8
+Route rebuild requested for 1 host pairs
+TOPOLOGY_CHANGE mono=10199.725569466 generation=2 revision=100 switches=17 links=24
+Rebuilding routes after topology change
+Flow installed on S1: Port 1 -> Port 3
+Flow installed on S9: Port 1 -> Port 3
+Flow installed on S17: Port 1 -> Port 4
+Flow installed on S15: Port 3 -> Port 2
+Flow installed on S8: Port 3 -> Port 2
+Flow installed on S8: Port 2 -> Port 3
+Flow installed on S15: Port 2 -> Port 3
+Flow installed on S17: Port 4 -> Port 1
+Flow installed on S9: Port 3 -> Port 1
+Flow installed on S1: Port 3 -> Port 1
+Dynamic route installed: S1 -> S9 -> S17 -> S15 -> S8
+Route rebuild requested for 1 host pairs
+TOPOLOGY_CHANGE mono=10199.728096038 generation=2 revision=101 switches=16 links=21
+Rebuilding routes after topology change
+Flow installed on S1: Port 1 -> Port 3
+Flow installed on S9: Port 1 -> Port 4
+Flow installed on S18: Port 1 -> Port 4
+Flow installed on S15: Port 4 -> Port 2
+Flow installed on S8: Port 3 -> Port 2
+Flow installed on S8: Port 2 -> Port 3
+Flow installed on S15: Port 2 -> Port 4
+Flow installed on S18: Port 4 -> Port 1
+Flow installed on S9: Port 4 -> Port 1
+Flow installed on S1: Port 3 -> Port 1
+Dynamic route installed: S1 -> S9 -> S18 -> S15 -> S8
+Route rebuild requested for 1 host pairs
+TOPOLOGY_CHANGE mono=10199.730454752 generation=2 revision=102 switches=15 links=19
+Rebuilding routes after topology change
+Flow installed on S1: Port 1 -> Port 3
+Flow installed on S9: Port 1 -> Port 4
+Flow installed on S18: Port 1 -> Port 4
+Flow installed on S15: Port 4 -> Port 2
+Flow installed on S8: Port 3 -> Port 2
+Flow installed on S8: Port 2 -> Port 3
+Flow installed on S15: Port 2 -> Port 4
+Flow installed on S18: Port 4 -> Port 1
+Flow installed on S9: Port 4 -> Port 1
+Flow installed on S1: Port 3 -> Port 1
+Dynamic route installed: S1 -> S9 -> S18 -> S15 -> S8
+Route rebuild requested for 1 host pairs
+TOPOLOGY_CHANGE mono=10199.732657275 generation=2 revision=103 switches=14 links=16
+Rebuilding routes after topology change
+Flow installed on S1: Port 1 -> Port 4
+Flow installed on S10: Port 1 -> Port 3
+Flow installed on S19: Port 1 -> Port 4
+Flow installed on S16: Port 3 -> Port 2
+Flow installed on S8: Port 4 -> Port 2
+Flow installed on S8: Port 2 -> Port 4
+Flow installed on S16: Port 2 -> Port 3
+Flow installed on S19: Port 4 -> Port 1
+Flow installed on S10: Port 3 -> Port 1
+Flow installed on S1: Port 4 -> Port 1
+Dynamic route installed: S1 -> S10 -> S19 -> S16 -> S8
+Route rebuild requested for 1 host pairs
+TOPOLOGY_CHANGE mono=10199.735818399 generation=2 revision=104 switches=13 links=14
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.736264685 generation=2 revision=105 switches=12 links=12
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.736662448 generation=2 revision=106 switches=11 links=10
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.737011083 generation=2 revision=107 switches=10 links=8
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.737577887 generation=2 revision=108 switches=9 links=6
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.737890653 generation=2 revision=109 switches=8 links=6
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.738189841 generation=2 revision=110 switches=7 links=5
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.738943314 generation=2 revision=111 switches=6 links=4
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.739206913 generation=2 revision=112 switches=5 links=4
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.740311625 generation=2 revision=113 switches=4 links=2
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.740680097 generation=2 revision=114 switches=3 links=1
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.740866014 generation=2 revision=115 switches=2 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.741010125 generation=2 revision=116 switches=1 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10199.741106531 generation=2 revision=117 switches=0 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Network disconnected; controller is waiting for a new topology
+TOPOLOGY_CHANGE mono=10199.883609362 generation=3 revision=118 switches=1 links=0
+Datapath registered: S101
+Table-miss rule installed on S101
+TOPOLOGY_CHANGE mono=10199.884270618 generation=3 revision=119 switches=2 links=0
+Datapath registered: S205
+Table-miss rule installed on S205
+TOPOLOGY_CHANGE mono=10199.885415060 generation=3 revision=120 switches=2 links=0
+Switch S101 discovered
+TOPOLOGY_CHANGE mono=10199.886393304 generation=3 revision=121 switches=2 links=0
+Switch S205 discovered
+TOPOLOGY_CHANGE mono=10199.888382305 generation=3 revision=122 switches=2 links=1
+Link: S101(port 1) <--> S205(port 1)
+TOPOLOGY_CHANGE mono=10199.888489538 generation=3 revision=123 switches=3 links=1
+Datapath registered: S900
+Table-miss rule installed on S900
+TOPOLOGY_CHANGE mono=10199.889807642 generation=3 revision=124 switches=3 links=1
+Switch S900 discovered
+TOPOLOGY_CHANGE mono=10199.890532585 generation=3 revision=125 switches=3 links=2
+Link: S900(port 1) <--> S205(port 2)
+Host discovered: MAC=00:00:00:00:00:01, Switch=S101, Port=2
+ARP learned: 192.168.50.1 --> 00:00:00:00:00:01
+ARP pending: 192.168.50.2 requested by 192.168.50.1
+ARP Probe: Who has 192.168.50.2? S101 ports [2]
+ARP Probe: Who has 192.168.50.2? S900 ports [2]
+Host discovered: MAC=00:00:00:00:00:02, Switch=S900, Port=2
+ARP learned: 192.168.50.2 --> 00:00:00:00:00:02
+Flow installed on S101: Port 2 -> Port 1
+Flow installed on S205: Port 1 -> Port 2
+Flow installed on S900: Port 1 -> Port 2
+Flow installed on S900: Port 2 -> Port 1
+Flow installed on S205: Port 2 -> Port 1
+Flow installed on S101: Port 1 -> Port 2
+Dynamic route installed: S101 -> S205 -> S900
+Pending ARP resolved: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+TOPOLOGY_CHANGE mono=10203.657489551 generation=3 revision=126 switches=2 links=1
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10203.657786719 generation=3 revision=127 switches=1 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+TOPOLOGY_CHANGE mono=10203.659607183 generation=3 revision=128 switches=0 links=0
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Network disconnected; controller is waiting for a new topology

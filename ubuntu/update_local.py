@@ -1,5 +1,6 @@
 """Merge this release into Fouad's existing Ubuntu project without replacing results."""
 import filecmp
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -17,7 +18,16 @@ def copy_file(source, destination, project, owner=None, preserve_existing=False)
         if filecmp.cmp(source, destination, shallow=False):
             return "unchanged"
         if preserve_existing:
-            return "preserved"
+            digest = hashlib.sha256(source.read_bytes()).hexdigest()[:16]
+            candidate = destination.with_name(destination.stem + '.incoming-' + digest + destination.suffix)
+            number = 1
+            while candidate.exists():
+                if not candidate.is_symlink() and filecmp.cmp(source, candidate, shallow=False):
+                    return "unchanged"
+                candidate = destination.with_name(destination.stem + '.incoming-' + digest + '-' + str(number) + destination.suffix)
+                number += 1
+            outcome = copy_file(source, candidate, project, owner)
+            return "conflict_saved" if outcome == "updated" else outcome
     destination.parent.mkdir(parents=True, exist_ok=True)
     if owner is not None:
         parent = destination.parent
@@ -51,10 +61,7 @@ def backup_controller(source, current, backup_folder, owner=None):
     if owner is not None:
         os.chown(backup_folder, *owner)
         os.chown(backup, *owner)
-    # Retain only this updater's own backups; older manual checkpoints are untouched.
-    for old in sorted(backup_folder.glob("controller-before-sync-*.py"), reverse=True)[3:]:
-        if old.is_file() and not old.is_symlink():
-            old.unlink()
+    # Preserve every existing backup. Never prune backups during synchronization.
     return backup
 
 
@@ -80,7 +87,7 @@ def main():
     backup = backup_controller(required[0], project / "vm-source/rest_api_controller.py", home / "sdn-backups", owner)
     if backup:
         print("Previous controller saved:", backup)
-    counts = {"updated": 0, "unchanged": 0, "preserved": 0}
+    counts = {"updated": 0, "unchanged": 0, "conflict_saved": 0}
     mapping = [(source / "README.md", project / "README.md", False),
                (source / "run.sh", project / "run.sh", False)]
     for name in ("requirements.txt", "setup.sh", "install_local.py", "update_local.py"):
@@ -94,27 +101,18 @@ def main():
             if not item.is_file() or item.is_symlink():
                 continue
             relative = item.relative_to(source)
-            if "__pycache__" in relative.parts or item.suffix == ".pyc":
+            if any(part in {"__pycache__", ".venv", ".git", ".aws", ".codex", ".agents", "checkpoints", "backup", "backups"}
+                   for part in relative.parts) or item.suffix == ".pyc":
                 continue
             if "_success.py" in item.name or "_before_" in item.name:
                 continue
             mapping.append((item, project / relative, relative.parts[:2] == ("experiments", "results")))
-    # The network folder works alone; report/authoring extras are optional in a full checkout.
-    repository = source.parent
-    if source.name == "ubuntu" and (repository / "AGENTS.md").is_file() and (repository / "Computer_Networks_Project_2026_v3.pdf").is_file():
-        for name in ("AGENTS.md", "HANDOFF.md", "PLAN.md", "ISSUES_AND_RISKS.md", "WORK_LOG.md"):
-            if (repository / name).is_file():
-                mapping.append((repository / name, project / name, False))
-        for folder in ("output", "media", "report_builder", "video"):
-            for item in (repository / folder).rglob("*"):
-                if item.is_file() and not item.is_symlink() and "__pycache__" not in item.parts and item.suffix != ".pyc":
-                    mapping.append((item, project / item.relative_to(repository), False))
     for original, destination, preserve in mapping:
         outcome = copy_file(original, destination, project, owner, preserve)
         counts[outcome] += 1
-        if outcome == "preserved":
-            print("Kept differing local result:", destination.relative_to(project))
-    print("Updated:", counts["updated"], "Unchanged:", counts["unchanged"], "Local results kept:", counts["preserved"])
+        if outcome == "conflict_saved":
+            print("Kept both versions of differing result:", destination.relative_to(project))
+    print("Updated:", counts["updated"], "Unchanged:", counts["unchanged"], "Result conflicts saved:", counts["conflict_saved"])
     print("Ready:", project)
     print("README:", project / "README.md")
     print("The existing ~/sdn-lab/.venv and local results were preserved.")

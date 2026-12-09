@@ -1,0 +1,5414 @@
+{
+  "test_kind": "real_mininet_topology_switching",
+  "performance_measurement": false,
+  "controller_pid": 7583,
+  "phases": [
+    {
+      "name": "grid",
+      "expected": {
+        "switches": 6,
+        "links": 7,
+        "hosts": 6
+      },
+      "before_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 1,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 6,
+        "links": 7,
+        "hosts": 0
+      },
+      "cold_ping_loss_percent": 0.0,
+      "warm_ping_loss_percent": 0.0,
+      "after_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 1,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 6,
+        "links": 7,
+        "hosts": 6
+      },
+      "flows": {
+        "count": 6,
+        "total_flows": 0,
+        "switches": [
+          {
+            "switch": 1,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 2,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 3,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 4,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 5,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 6,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          }
+        ],
+        "flow_scope": "directed_host_pair",
+        "elephant_threshold_mbps": 10.0,
+        "flows": []
+      },
+      "bandwidth": {
+        "count": 0,
+        "unit": "Mbps",
+        "ports": []
+      },
+      "after_disconnect": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 1,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      },
+      "same_controller_pid": 7583
+    },
+    {
+      "name": "fattree",
+      "expected": {
+        "switches": 20,
+        "links": 32,
+        "hosts": 16
+      },
+      "before_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 2,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 20,
+        "links": 32,
+        "hosts": 0
+      },
+      "cold_ping_loss_percent": 0.0,
+      "warm_ping_loss_percent": 0.0,
+      "after_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 2,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 20,
+        "links": 32,
+        "hosts": 16
+      },
+      "flows": {
+        "count": 20,
+        "total_flows": 1072,
+        "switches": [
+          {
+            "switch": 1,
+            "flow_count": 58,
+            "total_packets": 220,
+            "total_bytes": 21560,
+            "new_packets": 94,
+            "new_bytes": 9212
+          },
+          {
+            "switch": 2,
+            "flow_count": 58,
+            "total_packets": 220,
+            "total_bytes": 21560,
+            "new_packets": 100,
+            "new_bytes": 9800
+          },
+          {
+            "switch": 3,
+            "flow_count": 58,
+            "total_packets": 220,
+            "total_bytes": 21560,
+            "new_packets": 100,
+            "new_bytes": 9800
+          },
+          {
+            "switch": 4,
+            "flow_count": 58,
+            "total_packets": 220,
+            "total_bytes": 21560,
+            "new_packets": 104,
+            "new_bytes": 10192
+          },
+          {
+            "switch": 5,
+            "flow_count": 58,
+            "total_packets": 218,
+            "total_bytes": 21364,
+            "new_packets": 102,
+            "new_bytes": 9996
+          },
+          {
+            "switch": 6,
+            "flow_count": 58,
+            "total_packets": 216,
+            "total_bytes": 21168,
+            "new_packets": 100,
+            "new_bytes": 9800
+          },
+          {
+            "switch": 7,
+            "flow_count": 58,
+            "total_packets": 182,
+            "total_bytes": 17836,
+            "new_packets": 66,
+            "new_bytes": 6468
+          },
+          {
+            "switch": 8,
+            "flow_count": 58,
+            "total_packets": 164,
+            "total_bytes": 16072,
+            "new_packets": 48,
+            "new_bytes": 4704
+          },
+          {
+            "switch": 9,
+            "flow_count": 104,
+            "total_packets": 392,
+            "total_bytes": 38416,
+            "new_packets": 176,
+            "new_bytes": 17248
+          },
+          {
+            "switch": 10,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 11,
+            "flow_count": 104,
+            "total_packets": 392,
+            "total_bytes": 38416,
+            "new_packets": 180,
+            "new_bytes": 17640
+          },
+          {
+            "switch": 12,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 13,
+            "flow_count": 104,
+            "total_packets": 386,
+            "total_bytes": 37828,
+            "new_packets": 178,
+            "new_bytes": 17444
+          },
+          {
+            "switch": 14,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 15,
+            "flow_count": 104,
+            "total_packets": 322,
+            "total_bytes": 31556,
+            "new_packets": 114,
+            "new_bytes": 11172
+          },
+          {
+            "switch": 16,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 17,
+            "flow_count": 192,
+            "total_packets": 690,
+            "total_bytes": 67620,
+            "new_packets": 302,
+            "new_bytes": 29596
+          },
+          {
+            "switch": 18,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 19,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 20,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          }
+        ],
+        "flow_scope": "directed_host_pair",
+        "elephant_threshold_mbps": 10.0,
+        "flows": [
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:01",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 1,
+            "src_mac": "00:00:00:00:00:02",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 2,
+            "installed_path": [
+              1,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:03",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 2,
+            "src_mac": "00:00:00:00:00:04",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 2,
+            "installed_path": [
+              2,
+              9,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:05",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 3,
+            "src_mac": "00:00:00:00:00:06",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 2,
+            "installed_path": [
+              3,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:07",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 4,
+            "src_mac": "00:00:00:00:00:08",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 2,
+            "installed_path": [
+              4,
+              11,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:09",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 5,
+            "src_mac": "00:00:00:00:00:0a",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 2,
+            "installed_path": [
+              5,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0b",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 6,
+            "src_mac": "00:00:00:00:00:0c",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 2,
+            "installed_path": [
+              6,
+              13,
+              17,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000156,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000313,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0d",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              7,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 7,
+            "src_mac": "00:00:00:00:00:0e",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 2,
+            "installed_path": [
+              7,
+              15,
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 1,
+            "installed_path": [
+              8,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:0f",
+            "dst_mac": "00:00:00:00:00:10",
+            "in_port": 1,
+            "installed_path": [
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:01",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:02",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              1
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:03",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:04",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              9,
+              2
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:05",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:06",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              3
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:07",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:08",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              11,
+              4
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:09",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:0a",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              5
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:0b",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:0c",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              17,
+              13,
+              6
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.000157,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:0d",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:0e",
+            "in_port": 2,
+            "installed_path": [
+              8,
+              15,
+              7
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          },
+          {
+            "switch": 8,
+            "src_mac": "00:00:00:00:00:10",
+            "dst_mac": "00:00:00:00:00:0f",
+            "in_port": 2,
+            "installed_path": [
+              8
+            ],
+            "installed_priority": 20,
+            "rate_mbps": 0.0,
+            "consecutive_periods": 0,
+            "elephant": false
+          }
+        ]
+      },
+      "bandwidth": {
+        "count": 80,
+        "unit": "Mbps",
+        "ports": [
+          {
+            "switch": 1,
+            "port": 1,
+            "rx_mbps": 0.002189,
+            "tx_mbps": 0.002668
+          },
+          {
+            "switch": 1,
+            "port": 2,
+            "rx_mbps": 0.004222,
+            "tx_mbps": 0.004701
+          },
+          {
+            "switch": 1,
+            "port": 3,
+            "rx_mbps": 0.006577,
+            "tx_mbps": 0.006577,
+            "neighbor": 9,
+            "capacity_mbps": 100.0,
+            "utilization": 6.6e-05,
+            "utilization_percent": 0.007,
+            "ewma_utilization_percent": 0.006,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 1,
+            "port": 4,
+            "rx_mbps": 0.000479,
+            "tx_mbps": 0.000479,
+            "neighbor": 10,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 2,
+            "port": 1,
+            "rx_mbps": 0.004304,
+            "tx_mbps": 0.004792
+          },
+          {
+            "switch": 2,
+            "port": 2,
+            "rx_mbps": 0.004304,
+            "tx_mbps": 0.004792
+          },
+          {
+            "switch": 2,
+            "port": 3,
+            "rx_mbps": 0.008459,
+            "tx_mbps": 0.008459,
+            "neighbor": 9,
+            "capacity_mbps": 100.0,
+            "utilization": 8.5e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 2,
+            "port": 4,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 10,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 3,
+            "port": 1,
+            "rx_mbps": 0.004066,
+            "tx_mbps": 0.004545
+          },
+          {
+            "switch": 3,
+            "port": 2,
+            "rx_mbps": 0.004067,
+            "tx_mbps": 0.004545
+          },
+          {
+            "switch": 3,
+            "port": 3,
+            "rx_mbps": 0.007986,
+            "tx_mbps": 0.007986,
+            "neighbor": 11,
+            "capacity_mbps": 100.0,
+            "utilization": 8e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 3,
+            "port": 4,
+            "rx_mbps": 0.000479,
+            "tx_mbps": 0.000479,
+            "neighbor": 12,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 4,
+            "port": 1,
+            "rx_mbps": 0.004137,
+            "tx_mbps": 0.004722
+          },
+          {
+            "switch": 4,
+            "port": 2,
+            "rx_mbps": 0.004137,
+            "tx_mbps": 0.004722
+          },
+          {
+            "switch": 4,
+            "port": 3,
+            "rx_mbps": 0.008125,
+            "tx_mbps": 0.008125,
+            "neighbor": 11,
+            "capacity_mbps": 100.0,
+            "utilization": 8.1e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 4,
+            "port": 4,
+            "rx_mbps": 0.000487,
+            "tx_mbps": 0.000487,
+            "neighbor": 12,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 5,
+            "port": 1,
+            "rx_mbps": 0.004137,
+            "tx_mbps": 0.004624
+          },
+          {
+            "switch": 5,
+            "port": 2,
+            "rx_mbps": 0.004137,
+            "tx_mbps": 0.004624
+          },
+          {
+            "switch": 5,
+            "port": 3,
+            "rx_mbps": 0.008125,
+            "tx_mbps": 0.008125,
+            "neighbor": 13,
+            "capacity_mbps": 100.0,
+            "utilization": 8.1e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 5,
+            "port": 4,
+            "rx_mbps": 0.000584,
+            "tx_mbps": 0.000584,
+            "neighbor": 14,
+            "capacity_mbps": 100.0,
+            "utilization": 6e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 6,
+            "port": 1,
+            "rx_mbps": 0.004003,
+            "tx_mbps": 0.004474
+          },
+          {
+            "switch": 6,
+            "port": 2,
+            "rx_mbps": 0.004003,
+            "tx_mbps": 0.004474
+          },
+          {
+            "switch": 6,
+            "port": 3,
+            "rx_mbps": 0.007861,
+            "tx_mbps": 0.007861,
+            "neighbor": 13,
+            "capacity_mbps": 100.0,
+            "utilization": 7.9e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 6,
+            "port": 4,
+            "rx_mbps": 0.000566,
+            "tx_mbps": 0.000566,
+            "neighbor": 14,
+            "capacity_mbps": 100.0,
+            "utilization": 6e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 7,
+            "port": 1,
+            "rx_mbps": 0.004143,
+            "tx_mbps": 0.004631
+          },
+          {
+            "switch": 7,
+            "port": 2,
+            "rx_mbps": 0.00255,
+            "tx_mbps": 0.003038
+          },
+          {
+            "switch": 7,
+            "port": 3,
+            "rx_mbps": 0.006862,
+            "tx_mbps": 0.006862,
+            "neighbor": 15,
+            "capacity_mbps": 100.0,
+            "utilization": 6.9e-05,
+            "utilization_percent": 0.007,
+            "ewma_utilization_percent": 0.006,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 7,
+            "port": 4,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 16,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 8,
+            "port": 1,
+            "rx_mbps": 0.00194,
+            "tx_mbps": 0.002435
+          },
+          {
+            "switch": 8,
+            "port": 2,
+            "rx_mbps": 0.002102,
+            "tx_mbps": 0.002596
+          },
+          {
+            "switch": 8,
+            "port": 3,
+            "rx_mbps": 0.004536,
+            "tx_mbps": 0.004536,
+            "neighbor": 15,
+            "capacity_mbps": 100.0,
+            "utilization": 4.5e-05,
+            "utilization_percent": 0.005,
+            "ewma_utilization_percent": 0.005,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 8,
+            "port": 4,
+            "rx_mbps": 0.000495,
+            "tx_mbps": 0.000495,
+            "neighbor": 16,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 9,
+            "port": 1,
+            "rx_mbps": 0.0067,
+            "tx_mbps": 0.0067,
+            "neighbor": 1,
+            "capacity_mbps": 100.0,
+            "utilization": 6.7e-05,
+            "utilization_percent": 0.007,
+            "ewma_utilization_percent": 0.006,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 9,
+            "port": 2,
+            "rx_mbps": 0.008452,
+            "tx_mbps": 0.008452,
+            "neighbor": 2,
+            "capacity_mbps": 100.0,
+            "utilization": 8.5e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 9,
+            "port": 3,
+            "rx_mbps": 0.012753,
+            "tx_mbps": 0.012753,
+            "neighbor": 17,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000128,
+            "utilization_percent": 0.013,
+            "ewma_utilization_percent": 0.011,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 9,
+            "port": 4,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000585,
+            "neighbor": 18,
+            "capacity_mbps": 100.0,
+            "utilization": 6e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 10,
+            "port": 1,
+            "rx_mbps": 0.000479,
+            "tx_mbps": 0.000479,
+            "neighbor": 1,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 10,
+            "port": 2,
+            "rx_mbps": 0.000479,
+            "tx_mbps": 0.000479,
+            "neighbor": 2,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 10,
+            "port": 3,
+            "rx_mbps": 0.000479,
+            "tx_mbps": 0.000479,
+            "neighbor": 19,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 10,
+            "port": 4,
+            "rx_mbps": 0.000479,
+            "tx_mbps": 0.000479,
+            "neighbor": 20,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 11,
+            "port": 1,
+            "rx_mbps": 0.008139,
+            "tx_mbps": 0.008139,
+            "neighbor": 3,
+            "capacity_mbps": 100.0,
+            "utilization": 8.1e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 11,
+            "port": 2,
+            "rx_mbps": 0.008139,
+            "tx_mbps": 0.008139,
+            "neighbor": 4,
+            "capacity_mbps": 100.0,
+            "utilization": 8.1e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 11,
+            "port": 3,
+            "rx_mbps": 0.01324,
+            "tx_mbps": 0.01324,
+            "neighbor": 17,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000132,
+            "utilization_percent": 0.013,
+            "ewma_utilization_percent": 0.011,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 11,
+            "port": 4,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 18,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 12,
+            "port": 1,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 3,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 12,
+            "port": 2,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 4,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 12,
+            "port": 3,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 19,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 12,
+            "port": 4,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 20,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 13,
+            "port": 1,
+            "rx_mbps": 0.008124,
+            "tx_mbps": 0.008124,
+            "neighbor": 5,
+            "capacity_mbps": 100.0,
+            "utilization": 8.1e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 13,
+            "port": 2,
+            "rx_mbps": 0.008124,
+            "tx_mbps": 0.008124,
+            "neighbor": 6,
+            "capacity_mbps": 100.0,
+            "utilization": 8.1e-05,
+            "utilization_percent": 0.008,
+            "ewma_utilization_percent": 0.007,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 13,
+            "port": 3,
+            "rx_mbps": 0.013216,
+            "tx_mbps": 0.013216,
+            "neighbor": 17,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000132,
+            "utilization_percent": 0.013,
+            "ewma_utilization_percent": 0.011,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 13,
+            "port": 4,
+            "rx_mbps": 0.000487,
+            "tx_mbps": 0.000487,
+            "neighbor": 18,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 14,
+            "port": 1,
+            "rx_mbps": 0.000593,
+            "tx_mbps": 0.000593,
+            "neighbor": 5,
+            "capacity_mbps": 100.0,
+            "utilization": 6e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 14,
+            "port": 2,
+            "rx_mbps": 0.000593,
+            "tx_mbps": 0.000593,
+            "neighbor": 6,
+            "capacity_mbps": 100.0,
+            "utilization": 6e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 14,
+            "port": 3,
+            "rx_mbps": 0.000494,
+            "tx_mbps": 0.000494,
+            "neighbor": 19,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 14,
+            "port": 4,
+            "rx_mbps": 0.000494,
+            "tx_mbps": 0.000494,
+            "neighbor": 20,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 15,
+            "port": 1,
+            "rx_mbps": 0.006868,
+            "tx_mbps": 0.006868,
+            "neighbor": 7,
+            "capacity_mbps": 100.0,
+            "utilization": 6.9e-05,
+            "utilization_percent": 0.007,
+            "ewma_utilization_percent": 0.006,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 15,
+            "port": 2,
+            "rx_mbps": 0.004476,
+            "tx_mbps": 0.004476,
+            "neighbor": 8,
+            "capacity_mbps": 100.0,
+            "utilization": 4.5e-05,
+            "utilization_percent": 0.004,
+            "ewma_utilization_percent": 0.005,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 15,
+            "port": 3,
+            "rx_mbps": 0.010578,
+            "tx_mbps": 0.010218,
+            "neighbor": 17,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000102,
+            "utilization_percent": 0.01,
+            "ewma_utilization_percent": 0.009,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 15,
+            "port": 4,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 18,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 16,
+            "port": 1,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 7,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 16,
+            "port": 2,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 8,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 16,
+            "port": 3,
+            "rx_mbps": 0.000847,
+            "tx_mbps": 0.000488,
+            "neighbor": 19,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 16,
+            "port": 4,
+            "rx_mbps": 0.000847,
+            "tx_mbps": 0.000847,
+            "neighbor": 20,
+            "capacity_mbps": 100.0,
+            "utilization": 8e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 17,
+            "port": 1,
+            "rx_mbps": 0.012762,
+            "tx_mbps": 0.012762,
+            "neighbor": 9,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000128,
+            "utilization_percent": 0.013,
+            "ewma_utilization_percent": 0.011,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 17,
+            "port": 2,
+            "rx_mbps": 0.013241,
+            "tx_mbps": 0.013241,
+            "neighbor": 11,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000132,
+            "utilization_percent": 0.013,
+            "ewma_utilization_percent": 0.011,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 17,
+            "port": 3,
+            "rx_mbps": 0.013241,
+            "tx_mbps": 0.013241,
+            "neighbor": 13,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000132,
+            "utilization_percent": 0.013,
+            "ewma_utilization_percent": 0.011,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 17,
+            "port": 4,
+            "rx_mbps": 0.010212,
+            "tx_mbps": 0.010571,
+            "neighbor": 15,
+            "capacity_mbps": 100.0,
+            "utilization": 0.000106,
+            "utilization_percent": 0.011,
+            "ewma_utilization_percent": 0.009,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 18,
+            "port": 1,
+            "rx_mbps": 0.000586,
+            "tx_mbps": 0.000488,
+            "neighbor": 9,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 18,
+            "port": 2,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 11,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 18,
+            "port": 3,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 13,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 18,
+            "port": 4,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 15,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 19,
+            "port": 1,
+            "rx_mbps": 0.00047,
+            "tx_mbps": 0.00047,
+            "neighbor": 10,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 19,
+            "port": 2,
+            "rx_mbps": 0.00047,
+            "tx_mbps": 0.00047,
+            "neighbor": 12,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 19,
+            "port": 3,
+            "rx_mbps": 0.00047,
+            "tx_mbps": 0.00047,
+            "neighbor": 14,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 19,
+            "port": 4,
+            "rx_mbps": 0.00047,
+            "tx_mbps": 0.000816,
+            "neighbor": 16,
+            "capacity_mbps": 100.0,
+            "utilization": 8e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 20,
+            "port": 1,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 10,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 20,
+            "port": 2,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 12,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 20,
+            "port": 3,
+            "rx_mbps": 0.000488,
+            "tx_mbps": 0.000488,
+            "neighbor": 14,
+            "capacity_mbps": 100.0,
+            "utilization": 5e-06,
+            "utilization_percent": 0.0,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          },
+          {
+            "switch": 20,
+            "port": 4,
+            "rx_mbps": 0.000847,
+            "tx_mbps": 0.000847,
+            "neighbor": 16,
+            "capacity_mbps": 100.0,
+            "utilization": 8e-06,
+            "utilization_percent": 0.001,
+            "ewma_utilization_percent": 0.001,
+            "congested_periods": 0,
+            "congested": false
+          }
+        ]
+      },
+      "after_disconnect": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 2,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      },
+      "same_controller_pid": 7583
+    },
+    {
+      "name": "custom",
+      "expected": {
+        "switches": 3,
+        "links": 2,
+        "hosts": 2
+      },
+      "before_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 3,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 3,
+        "links": 2,
+        "hosts": 0
+      },
+      "cold_ping_loss_percent": 0.0,
+      "warm_ping_loss_percent": 0.0,
+      "after_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 3,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 3,
+        "links": 2,
+        "hosts": 2
+      },
+      "flows": {
+        "count": 3,
+        "total_flows": 0,
+        "switches": [
+          {
+            "switch": 101,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 205,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 900,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          }
+        ],
+        "flow_scope": "directed_host_pair",
+        "elephant_threshold_mbps": 10.0,
+        "flows": []
+      },
+      "bandwidth": {
+        "count": 0,
+        "unit": "Mbps",
+        "ports": []
+      },
+      "after_disconnect": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 3,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      },
+      "same_controller_pid": 7583
+    },
+    {
+      "name": "grid_again",
+      "expected": {
+        "switches": 6,
+        "links": 7,
+        "hosts": 6
+      },
+      "before_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 4,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 6,
+        "links": 7,
+        "hosts": 0
+      },
+      "cold_ping_loss_percent": 0.0,
+      "warm_ping_loss_percent": 0.0,
+      "after_ping": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 4,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 6,
+        "links": 7,
+        "hosts": 6
+      },
+      "flows": {
+        "count": 6,
+        "total_flows": 0,
+        "switches": [
+          {
+            "switch": 1,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 2,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 3,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 4,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 5,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          },
+          {
+            "switch": 6,
+            "flow_count": 0,
+            "total_packets": 0,
+            "total_bytes": 0,
+            "new_packets": 0,
+            "new_bytes": 0
+          }
+        ],
+        "flow_scope": "directed_host_pair",
+        "elephant_threshold_mbps": 10.0,
+        "flows": []
+      },
+      "bandwidth": {
+        "count": 0,
+        "unit": "Mbps",
+        "ports": []
+      },
+      "after_disconnect": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 4,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      },
+      "same_controller_pid": 7583
+    }
+  ],
+  "passed": true
+}

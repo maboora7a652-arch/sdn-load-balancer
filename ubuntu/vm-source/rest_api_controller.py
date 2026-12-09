@@ -3,6 +3,7 @@ import networkx as nx
 import time
 import os
 import hashlib
+import math
 from itertools import islice
 from types import SimpleNamespace
 import json
@@ -17,6 +18,7 @@ from os_ken.controller import ofp_event
 from os_ken.controller.handler import (
     CONFIG_DISPATCHER,
     MAIN_DISPATCHER,
+    DEAD_DISPATCHER,
     set_ev_cls
 )
 from os_ken.ofproto import ofproto_v1_3
@@ -49,7 +51,54 @@ def _lldp_loop_with_deadline(discovery):
         lldp_event.wait = original_wait
 
 
+# Based on the installed Apache-2.0 OS-Ken link_loop preserved in fixtures.
+# Keep its expiration/PortStatus behavior, but allow live LLDP revalidation when
+# an entire timeout passed without the checker being scheduled.
+def _link_loop_with_revalidation(discovery):
+    previous_check = None
+    while discovery.is_active:
+        discovery.link_event.clear()
+        now = time.monotonic()
+        gap = None if previous_check is None else now - previous_check
+        if gap is not None and gap > discovery.LINK_TIMEOUT and discovery.ports:
+            grace = min(2.0, discovery.LLDP_SEND_PERIOD_PER_PORT
+                        + len(discovery.ports) * discovery.LLDP_SEND_GUARD)
+            discovery.last_scheduler_gap = {
+                "check_started_monotonic": previous_check,
+                "detected_at_monotonic": now,
+                "gap_seconds": gap, "revalidation_seconds": grace}
+            discovery.scheduler_gap_count = getattr(discovery, "scheduler_gap_count", 0) + 1
+            discovery.logger.warning(
+                "LLDP_REVALIDATE mono=%.9f check_gap=%.6fs grace=%.3fs; LINK_TIMEOUT unchanged=%ss",
+                now, gap, grace, discovery.LINK_TIMEOUT)
+            discovery.lldp_event.set()
+            hub.sleep(grace)
+            if not discovery.is_active:
+                break
+            now = time.monotonic()
+        previous_check = now
+
+        # Re-read the live receive timestamps after the grace. Never manufacture
+        # a receive timestamp or keep a link that failed to answer the probes.
+        deleted = [link for link, timestamp in list(discovery.links.items())
+                   if timestamp + discovery.LINK_TIMEOUT < now]
+        for link in deleted:
+            if link not in discovery.links:
+                continue
+            discovery.links.link_down(link)
+            discovery.send_event_to_observers(event.EventLinkDelete(link))
+            dst = link.dst
+            reverse = switches.Link(dst, link.src)
+            if reverse not in deleted:
+                discovery.links.rev_link_set_timestamp(reverse, now - discovery.LINK_TIMEOUT)
+                if dst in discovery.ports:
+                    discovery.ports.move_front(dst)
+                    discovery.lldp_event.set()
+        discovery.link_event.wait(timeout=discovery.TIMEOUT_CHECK_PERIOD)
+
+
 switches.Switches.lldp_loop = _lldp_loop_with_deadline
+switches.Switches.link_loop = _link_loop_with_revalidation
 app_manager.require_app("os_ken.topology.switches")
 
 
@@ -71,16 +120,19 @@ class HostDiscoveryController(app_manager.OSKenApp):
         self.routing_mode = os.environ.get("SDN_ROUTING_MODE", "balanced")
         if self.routing_mode not in ("balanced", "shortest", "ecmp"):
             raise ValueError("SDN_ROUTING_MODE must be balanced, shortest or ecmp")
-        self.topology_name = os.environ.get("SDN_TOPOLOGY", "mynetwork")
-        if self.topology_name not in ("mynetwork", "fattree4"):
-            raise ValueError("SDN_TOPOLOGY must be mynetwork or fattree4")
-        self.expected_switches = 20 if self.topology_name == "fattree4" else 6
-        self.fat_tree_discovered = False
+        # A legacy name is metadata only; discovery never waits for fixed counts.
+        self.topology_name = os.environ.get("SDN_TOPOLOGY", "auto")
+        self.link_capacity_mbps = float(os.environ.get("SDN_LINK_CAPACITY_MBPS", "100"))
+        if not math.isfinite(self.link_capacity_mbps) or self.link_capacity_mbps <= 0:
+            raise ValueError("SDN_LINK_CAPACITY_MBPS must be a positive finite number")
+        self.topology_revision = 0
+        self.network_generation = 0
+        self.last_topology_change = time.monotonic()
+        self.port_hw_addrs = {}
 
-        # Fat-tree has 80 ports; a 50ms guard alone takes 4s per LLDP sweep.
-        if self.topology_name == "fattree4":
-            switches.Switches.LLDP_SEND_GUARD = min(
-                switches.Switches.LLDP_SEND_GUARD, 0.01)
+        # Bound the discovery sweep on both small and larger topologies.
+        switches.Switches.LLDP_SEND_GUARD = min(
+            switches.Switches.LLDP_SEND_GUARD, 0.01)
         self.logger.info(
             "Discovery uses a monotonic clock; LLDP timeout: %ss; send guard: %ss",
             switches.Switches.LINK_TIMEOUT, switches.Switches.LLDP_SEND_GUARD)
@@ -150,8 +202,14 @@ class HostDiscoveryController(app_manager.OSKenApp):
 
         dp = ev.msg.datapath
         
-        # Save switch datapath
+        # A reused DPID must not inherit hosts/counters from its old connection.
+        old = self.datapaths.get(dp.id)
+        if old is not None and old is not dp:
+            self.forget_switch(dp.id)
+        if not self.datapaths:
+            self.network_generation += 1
         self.datapaths[dp.id] = dp
+        self.mark_topology_change()
 
         self.logger.info(
             "Datapath registered: S%s",
@@ -161,6 +219,11 @@ class HostDiscoveryController(app_manager.OSKenApp):
         ofp = dp.ofproto
         parser = dp.ofproto_parser
 
+        # Reconnected switches may retain IPv4 rules from their previous session.
+        dp.send_msg(parser.OFPFlowMod(
+            datapath=dp, table_id=ofp.OFPTT_ALL, command=ofp.OFPFC_DELETE,
+            out_port=ofp.OFPP_ANY, out_group=ofp.OFPG_ANY,
+            match=parser.OFPMatch(eth_type=0x0800)))
         match = parser.OFPMatch()
 
         actions = [
@@ -200,18 +263,8 @@ class HostDiscoveryController(app_manager.OSKenApp):
         in_port = msg.match["in_port"]
 
         
-        # Wait until all switches are discovered
-        if self.graph.number_of_nodes() != self.expected_switches:
+        if self.datapaths.get(dp.id) is not dp or not self.host_port_ready(dp.id, in_port):
             return
-        if self.topology_name == "fattree4" and not self.fat_tree_discovered:
-            return
-
-        # Ignore switch-to-switch ports
-
-        for src, dst, data in self.graph.edges(data=True):
-            if dp.id in (src, dst):
-                if data["ports"][dp.id] == in_port:
-                    return
 
         # Read the packet
         pkt = packet.Packet(msg.data)
@@ -229,16 +282,9 @@ class HostDiscoveryController(app_manager.OSKenApp):
         if eth.src.lower() != src_mac:
             return
 
-        # Accept packets from discovered hosts only
-        host_info = self.hosts.get(src_mac)
-
-        if host_info is None:
-            return
-
-        if (
-            host_info["switch"] != dp.id
-            or host_info["port"] != in_port
-        ):
+        # Learn from the current ARP packet too: discovery may have seen this MAC
+        # before the quiet period, or retained it from a disconnected Mininet run.
+        if not self.learn_host(src_mac, dp.id, in_port):
             return
 
         # Learn the source IP-to-MAC mapping
@@ -355,7 +401,7 @@ class HostDiscoveryController(app_manager.OSKenApp):
     def send_arp_probe(self, target_ip):
 
         probe_mac = "02:00:00:00:00:fe"
-        probe_ip = "10.0.0.254"
+        probe_ip = "0.0.0.0"  # ARP probe; no assumed subnet or reserved host IP.
 
         # Build ARP request
         probe = packet.Packet()
@@ -397,7 +443,8 @@ class HostDiscoveryController(app_manager.OSKenApp):
                     link_ports.add(data["ports"][dpid])
 
             # Exclude switch-to-switch ports
-            host_ports = ports - link_ports
+            host_ports = {port for port in ports - link_ports
+                          if self.host_port_ready(dpid, port)}
 
             if not host_ports:
                 continue
@@ -514,305 +561,188 @@ class HostDiscoveryController(app_manager.OSKenApp):
 
 
 
-    # Discover switches
-    @set_ev_cls(event.EventSwitchEnter)
-    def switch_added(self, ev):
-
-        dpid = ev.switch.dp.id
-        
-        self.switch_ports[dpid] = {
-            port.port_no
-            for port in ev.switch.ports
-            if not port.is_reserved() and port.is_live()
-        }
-
-
-        self.graph.add_node(dpid)
-
+    def mark_topology_change(self):
+        self.topology_revision += 1
+        self.last_topology_change = time.monotonic()
         self.logger.info(
-            "Switch S%s discovered", dpid
-        )
+            "TOPOLOGY_CHANGE mono=%.9f generation=%s revision=%s switches=%s links=%s",
+            self.last_topology_change, self.network_generation, self.topology_revision,
+            len(self.datapaths), self.graph.number_of_edges())
 
-    # Discover links and save ports
-    @set_ev_cls(event.EventLinkAdd)
-    def link_added(self, ev):
+    def discovery_ready(self):
+        # Quiet means it is safe to start learning edge hosts; it is not a
+        # claim that an arbitrary network has been completely discovered.
+        ports = sum(len(ports) for ports in self.switch_ports.values())
+        quiet = max(2.0, switches.Switches.LLDP_SEND_PERIOD_PER_PORT
+                    + ports * switches.Switches.LLDP_SEND_GUARD)
+        return (bool(self.datapaths)
+                and set(self.graph) == set(self.datapaths) == set(self.switch_ports)
+                and time.monotonic() - self.last_topology_change >= quiet)
 
-        src = ev.link.src.dpid
-        dst = ev.link.dst.dpid
+    def host_port_ready(self, dpid, port):
+        return (self.discovery_ready()
+                and port in self.switch_ports.get(dpid, set())
+                and not any(data["ports"].get(dpid) == port
+                            for _, _, data in self.graph.edges(dpid, data=True)))
 
-        src_port = ev.link.src.port_no
-        dst_port = ev.link.dst.port_no
-
-        is_new = not self.graph.has_edge(src, dst)
-
-        self.graph.add_edge(
-            src,
-            dst,
-            ports={
-                src: src_port,
-                dst: dst_port
-            }
-        )
-        
-        # Remove false hosts learned on switch-to-switch ports
-        for mac, info in list(self.hosts.items()):
-
-            on_src = (
-                info["switch"] == src
-                and info["port"] == src_port
-            )
-
-            on_dst = (
-                info["switch"] == dst
-                and info["port"] == dst_port
-            )
-
-            if on_src or on_dst:
-                del self.hosts[mac]
-                self.logger.info(
-                    "Removed false host: %s", mac
-                )
-
-
-        if is_new:
-            self.logger.info(
-                "Link: S%s(port %s) <--> S%s(port %s)",
-                src, src_port, dst, dst_port
-            )
-
-            self.logger.info(
-                "Topology: %s switches, %s links",
-                self.graph.number_of_nodes(),
-                self.graph.number_of_edges()
-            )
-            
-            # Calculate the shortest path when topology is ready
-            if (self.topology_name == "fattree4"
-                    and self.graph.number_of_nodes() == self.expected_switches
-                    and self.graph.number_of_edges() == 32):
-                self.fat_tree_discovered = True
-
-            if (
-                self.topology_name == "mynetwork"
-                and self.graph.number_of_nodes() == 6
-                and self.graph.number_of_edges() == 7
-            ):
-
-                path = nx.dijkstra_path(
-                    self.graph,
-                    source=1,
-                    target=6
-                )
-
-                route = " -> ".join(
-                    "S{}".format(switch) for switch in path
-                )
-
-                self.logger.info(
-                    "Shortest path from H1 to H6: %s",
-                    route
-                )
-
-                self.logger.info(
-                    "Hop count: %s",
-                    len(path) - 1
-                )
-                
-                
-                # Install forward IPv4 flows from H1 to H6
-                for index, current in enumerate(path):
-
-                    # Input port
-                    if index == 0:
-                        in_port = 3
-                    else:
-                        previous = path[index - 1]
-                        in_port = self.graph[current][previous]["ports"][current]
-
-                    # Output port
-                    if index == len(path) - 1:
-                        out_port = 3
-                    else:
-                        next_switch = path[index + 1]
-                        out_port = self.graph[current][next_switch]["ports"][current]
-
-                    # Get the switch connection
-                    dp = self.datapaths.get(current)
-
-                    if dp is not None:
-                        self.install_flow(
-                            dp,
-                            in_port,
-                            "00:00:00:00:00:06",
-                            out_port
-                        )
-                        
-                # Install reverse flows from H6 to H1
-                reverse_path = list(reversed(path))
-
-                for index, current in enumerate(reverse_path):
-
-                    # Input port
-                    if index == 0:
-                        in_port = 3
-                    else:
-                        previous = reverse_path[index - 1]
-                        in_port = self.graph[current][previous]["ports"][current]
-
-                    # Output port
-                    if index == len(reverse_path) - 1:
-                        out_port = 3
-                    else:
-                        next_switch = reverse_path[index + 1]
-                        out_port = self.graph[current][next_switch]["ports"][current]
-
-                    # Install the flow
-                    dp = self.datapaths.get(current)
-
-                    if dp is not None:
-                        self.install_flow(
-                            dp,
-                            in_port,
-                            "00:00:00:00:00:01",
-                            out_port
-                        )
-
-
-                
-                # Display output ports along the path
-                for current, next_switch in zip(path, path[1:]):
-
-                    out_port = self.graph[current][next_switch]["ports"][current]
-
-                    self.logger.info(
-                        "S%s: Output Port %s --> S%s",
-                        current, out_port, next_switch
-                    )
-            # Rebuild routes when a link comes back
-            if self.arp_table:
-                self.rebuild_routes()
-
-
-    # Detect link failure
-    @set_ev_cls(event.EventLinkDelete)
-    def link_removed(self, ev):
-
-        src = ev.link.src.dpid
-        dst = ev.link.dst.dpid
-
-        if self.graph.has_edge(src, dst):
-            self.graph.remove_edge(src, dst)
-
-            self.logger.info(
-                "Link removed: S%s - S%s",
-                src, dst
-            )
-    # Recalculate routes without the failed link
-            self.rebuild_routes()
-    # Detect switch disconnection
-    @set_ev_cls(event.EventSwitchLeave)
-    def switch_removed(self, ev):
-
-        dpid = ev.switch.dp.id
-
-        self.datapaths.pop(dpid, None)
-        self.switch_ports.pop(dpid, None)
-        self.flow_data.pop(dpid, None)
-        self.flow_snapshot.pop(dpid, None)
-        if self.graph.has_node(dpid):
-            self.graph.remove_node(dpid)
-
-        # Remove hosts attached to this switch
-        for mac, info in list(self.hosts.items()):
-            if info["switch"] == dpid:
-                del self.hosts[mac]
-
-        self.arp_table = {
-            ip: mac for ip, mac in self.arp_table.items() if mac in self.hosts
-        }
+    def prune_host_state(self):
+        self.arp_table = {ip: mac for ip, mac in self.arp_table.items() if mac in self.hosts}
+        self.last_reroute = {pair: stamp for pair, stamp in self.last_reroute.items()
+                             if all(mac in self.hosts for mac in pair)}
         for target, requests in list(self.pending_arp.items()):
-            remaining = [request for request in requests if request["switch"] != dpid]
+            remaining = [r for r in requests if self.hosts.get(r["src_mac"]) ==
+                         {"switch": r["switch"], "port": r["port"]}]
             if remaining:
                 self.pending_arp[target] = remaining
             else:
                 del self.pending_arp[target]
-        self.rebuild_routes()
-        self.logger.info(
-            "Switch S%s removed", dpid
-        )
 
-    # Discover hosts
+    def learn_host(self, mac, dpid, port):
+        if (not self.host_port_ready(dpid, port)
+                or mac == "02:00:00:00:00:fe"
+                or mac in self.port_hw_addrs.values()
+                or int(mac.split(":")[0], 16) & 1):
+            return False
+        location = {"switch": dpid, "port": port}
+        previous = self.hosts.get(mac)
+        if previous != location:
+            self.hosts[mac] = location
+            self.logger.info("Host discovered: MAC=%s, Switch=S%s, Port=%s", mac, dpid, port)
+            if previous is not None:
+                self.rebuild_routes()
+        return True
+
+    @set_ev_cls(event.EventSwitchEnter)
+    @set_ev_cls(event.EventSwitchReconnected)
+    def switch_added(self, ev):
+        dp = ev.switch.dp
+        if self.datapaths.get(dp.id) is not dp:
+            return
+        self.switch_ports[dp.id] = {p.port_no for p in ev.switch.ports
+                                    if not p.is_reserved() and p.is_live()}
+        for port in ev.switch.ports:
+            if not port.is_reserved():
+                self.port_hw_addrs[(dp.id, port.port_no)] = port.hw_addr.lower()
+        self.graph.add_node(dp.id)
+        self.mark_topology_change()
+        self.logger.info("Switch S%s discovered", dp.id)
+
+    @set_ev_cls(event.EventLinkAdd)
+    def link_added(self, ev):
+        a, b = ev.link.src, ev.link.dst
+        if any(p.dpid not in self.datapaths or p.dpid not in self.graph
+               or p.port_no not in self.switch_ports.get(p.dpid, set())
+               or self.port_hw_addrs.get((p.dpid, p.port_no)) != p.hw_addr.lower()
+               for p in (a, b)):
+            return
+        ports = {a.dpid: a.port_no, b.dpid: b.port_no}
+        if self.graph.has_edge(a.dpid, b.dpid):
+            if self.graph[a.dpid][b.dpid]["ports"] != ports:
+                self.logger.warning("Parallel links between S%s and S%s are not supported", a.dpid, b.dpid)
+            return
+        self.graph.add_edge(a.dpid, b.dpid, ports=ports)
+        self.mark_topology_change()
+        for mac, info in list(self.hosts.items()):
+            if ports.get(info["switch"]) == info["port"]:
+                del self.hosts[mac]
+        self.prune_host_state()
+        self.logger.info("Link: S%s(port %s) <--> S%s(port %s)",
+                         a.dpid, a.port_no, b.dpid, b.port_no)
+        if self.arp_table:
+            self.rebuild_routes()
+
+    @set_ev_cls(event.EventLinkDelete)
+    def link_removed(self, ev):
+        a, b = ev.link.src, ev.link.dst
+        if not self.graph.has_edge(a.dpid, b.dpid):
+            return
+        ports = self.graph[a.dpid][b.dpid]["ports"]
+        if ports != {a.dpid: a.port_no, b.dpid: b.port_no}:
+            return
+        if any(self.port_hw_addrs.get((p.dpid, p.port_no)) != p.hw_addr.lower()
+               for p in (a, b)):
+            return
+        self.graph.remove_edge(a.dpid, b.dpid)
+        self.mark_topology_change()
+        self.logger.info("Link removed: S%s - S%s", a.dpid, b.dpid)
+        self.rebuild_routes()
+
+    @set_ev_cls(event.EventPortAdd)
+    @set_ev_cls(event.EventPortModify)
+    @set_ev_cls(event.EventPortDelete)
+    def port_changed(self, ev):
+        port = ev.port
+        if port.dpid not in self.datapaths or port.is_reserved():
+            return
+        current = self.datapaths[port.dpid].ports.get(port.port_no)
+        if current is not None and current.hw_addr.lower() != port.hw_addr.lower():
+            return
+        known_mac = self.port_hw_addrs.get((port.dpid, port.port_no))
+        if isinstance(ev, event.EventPortDelete) and known_mac != port.hw_addr.lower():
+            return
+        live = not isinstance(ev, event.EventPortDelete) and port.is_live()
+        ports = self.switch_ports.setdefault(port.dpid, set())
+        was_live = port.port_no in ports
+        self.port_hw_addrs[(port.dpid, port.port_no)] = port.hw_addr.lower()
+        if live:
+            ports.add(port.port_no)
+        else:
+            ports.discard(port.port_no)
+            for mac, info in list(self.hosts.items()):
+                if info == {"switch": port.dpid, "port": port.port_no}:
+                    del self.hosts[mac]
+            self.prune_host_state()
+        if live != was_live:
+            self.mark_topology_change()
+            # Inter-switch link deletion is handled by discovery's LinkDelete.
+            if not live:
+                self.rebuild_routes()
+
+    def forget_switch(self, dpid):
+        self.datapaths.pop(dpid, None)
+        self.switch_ports.pop(dpid, None)
+        self.port_hw_addrs = {key: mac for key, mac in self.port_hw_addrs.items() if key[0] != dpid}
+        self.flow_data.pop(dpid, None)
+        self.flow_snapshot.pop(dpid, None)
+        if self.graph.has_node(dpid):
+            self.graph.remove_node(dpid)
+        self.hosts = {mac: info for mac, info in self.hosts.items() if info["switch"] != dpid}
+        self.prune_host_state()
+        self.mark_topology_change()
+        self.rebuild_routes()
+        if not self.datapaths:
+            self.graph.clear()
+            for state in (self.hosts, self.arp_table, self.pending_arp, self.switch_ports,
+                          self.port_hw_addrs, self.last_reroute, self.flow_data, self.flow_snapshot):
+                state.clear()
+            self.logger.info("Network disconnected; controller is waiting for a new topology")
+
+    @set_ev_cls(event.EventSwitchLeave)
+    def switch_removed(self, ev):
+        # A late leave from an old connection must not remove a replacement DPID.
+        dp = ev.switch.dp
+        if self.datapaths.get(dp.id) is dp:
+            self.forget_switch(dp.id)
+
+    @set_ev_cls(ofp_event.EventOFPStateChange, DEAD_DISPATCHER)
+    def datapath_disconnected(self, ev):
+        dp = ev.datapath
+        if dp.id is not None and self.datapaths.get(dp.id) is dp:
+            self.forget_switch(dp.id)
+
     @set_ev_cls(event.EventHostAdd)
     def host_added(self, ev):
-
         host = ev.host
+        if self.port_hw_addrs.get((host.port.dpid, host.port.port_no)) != host.port.hw_addr.lower():
+            return
+        self.learn_host(host.mac.lower(), host.port.dpid, host.port.port_no)
 
-        mac = host.mac
-        dpid = host.port.dpid
-        port = host.port.port_no
-        
-        # Ignore known switch-to-switch ports
-        for src, dst, data in self.graph.edges(data=True):
-
-            if dpid in (src, dst):
-                if data["ports"][dpid] == port:
-                    self.logger.info(
-                        "Ignored switch-link MAC: %s", mac
-                    )
-                    return
-
-
-        self.hosts[mac] = {
-            "switch": dpid,
-            "port": port
-        }
-
-        self.logger.info(
-            "Host discovered: MAC=%s, Switch=S%s, Port=%s",
-            mac, dpid, port
-        )
-
-        self.logger.info(
-            "Hosts discovered: %s",
-            len(self.hosts)
-        )
-
-        
-        if (
-            self.topology_name == "mynetwork"
-            and len(self.hosts) == 6
-            and self.graph.number_of_edges() == 7
-            and "00:00:00:00:00:06" in self.hosts
-        ):
-
-
-            self.logger.info(
-                "All 6 hosts discovered!"
-            )
-
-            for mac, info in sorted(self.hosts.items()):
-                self.logger.info(
-                    "%s --> S%s (port %s)",
-                    mac,
-                    info["switch"],
-                    info["port"]
-                )
-                
-            # Find the destination host
-            h6_mac = "00:00:00:00:00:06"
-
-            destination = self.hosts[h6_mac]
-
-            # Get the switch and port connected to H6
-            dst_switch = destination["switch"]
-            dst_port = destination["port"]
-
-            self.logger.info(
-                "Final step: S%s --> Output Port %s --> H6",
-                dst_switch,
-                dst_port
-            )
-
+    @set_ev_cls(event.EventHostMove)
+    def host_moved(self, ev):
+        host = ev.dst
+        if self.port_hw_addrs.get((host.port.dpid, host.port.port_no)) != host.port.hw_addr.lower():
+            return
+        self.learn_host(host.mac.lower(), host.port.dpid, host.port.port_no)
 
     # Install an OpenFlow rule
     def install_flow(self, datapath, in_port, dst_mac, out_port, src_mac=None, priority=None):
@@ -1240,6 +1170,8 @@ class HostDiscoveryController(app_manager.OSKenApp):
     def flow_stats_reply(self, ev):
 
         dp = ev.msg.datapath
+        if self.datapaths.get(dp.id) is not dp:
+            return
 
         # Monitor the dynamic IPv4 forwarding rules
         flows = [
@@ -1341,7 +1273,7 @@ class HostDiscoveryController(app_manager.OSKenApp):
                 changed = stat.byte_count - old_bytes
                 if elapsed > 0 and changed >= 0:
                     rate_mbps = changed * 8 / (elapsed * 1000000)
-                    if rate_mbps > 10.0:
+                    if rate_mbps > 0.1 * self.link_capacity_mbps:
                         streak = old_streak + 1
             self.flow_detail_snapshot[key] = (stat.byte_count, duration, streak)
             records.append({
@@ -1374,6 +1306,8 @@ class HostDiscoveryController(app_manager.OSKenApp):
     def port_stats_reply(self, ev):
 
         dp = ev.msg.datapath
+        if self.datapaths.get(dp.id) is not dp:
+            return
 
         # Map each inter-switch port to its neighboring switch
         link_ports = {}
@@ -1436,14 +1370,19 @@ class HostDiscoveryController(app_manager.OSKenApp):
                 "switch": dp.id,
                 "port": stat.port_no,
                 "rx_mbps": round(rx_mbps, 6),
-                "tx_mbps": round(tx_mbps, 6)
+                "tx_mbps": round(tx_mbps, 6),
+                "sampled_at_monotonic": now,
+                "measurement_interval_seconds": elapsed,
+                "network_generation": self.network_generation,
+                "topology_revision": self.topology_revision
             }
 
             self.port_sample_time[key] = now
 
-            # Capacity is 100 Mbps on the configured inter-switch links
+            # The configured emulated capacity is explicit; physical NIC speed
+            # does not describe a Mininet TCLink shaper.
             if stat.port_no in link_ports:
-                utilization = tx_mbps / 100.0
+                utilization = tx_mbps / self.link_capacity_mbps
                 old_ewma, old_streak = self.link_load.get(key, (utilization, 0))
                 ewma = 0.5 * utilization + 0.5 * old_ewma
                 streak = old_streak + 1 if ewma > self.congestion_threshold else 0
@@ -1458,7 +1397,7 @@ class HostDiscoveryController(app_manager.OSKenApp):
                     )
                 self.bandwidth_data[key].update({
                     "neighbor": link_ports[stat.port_no],
-                    "capacity_mbps": 100,
+                    "capacity_mbps": self.link_capacity_mbps,
                     "utilization": round(utilization, 6),
                     "utilization_percent": round(utilization * 100, 3),
                     "ewma_utilization_percent": round(ewma * 100, 3),
@@ -1574,9 +1513,18 @@ class HostDiscoveryController(app_manager.OSKenApp):
                 if mac in self.arp_table.values()
             ]
 
+            discovery = app_manager.lookup_service_brick("switches")
             data = {
                 "status": "running",
+                "last_discovery_scheduler_gap": getattr(discovery, "last_scheduler_gap", None),
+                "discovery_scheduler_gap_count": getattr(discovery, "scheduler_gap_count", 0),
                 "topology": self.topology_name,
+                "network_generation": self.network_generation,
+                "topology_revision": self.topology_revision,
+                "poll_interval_seconds": self.poll_interval,
+                "last_topology_change_monotonic": self.last_topology_change,
+                "discovery_ready": self.discovery_ready(),
+                "link_capacity_mbps": self.link_capacity_mbps,
                 "routing_mode": self.routing_mode,
                 "congestion_threshold_percent": round(self.congestion_threshold * 100, 6),
                 "switches": len(self.datapaths),
@@ -1727,7 +1675,7 @@ class HostDiscoveryController(app_manager.OSKenApp):
                 ),
                 "switches": switches,
                 "flow_scope": "directed_host_pair",
-                "elephant_threshold_mbps": 10,
+                "elephant_threshold_mbps": 0.1 * self.link_capacity_mbps,
                 "flows": sorted(
                     [item for dpid, items in self.flow_details.items()
                      if dpid in self.graph for item in items],

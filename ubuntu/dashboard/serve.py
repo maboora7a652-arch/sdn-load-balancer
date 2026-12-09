@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 LOCAL = build_opener(ProxyHandler({}))
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css")}
-ENDPOINTS = {"topology": "topology", "hosts": "sdn/hosts",
+ENDPOINTS = {"status": "sdn/status", "topology": "topology", "hosts": "sdn/hosts",
              "bandwidth": "sdn/bandwidth", "flows": "flows"}
 
 

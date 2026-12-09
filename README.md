@@ -52,7 +52,7 @@ A flow is one **directed IPv4 MAC-address pair**, not a separate TCP/UDP five-tu
 bash "$HOME/sdn-project/setup.sh"
 ```
 
-The setup script installs Ubuntu system packages, including both iperf and iperf3, and creates `~/sdn-lab/.venv` if needed. An existing working controller environment is reused without a pip upgrade. Network access is required to install packages. The recorded lab uses Ubuntu 22.04 / Python 3.10; a complete fresh installation on another machine has not been tested.
+The setup script installs Ubuntu system packages, including both iperf and iperf3, and creates `~/sdn-lab/.venv` if needed. When an existing controller environment is found, it checks the required commands and reuses that environment without apt or pip operations. Network access is required for a new dependency installation. The recorded lab uses Ubuntu 22.04 / Python 3.10; a complete fresh installation on another machine has not been tested.
 
 The resulting layout is:
 
@@ -94,20 +94,20 @@ The working installation remains `~/sdn-project`, with the same launch commands.
 sudo python3 "/media/sf_sdn_transfer/ubuntu/update_local.py"
 ```
 
-The updater now reads the standalone Ubuntu folder itself. It saves a differing active controller, keeps differing local raw-result files and retains the existing environment. Reports/media and AI handoff files are also copied when the full repository is present beside this folder; they are not required by the standalone runtime.
+The updater reads the standalone Ubuntu folder itself. It saves a differing active controller without deleting older backups, keeps both versions of conflicting result files under distinct names, and retains the existing environment. This updates runtime files only; report/media authoring is separate. Fouad's original Ubuntu project was adopted and checked on December 9; a later Windows edit still needs an explicit update before reaching the VM.
 
 ```bash
 cmp -s "$HOME/sdn-project/README.md" "/media/sf_sdn_transfer/ubuntu/README.md" && echo "README is up to date"
 ```
 
-Windows edits do not update the VM automatically. The updater does not restart processes or install packages. Actual Ubuntu synchronization remains unconfirmed until it is run there.
+Windows edits do not update the VM automatically. The updater does not restart processes or install packages. Do not run it while the lab is active or overwrite newer Ubuntu work without reviewing the differences.
 
 ## Run on the configured Ubuntu VM
 
 The independent project is `~/sdn-project`; the existing controller environment is `~/sdn-lab/.venv`. Open three terminals, starting the controller first:
 
 ```bash
-bash ~/sdn-project/run.sh controller grid
+bash ~/sdn-project/run.sh controller
 ```
 
 ```bash
@@ -118,7 +118,7 @@ bash ~/sdn-project/run.sh network grid
 bash ~/sdn-project/run.sh dashboard
 ```
 
-Open **http://127.0.0.1:8081** inside Ubuntu and select H1 to H6. Wait for six switches and seven links. At the `mininet>` prompt:
+The controller starts in `auto` mode. Open **http://127.0.0.1:8081** inside Ubuntu and select H1 to H6. Wait for six switches, seven links and `discovery_ready: true` in `/sdn/status`. At the `mininet>` prompt:
 
 ```text
 pingall
@@ -135,31 +135,49 @@ py __import__('runpy').run_path('experiments/link_failure_demo.py', init_globals
 
 It sends roughly 60 seconds of ping, takes S5-S6 down for at least 15 seconds, and restores it. It stops before cutting if the initial route does not match its scenario. The Arabic run guide includes the independent H2-H6 alternative.
 
-To stop, enter `exit` in Mininet and use Ctrl+C in the controller and dashboard terminals. For the fat-tree, restart the first two launchers with `fattree` instead of `grid`, wait for 20 switches and 32 links, and run `pingall 2`.
+To switch to the fat-tree, enter `exit` in Mininet and keep the controller and dashboard running. In another Ubuntu terminal, wait until the API reports zero switches, links and hosts:
+
+```bash
+curl -sS --max-time 3 http://127.0.0.1:8080/sdn/status | python3 -m json.tool
+```
+
+Then start only the new network:
+
+```bash
+bash ~/sdn-project/run.sh network fattree
+```
+
+Wait for 20 switches, 32 links and `discovery_ready: true`, select H1 to H16 in the dashboard, then run `pingall 2` in Mininet. The saved adoption check `mininet-lifecycle-20261209T183925Z.json` verified both topologies under the same controller PID23295 and recorded the actual controller source under `~/sdn-project`. It is a connectivity/lifecycle check, not a throughput benchmark.
+
+To finish the whole demo, enter `exit` in Mininet and use Ctrl+C in the controller and dashboard terminals.
 
 ## Parameters and observation
 
 | Parameter | Default / rule |
 | --- | --- |
 | Poll interval | 5 seconds; configurable from 2 to 5 |
-| Elephant | Ingress rate above 10 Mbps for two periods |
+| Elephant | Ingress rate above 10% of the configured capacity for two periods; 10 Mbps at the default 100 Mbps |
 | Congestion | EWMA alpha=0.5, above 70% for two periods |
 | Candidate paths | Up to k=3 shortest simple paths |
 | Improvement | At least 15 percentage points |
 | Hold-down | 30 seconds for each directed pair |
 | Dashboard refresh | About 1 second after the preceding request completes |
 
-`SDN_POLL_INTERVAL`, `SDN_CONGESTION_PERCENT` and `SDN_ROUTING_MODE` are read when the controller process starts. Modes are `shortest`, `ecmp` and `balanced`. `SDN_TOPOLOGY` selects `mynetwork` or `fattree4`; the launcher handles these names.
+`SDN_POLL_INTERVAL`, `SDN_CONGESTION_PERCENT`, `SDN_LINK_CAPACITY_MBPS` and `SDN_ROUTING_MODE` are read when the controller process starts. Modes are `shortest`, `ecmp` and `balanced`. `SDN_TOPOLOGY` defaults to `auto`; old grid/fat-tree labels are accepted as metadata, without fixed switch-count discovery gates. Configure the common link capacity explicitly to match Mininet TCLink; LLDP does not discover its traffic-shaper limit.
+
+The controller supports the tested OpenFlow 1.3 Layer 2 scenarios with unique IPv4/MAC identities, bidirectional switch links, one link per switch pair and a known common capacity. Readiness is based on port inventory and a quiet discovery period, not proof that every possible unknown topology is complete. The dashboard retains the grid/fat-tree layouts and uses a general layout for other switch IDs.
 
 The controller supplies `/topology`, `/links`, `/flows`, `/sdn/status`, `/sdn/hosts` and `/sdn/bandwidth`. Original `/sdn/` topology/links/flows aliases remain available. `/flows` retains switch-local totals and ingress directed-pair details.
 
 ## Current recorded results
 
-These are measurements of the saved workloads, not guarantees for every VM or traffic matrix. The repeated November 25 comparisons used 64k HTB shaping before the final November 26 LLDP wait correction. The November 26 calibration is a separate homogeneous five-run batch.
+These are measurements of the saved workloads, not guarantees for every VM or traffic matrix. The December 9 calibration batches use the adopted general controller and revised iperf3 process handling. The repeated November 25 comparisons used 64k HTB shaping before the November 26 LLDP wait correction. Keep all three versions separate; the current report and explainer retain their documented November data.
 
 | Experiment | Recorded result | Raw source under `ubuntu/experiments/results/` in this repository |
 | --- | --- | --- |
-| Latest iperf3 accuracy, n=5 | Mean error **3.116%**, sample SD **0.181 pp** | `accuracy-20261126T124854Z.json` |
+| Adopted Grid iperf3 accuracy, n=5 | Mean error **3.042%**, sample SD **0.140 pp** | `accuracy-20261209T173003Z-18hydmbx.json` |
+| Adopted fat-tree iperf3 accuracy, n=5 | Mean error **2.982%**, sample SD **0.026 pp** | `accuracy-20261209T174950Z-s0rq2uiz.json` |
+| Report's November 26 iperf3 accuracy, n=5 | Mean error **3.116%**, sample SD **0.181 pp** | `accuracy-20261126T124854Z.json` |
 | H6 receiver, 85+30 Mbps workload | Shortest **68.90**, balanced **79.60 Mbps** | `compare-grid-20261125T194357Z/` |
 | H5 receiver, same workload | Shortest **19.30**, balanced **27.42 Mbps** | Same batch |
 | Ten flows, mean peak TX | ECMP **47.96%**, shortest **56.20%**, balanced **56.50%** | `ten-flows-20261125T200721Z/` |
@@ -180,7 +198,7 @@ In a running fat-tree Mininet session:
 py __import__('runpy').run_path('experiments/bandwidth_accuracy.py', init_globals=dict(net=net)) and None
 ```
 
-This starts five 30-second, 5 Mbps UDP trials. The script uses installed iperf3 and preserves stopped runs. A resumed file can combine configurations if code changed between attempts; keep its provenance explicit.
+This starts five 30-second, 5 Mbps UDP trials. The script waits for the receiver's TCP listener, checks both processes' exit status and atomically saves each completed trial. Process failure and invalid measurement are distinct outcomes; a `Saved` line alone does not prove success. A resumed file can combine configurations if code changed between attempts; keep its provenance explicit. The Arabic guide also offers one round as a quick alternative, not an extra step before five rounds.
 
 Standalone batches create and clean up their own fresh grids. Stop an interactive Mininet and controller first:
 
@@ -195,7 +213,7 @@ python3 ~/sdn-project/experiments/check_logic.py
 python3 ~/sdn-project/experiments/check_sync.py
 ```
 
-The 16 logic tests cover actual method bodies and an exported OS-Ken source fixture, including the bounded LLDP wait. The updater checks separately cover preservation of existing results and controller backups. These are offline regressions, not an emulation of the full OS-Ken/Mininet runtime.
+The adopted Ubuntu check recorded 59 tests: 16 logic, 18 calibration diagnostics, 12 controller lifecycle, 6 discovery pause and 7 installation/update checks. Lifecycle/discovery tests import the installed OS-Ken runtime. The Windows integration repeated 40 tests successfully; the symlink installation test requires a privilege unavailable in that Windows process, and OS-Ken-dependent tests were not rerun there. The saved live Mininet and OpenFlow checks are separate from these local regressions. Do not run automatic network checks alongside the interactive lab.
 
 ## C1 OpenFlow capture
 
@@ -203,7 +221,7 @@ The 16 logic tests cover actual method bodies and an exported OS-Ken source fixt
 
 ## Limits and remaining course material
 
-- Discovery churn has occurred in extended controller sessions, including supplied logs. A local patch bounds one reproducible indefinite LLDP wait; a complete accuracy batch does not prove that all topology instability is resolved.
+- Discovery churn and guest scheduling pauses have occurred in extended sessions. The current code bounds the LLDP wait and allows real LLDP revalidation after a checker scheduling gap; it does not manufacture receive timestamps. Completed calibration and lifecycle checks do not establish that every intermittent delay is resolved.
 - High-load UDP loss is retained in the raw data. The adaptive policy does not improve every workload or every metric.
 - The 30-second hold-down is implemented and regression-tested, but its effect has not been isolated in a completed live test.
 - Cold-start reachability and rate samples can differ from warmed-up operation. Port TX includes framing and background traffic. Delay results are ping RTT, not one-way latency.

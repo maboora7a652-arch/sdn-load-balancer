@@ -1,88 +1,76 @@
-"""File-preservation checks for the independent Ubuntu updater."""
-import runpy
-import tempfile
-import unittest
+"""Installation/update preservation checks in temporary directories only."""
 from pathlib import Path
+import contextlib,io,os,runpy,tempfile,unittest
 
-
-ROOT = Path(__file__).resolve().parents[1]
-helpers = runpy.run_path(str(ROOT / "update_local.py"))
-installer = runpy.run_path(str(ROOT / "install_local.py"))["install_project"]
+ROOT=Path(__file__).resolve().parents[1]
+install=runpy.run_path(str(ROOT/'install_local.py'))
+update=runpy.run_path(str(ROOT/'update_local.py'))
 
 
 class SyncChecks(unittest.TestCase):
-    def test_standalone_install_uses_only_the_ubuntu_folder(self):
-        with tempfile.TemporaryDirectory() as folder:
-            target = Path(folder) / "sdn-project"
-            installer(ROOT, target)
-            for name in ("run.sh", "setup.sh", "requirements.txt", "README.md",
-                         "vm-source/rest_api_controller.py", "vm-source/custom_topology.py",
-                         "dashboard/serve.py", "experiments/grid_demo.py", "c1/first_controller.py"):
-                self.assertEqual((target / name).read_bytes(), (ROOT / name).read_bytes())
-            self.assertFalse((target / "ubuntu").exists())
-            if (ROOT / "ai-handoff").is_dir():
-                self.assertEqual((target / "ai-handoff/README.md").read_bytes(),
-                                 (ROOT / "ai-handoff/README.md").read_bytes())
+    def source(self,base):
+        source=base/'release';source.mkdir()
+        for directory in ['vm-source','experiments','dashboard','c1']:(source/directory).mkdir()
+        for name in ['run.sh','setup.sh','requirements.txt','README.md','install_local.py','update_local.py',
+                     'vm-source/rest_api_controller.py','vm-source/custom_topology.py',
+                     'experiments/grid_demo.py','dashboard/serve.py']:
+            (source/name).write_text('fixture data\n')
+        return source
 
-    def test_install_refuses_to_replace_an_existing_project(self):
-        with tempfile.TemporaryDirectory() as folder:
-            target = Path(folder) / "sdn-project"
-            target.mkdir()
-            result = target / "local-result.json"
-            result.write_bytes(b"student result")
-            with self.assertRaisesRegex(SystemExit, "Existing files were preserved"):
-                installer(ROOT, target)
-            self.assertEqual(result.read_bytes(), b"student result")
+    def test_fresh_install_copies_runtime_but_not_caches_or_secrets(self):
+        with tempfile.TemporaryDirectory()as temp:
+            base=Path(temp);source=self.source(base);target=base/'project'
+            (source/'experiments/__pycache__').mkdir();(source/'experiments/__pycache__/x.pyc').write_bytes(b'cache')
+            (source/'experiments/.aws').mkdir();(source/'experiments/.aws/credentials').write_text('test fixture')
+            with contextlib.redirect_stdout(io.StringIO()):install['install_project'](source,target)
+            self.assertEqual((target/'vm-source/rest_api_controller.py').read_bytes(),(source/'vm-source/rest_api_controller.py').read_bytes())
+            self.assertFalse((target/'experiments/__pycache__').exists());self.assertFalse((target/'experiments/.aws').exists())
 
-    def test_different_existing_result_is_kept(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            source = root / "incoming.json"
-            project = root / "project"
-            project.mkdir()
-            target = project / "result.json"
-            source.write_bytes(b"incoming")
-            target.write_bytes(b"student result")
-            self.assertEqual(helpers["copy_file"](source, target, project, preserve_existing=True), "preserved")
-            self.assertEqual(target.read_bytes(), b"student result")
+    def test_install_refuses_existing_target_without_changes(self):
+        with tempfile.TemporaryDirectory()as temp:
+            base=Path(temp);source=self.source(base);target=base/'project';target.mkdir();(target/'keep').write_text('old')
+            with self.assertRaises(SystemExit):install['install_project'](source,target)
+            self.assertEqual((target/'keep').read_text(),'old')
 
-    def test_update_replaces_content_and_preserves_unchanged_files(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            source = root / "source.py"
-            project = root / "project"
-            project.mkdir()
-            target = project / "sub/code.py"
-            source.write_bytes(b"print('new')\n")
-            self.assertEqual(helpers["copy_file"](source, target, project), "updated")
-            stamp = target.stat().st_mtime_ns
-            self.assertEqual(helpers["copy_file"](source, target, project), "unchanged")
-            self.assertEqual(target.stat().st_mtime_ns, stamp)
-            self.assertEqual(target.read_bytes(), source.read_bytes())
+    def test_install_refuses_source_symlinks(self):
+        with tempfile.TemporaryDirectory()as temp:
+            base=Path(temp);source=self.source(base);(source/'experiments/external').symlink_to(base)
+            with self.assertRaises(SystemExit):install['install_project'](source,base/'project')
 
-    def test_destination_cannot_escape_project(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            source = root / "incoming.py"
-            project = root / "project"
-            project.mkdir()
-            source.write_bytes(b"new")
-            target = project / "../outside.py"
-            with self.assertRaisesRegex(ValueError, "leaves"):
-                helpers["copy_file"](source, target, project)
-            self.assertFalse(target.exists())
+    def test_update_saves_both_result_versions_and_reuses_identical_import(self):
+        with tempfile.TemporaryDirectory()as temp:
+            base=Path(temp);project=base/'project';project.mkdir();source=base/'incoming.json';source.write_text('new')
+            dest=project/'result.json';dest.write_text('old')
+            self.assertEqual(update['copy_file'](source,dest,project,preserve_existing=True),'conflict_saved')
+            self.assertEqual(dest.read_text(),'old');copies=list(project.glob('result.incoming-*.json'))
+            self.assertEqual(len(copies),1);self.assertEqual(copies[0].read_text(),'new')
+            self.assertEqual(update['copy_file'](source,dest,project,preserve_existing=True),'unchanged')
+            self.assertEqual(len(list(project.glob('result.incoming-*.json'))),1)
 
-    def test_only_changed_controller_is_backed_up(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            source, current = root / "new.py", root / "active.py"
-            source.write_bytes(b"new")
-            current.write_bytes(b"working")
-            backup = helpers["backup_controller"](source, current, root / "backups")
-            self.assertEqual(backup.read_bytes(), b"working")
-            current.write_bytes(b"new")
-            self.assertIsNone(helpers["backup_controller"](source, current, root / "backups"))
+    def test_updater_preserves_every_old_controller_backup(self):
+        with tempfile.TemporaryDirectory()as temp:
+            base=Path(temp);folder=base/'backups';folder.mkdir();old=[]
+            for i in range(7):
+                p=folder/('controller-before-sync-old-%d.py'%i);p.write_text(str(i));old.append(p)
+            source=base/'new.py';current=base/'current.py';source.write_text('new');current.write_text('old')
+            backup=update['backup_controller'](source,current,folder)
+            self.assertEqual(backup.read_text(),'old');self.assertTrue(all(p.exists()for p in old))
+            self.assertEqual(len(list(folder.iterdir())),8)
+
+    def test_updater_refuses_destination_outside_project(self):
+        with tempfile.TemporaryDirectory()as temp:
+            base=Path(temp);project=base/'project';project.mkdir();source=base/'new';source.write_text('new')
+            with self.assertRaises(ValueError):update['copy_file'](source,base/'outside',project)
+
+    def test_legacy_exec_uses_project_cwd_without_a_shared_folder(self):
+        previous=Path.cwd()
+        try:
+            os.chdir(ROOT)
+            for name in ['grid_demo.py','link_failure_demo.py','hold_down_demo.py','bandwidth_accuracy.py']:
+                namespace={'__name__':'legacy_fixture'}
+                exec(compile((ROOT/'experiments'/name).read_text(),name,'exec'),namespace)
+                self.assertEqual(namespace['EXPERIMENTS'],ROOT/'experiments')
+        finally:os.chdir(previous)
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__=='__main__':unittest.main()

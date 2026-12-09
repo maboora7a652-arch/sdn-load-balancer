@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # Legacy Mininet exec(open(...)) calls have no __file__; runpy supplies it.
-EXPERIMENTS = Path(globals().get("__file__", "/media/sf_sdn_transfer/experiments/hold_down_demo.py")).resolve().parent
+EXPERIMENTS = Path(globals().get("__file__", Path.cwd() / "experiments/hold_down_demo.py")).resolve().parent
 
 
 def run_hold_down(network):

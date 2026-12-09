@@ -1,0 +1,114 @@
+{
+  "test_kind": "synthetic_openflow_switches_real_osken_process",
+  "mininet": false,
+  "performance_measurement": false,
+  "phases": [
+    {
+      "name": "grid",
+      "status": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 1,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 6,
+        "links": 7,
+        "hosts": 0
+      },
+      "path": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "priority": 20,
+      "same_controller_pid": 7026,
+      "after_disconnect": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 1,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      }
+    },
+    {
+      "name": "fattree",
+      "status": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 2,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 20,
+        "links": 32,
+        "hosts": 0
+      },
+      "path": [
+        1,
+        9,
+        17,
+        15,
+        8
+      ],
+      "priority": 20,
+      "same_controller_pid": 7026,
+      "after_disconnect": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 2,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      }
+    },
+    {
+      "name": "custom",
+      "status": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 3,
+        "discovery_ready": true,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 3,
+        "links": 2,
+        "hosts": 0
+      },
+      "path": [
+        101,
+        205,
+        900
+      ],
+      "priority": 20,
+      "same_controller_pid": 7026,
+      "after_disconnect": {
+        "status": "running",
+        "topology": "auto",
+        "network_generation": 3,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      }
+    }
+  ],
+  "controller_pid": 7026,
+  "passed": true
+}

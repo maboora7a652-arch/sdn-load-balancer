@@ -1,0 +1,39 @@
+{
+  "verified": true,
+  "completed_runs": 5,
+  "mean_error_percent": 3.3935185375000425,
+  "sample_sd_error_percentage_points": 0.20681310945040665,
+  "errors_percent": [
+    3.1937384847037316,
+    3.6320414982404645,
+    3.438573384873711,
+    3.5370116843412593,
+    3.1662276353410466
+  ],
+  "controller_path": [
+    1,
+    9,
+    17,
+    15,
+    8
+  ],
+  "topology_changes_during_calibration": 0,
+  "rest_errors_during_calibration": 0,
+  "sample_count": 15,
+  "sample_age_seconds_range": [
+    1.5593828099990787,
+    4.755006400999264
+  ],
+  "receiver_cleanup_race_trial": 3,
+  "receiver_cleanup_race_evidence": {
+    "client_exit_before_cleanup": 0,
+    "server_exit_before_cleanup": null,
+    "script_terminated_server": true,
+    "server_exit_after_cleanup": 1,
+    "observed_message": "interrupt - the server has terminated"
+  },
+  "post_batch_change": "After successful client exit, allow a one-off receiver up to 2 seconds to finish naturally; keep timeout/cleanup explicit.",
+  "post_batch_validation": "36 logic/lifecycle/diagnostic checks passed. The small post-batch cleanup change was not followed by another Mininet batch.",
+  "verified_batch_source_checkpoint": "/home/fouad/sdn-review-20261207-174946/ai-handoff/checkpoints/before-receiver-exit-grace-20261207T181614Z/bandwidth_accuracy.py",
+  "limits": "One fresh five-run low-load Mininet calibration, not proof of universal stability or a root cause for every historical Stopped event."
+}

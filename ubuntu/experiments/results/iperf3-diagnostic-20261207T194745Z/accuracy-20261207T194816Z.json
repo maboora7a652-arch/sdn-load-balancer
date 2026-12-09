@@ -1,0 +1,622 @@
+{
+  "tool": "iperf3",
+  "requested_bps": 5000000,
+  "source": "h1",
+  "target": "h16",
+  "requested_runs": 5,
+  "started_unix": 1796672896.2248654,
+  "started_monotonic": 18189.054688564,
+  "trials": [
+    {
+      "path": [
+        1,
+        9,
+        17,
+        15,
+        8
+      ],
+      "samples": [
+        {
+          "elapsed": 12.270689009001217,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18203.244278956,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000386,
+          "tx_mbps": 5.17857,
+          "sampled_at_monotonic": 18199.094456801,
+          "measurement_interval_seconds": 4.977031274000183,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.051786,
+          "utilization_percent": 5.179,
+          "ewma_utilization_percent": 3.338,
+          "congested_periods": 0,
+          "congested": false
+        },
+        {
+          "elapsed": 17.253312304001156,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18208.226902073,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000479,
+          "tx_mbps": 5.140337,
+          "sampled_at_monotonic": 18204.101758264,
+          "measurement_interval_seconds": 5.007301462999749,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.051403,
+          "utilization_percent": 5.14,
+          "ewma_utilization_percent": 4.239,
+          "congested_periods": 0,
+          "congested": false
+        },
+        {
+          "elapsed": 22.396184091001487,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18213.369773634,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000376,
+          "tx_mbps": 5.048279,
+          "sampled_at_monotonic": 18209.209416003,
+          "measurement_interval_seconds": 5.107657738997659,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.050483,
+          "utilization_percent": 5.048,
+          "ewma_utilization_percent": 4.644,
+          "congested_periods": 0,
+          "congested": false
+        }
+      ],
+      "started_unix": 1796672897.5359676,
+      "started_monotonic": 18190.365790118,
+      "events": [
+        {
+          "monotonic": 18203.238532897,
+          "stage": "sample_12s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        },
+        {
+          "monotonic": 18208.223523768,
+          "stage": "sample_17s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        },
+        {
+          "monotonic": 18213.366480371,
+          "stage": "sample_22s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        }
+      ],
+      "client_command": [
+        "iperf3",
+        "-c",
+        "10.0.0.16",
+        "-p",
+        "5710",
+        "-u",
+        "-b",
+        "5000000",
+        "-l",
+        "1400",
+        "-i",
+        "1",
+        "-t",
+        "30",
+        "-J"
+      ],
+      "client_launch_monotonic": 18190.9735878,
+      "client_launch_unix": 1796672898.1437705,
+      "stage_before_cleanup": "client_completion",
+      "processes_before_cleanup": {
+        "client": {
+          "pid": 27152,
+          "returncode": 0
+        },
+        "server": {
+          "pid": 27151,
+          "returncode": 0
+        }
+      },
+      "terminated_by_cleanup": [],
+      "processes_after_cleanup": {
+        "client": {
+          "pid": 27152,
+          "returncode": 0
+        },
+        "server": {
+          "pid": 27151,
+          "returncode": 0
+        }
+      },
+      "finished_monotonic": 18221.458371694,
+      "finished_unix": 1796672928.6285517,
+      "sender_output": "{\n\t\"start\":\t{\n\t\t\"connected\":\t[{\n\t\t\t\t\"socket\":\t7,\n\t\t\t\t\"local_host\":\t\"10.0.0.1\",\n\t\t\t\t\"local_port\":\t42193,\n\t\t\t\t\"remote_host\":\t\"10.0.0.16\",\n\t\t\t\t\"remote_port\":\t5710\n\t\t\t}],\n\t\t\"version\":\t\"iperf 3.9\",\n\t\t\"system_info\":\t\"Linux MSD3 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64\",\n\t\t\"timestamp\":\t{\n\t\t\t\"time\":\t\"Mon, 07 Dec 2026 19:48:18 GMT\",\n\t\t\t\"timesecs\":\t1796672898\n\t\t},\n\t\t\"connecting_to\":\t{\n\t\t\t\"host\":\t\"10.0.0.16\",\n\t\t\t\"port\":\t5710\n\t\t},\n\t\t\"cookie\":\t\"sn4dgcipqgv7xmesr7oauqd5ffnh7mfo56mx\",\n\t\t\"sock_bufsize\":\t0,\n\t\t\"sndbuf_actual\":\t212992,\n\t\t\"rcvbuf_actual\":\t212992,\n\t\t\"test_start\":\t{\n\t\t\t\"protocol\":\t\"UDP\",\n\t\t\t\"num_streams\":\t1,\n\t\t\t\"blksize\":\t1400,\n\t\t\t\"omit\":\t0,\n\t\t\t\"duration\":\t30,\n\t\t\t\"bytes\":\t0,\n\t\t\t\"blocks\":\t0,\n\t\t\t\"reverse\":\t0,\n\t\t\t\"tos\":\t0\n\t\t}\n\t},\n\t\"intervals\":\t[{\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t0,\n\t\t\t\t\t\"end\":\t1.000239,\n\t\t\t\t\t\"seconds\":\t1.0002390146255493,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5005203.6831158819,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t0,\n\t\t\t\t\"end\":\t1.000239,\n\t\t\t\t\"seconds\":\t1.0002390146255493,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5005203.6831158819,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t1.000239,\n\t\t\t\t\t\"end\":\t2.000299,\n\t\t\t\t\t\"seconds\":\t1.000059962272644,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994900.4944147244,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t1.000239,\n\t\t\t\t\"end\":\t2.000299,\n\t\t\t\t\"seconds\":\t1.000059962272644,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994900.4944147244,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t2.000299,\n\t\t\t\t\t\"end\":\t3.000532,\n\t\t\t\t\t\"seconds\":\t1.0002330541610718,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5005233.5095034745,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t2.000299,\n\t\t\t\t\"end\":\t3.000532,\n\t\t\t\t\"seconds\":\t1.0002330541610718,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5005233.5095034745,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t3.000532,\n\t\t\t\t\t\"end\":\t4.000611,\n\t\t\t\t\t\"seconds\":\t1.0000790357589722,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994805.2317775879,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t3.000532,\n\t\t\t\t\"end\":\t4.000611,\n\t\t\t\t\"seconds\":\t1.0000790357589722,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994805.2317775879,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t4.000611,\n\t\t\t\t\t\"end\":\t5.000057,\n\t\t\t\t\t\"seconds\":\t0.99944597482681274,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4997969.0006411644,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t4.000611,\n\t\t\t\t\"end\":\t5.000057,\n\t\t\t\t\"seconds\":\t0.99944597482681274,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4997969.0006411644,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t5.000057,\n\t\t\t\t\t\"end\":\t6.000463,\n\t\t\t\t\t\"seconds\":\t1.00040602684021,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5004368.0922362618,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t5.000057,\n\t\t\t\t\"end\":\t6.000463,\n\t\t\t\t\"seconds\":\t1.00040602684021,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5004368.0922362618,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t6.000463,\n\t\t\t\t\t\"end\":\t7.000088,\n\t\t\t\t\t\"seconds\":\t0.999625027179718,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4997073.76684351,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t6.000463,\n\t\t\t\t\"end\":\t7.000088,\n\t\t\t\t\"seconds\":\t0.999625027179718,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4997073.76684351,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t7.000088,\n\t\t\t\t\t\"end\":\t8.031413,\n\t\t\t\t\t\"seconds\":\t1.0313249826431274,\n\t\t\t\t\t\"bytes\":\t596400,\n\t\t\t\t\t\"bits_per_second\":\t4626281.8028243119,\n\t\t\t\t\t\"packets\":\t426,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t7.000088,\n\t\t\t\t\"end\":\t8.031413,\n\t\t\t\t\"seconds\":\t1.0313249826431274,\n\t\t\t\t\"bytes\":\t596400,\n\t\t\t\t\"bits_per_second\":\t4626281.8028243119,\n\t\t\t\t\"packets\":\t426,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t8.031413,\n\t\t\t\t\t\"end\":\t9.000413,\n\t\t\t\t\t\"seconds\":\t0.968999981880188,\n\t\t\t\t\t\"bytes\":\t653800,\n\t\t\t\t\t\"bits_per_second\":\t5397729.7190978825,\n\t\t\t\t\t\"packets\":\t467,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t8.031413,\n\t\t\t\t\"end\":\t9.000413,\n\t\t\t\t\"seconds\":\t0.968999981880188,\n\t\t\t\t\"bytes\":\t653800,\n\t\t\t\t\"bits_per_second\":\t5397729.7190978825,\n\t\t\t\t\"packets\":\t467,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t9.000413,\n\t\t\t\t\t\"end\":\t10.000057,\n\t\t\t\t\t\"seconds\":\t0.99964398145675659,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5008183.0060181,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t9.000413,\n\t\t\t\t\"end\":\t10.000057,\n\t\t\t\t\"seconds\":\t0.99964398145675659,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5008183.0060181,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t10.000057,\n\t\t\t\t\t\"end\":\t11.000584,\n\t\t\t\t\t\"seconds\":\t1.000527024269104,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4992568.7950798217,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t10.000057,\n\t\t\t\t\"end\":\t11.000584,\n\t\t\t\t\"seconds\":\t1.000527024269104,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4992568.7950798217,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t11.000584,\n\t\t\t\t\t\"end\":\t12.000355,\n\t\t\t\t\t\"seconds\":\t0.999770998954773,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4996344.1680367943,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t11.000584,\n\t\t\t\t\"end\":\t12.000355,\n\t\t\t\t\"seconds\":\t0.999770998954773,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4996344.1680367943,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t12.000355,\n\t\t\t\t\t\"end\":\t13.003157,\n\t\t\t\t\t\"seconds\":\t1.0028020143508911,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t4992411.1921939235,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t12.000355,\n\t\t\t\t\"end\":\t13.003157,\n\t\t\t\t\"seconds\":\t1.0028020143508911,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t4992411.1921939235,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t13.003157,\n\t\t\t\t\t\"end\":\t14.000575,\n\t\t\t\t\t\"seconds\":\t0.997417986392975,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t5008131.0625492679,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t13.003157,\n\t\t\t\t\"end\":\t14.000575,\n\t\t\t\t\"seconds\":\t0.997417986392975,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t5008131.0625492679,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t14.000575,\n\t\t\t\t\t\"end\":\t15.000008,\n\t\t\t\t\t\"seconds\":\t0.99943298101425171,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5009240.3343737656,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t14.000575,\n\t\t\t\t\"end\":\t15.000008,\n\t\t\t\t\"seconds\":\t0.99943298101425171,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5009240.3343737656,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t15.000008,\n\t\t\t\t\t\"end\":\t16.001067,\n\t\t\t\t\t\"seconds\":\t1.0010590553283691,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4989915.4035038082,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t15.000008,\n\t\t\t\t\"end\":\t16.001067,\n\t\t\t\t\"seconds\":\t1.0010590553283691,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4989915.4035038082,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t16.001067,\n\t\t\t\t\t\"end\":\t17.009943,\n\t\t\t\t\t\"seconds\":\t1.0088759660720825,\n\t\t\t\t\t\"bytes\":\t583800,\n\t\t\t\t\t\"bits_per_second\":\t4629310.3979704753,\n\t\t\t\t\t\"packets\":\t417,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t16.001067,\n\t\t\t\t\"end\":\t17.009943,\n\t\t\t\t\"seconds\":\t1.0088759660720825,\n\t\t\t\t\"bytes\":\t583800,\n\t\t\t\t\"bits_per_second\":\t4629310.3979704753,\n\t\t\t\t\"packets\":\t417,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t17.009943,\n\t\t\t\t\t\"end\":\t18.000074,\n\t\t\t\t\t\"seconds\":\t0.99013102054595947,\n\t\t\t\t\t\"bytes\":\t665000,\n\t\t\t\t\t\"bits_per_second\":\t5373026.2860227786,\n\t\t\t\t\t\"packets\":\t475,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t17.009943,\n\t\t\t\t\"end\":\t18.000074,\n\t\t\t\t\"seconds\":\t0.99013102054595947,\n\t\t\t\t\"bytes\":\t665000,\n\t\t\t\t\"bits_per_second\":\t5373026.2860227786,\n\t\t\t\t\"packets\":\t475,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t18.000074,\n\t\t\t\t\t\"end\":\t19.000092,\n\t\t\t\t\t\"seconds\":\t1.0000180006027222,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5006309.8834046852,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t18.000074,\n\t\t\t\t\"end\":\t19.000092,\n\t\t\t\t\"seconds\":\t1.0000180006027222,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5006309.8834046852,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t19.000092,\n\t\t\t\t\t\"end\":\t20.000264,\n\t\t\t\t\t\"seconds\":\t1.0001720190048218,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5005538.95217085,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t19.000092,\n\t\t\t\t\"end\":\t20.000264,\n\t\t\t\t\"seconds\":\t1.0001720190048218,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5005538.95217085,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t20.000264,\n\t\t\t\t\t\"end\":\t21.000311,\n\t\t\t\t\t\"seconds\":\t1.000046968460083,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994965.3941672677,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t20.000264,\n\t\t\t\t\"end\":\t21.000311,\n\t\t\t\t\"seconds\":\t1.000046968460083,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994965.3941672677,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t21.000311,\n\t\t\t\t\t\"end\":\t22.000139,\n\t\t\t\t\t\"seconds\":\t0.99982798099517822,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4996059.4171689721,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t21.000311,\n\t\t\t\t\"end\":\t22.000139,\n\t\t\t\t\"seconds\":\t0.99982798099517822,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4996059.4171689721,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t22.000139,\n\t\t\t\t\t\"end\":\t23.000712,\n\t\t\t\t\t\"seconds\":\t1.0005730390548706,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5003532.78030456,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t22.000139,\n\t\t\t\t\"end\":\t23.000712,\n\t\t\t\t\"seconds\":\t1.0005730390548706,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5003532.78030456,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t23.000712,\n\t\t\t\t\t\"end\":\t24.000709,\n\t\t\t\t\t\"seconds\":\t0.99999701976776123,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995214.8869004454,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t23.000712,\n\t\t\t\t\"end\":\t24.000709,\n\t\t\t\t\"seconds\":\t0.99999701976776123,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995214.8869004454,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t24.000709,\n\t\t\t\t\t\"end\":\t25.000611,\n\t\t\t\t\t\"seconds\":\t0.99990200996398926,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5006890.6253926838,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t24.000709,\n\t\t\t\t\"end\":\t25.000611,\n\t\t\t\t\"seconds\":\t0.99990200996398926,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5006890.6253926838,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t25.000611,\n\t\t\t\t\t\"end\":\t26.000739,\n\t\t\t\t\t\"seconds\":\t1.0001280307769775,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994560.5425330782,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t25.000611,\n\t\t\t\t\"end\":\t26.000739,\n\t\t\t\t\"seconds\":\t1.0001280307769775,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994560.5425330782,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t26.000739,\n\t\t\t\t\t\"end\":\t27.000686,\n\t\t\t\t\t\"seconds\":\t0.99994701147079468,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5006665.29583025,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t26.000739,\n\t\t\t\t\"end\":\t27.000686,\n\t\t\t\t\"seconds\":\t0.99994701147079468,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5006665.29583025,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t27.000686,\n\t\t\t\t\t\"end\":\t28.000862,\n\t\t\t\t\t\"seconds\":\t1.000175952911377,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994321.2346384134,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t27.000686,\n\t\t\t\t\"end\":\t28.000862,\n\t\t\t\t\"seconds\":\t1.000175952911377,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994321.2346384134,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t28.000862,\n\t\t\t\t\t\"end\":\t29.047436,\n\t\t\t\t\t\"seconds\":\t1.0465739965438843,\n\t\t\t\t\t\"bytes\":\t603400,\n\t\t\t\t\t\"bits_per_second\":\t4612382.89498968,\n\t\t\t\t\t\"packets\":\t431,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t28.000862,\n\t\t\t\t\"end\":\t29.047436,\n\t\t\t\t\"seconds\":\t1.0465739965438843,\n\t\t\t\t\"bytes\":\t603400,\n\t\t\t\t\"bits_per_second\":\t4612382.89498968,\n\t\t\t\t\"packets\":\t431,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t29.047436,\n\t\t\t\t\t\"end\":\t30.000161,\n\t\t\t\t\t\"seconds\":\t0.95272499322891235,\n\t\t\t\t\t\"bytes\":\t646800,\n\t\t\t\t\t\"bits_per_second\":\t5431158.03277425,\n\t\t\t\t\t\"packets\":\t462,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t29.047436,\n\t\t\t\t\"end\":\t30.000161,\n\t\t\t\t\"seconds\":\t0.95272499322891235,\n\t\t\t\t\"bytes\":\t646800,\n\t\t\t\t\"bits_per_second\":\t5431158.03277425,\n\t\t\t\t\"packets\":\t462,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}],\n\t\"end\":\t{\n\t\t\"streams\":\t[{\n\t\t\t\t\"udp\":\t{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t0,\n\t\t\t\t\t\"end\":\t30.000161,\n\t\t\t\t\t\"seconds\":\t30.000161,\n\t\t\t\t\t\"bytes\":\t18750200,\n\t\t\t\t\t\"bits_per_second\":\t5000026.4998577842,\n\t\t\t\t\t\"jitter_ms\":\t0.69790765272582345,\n\t\t\t\t\t\"lost_packets\":\t0,\n\t\t\t\t\t\"packets\":\t13393,\n\t\t\t\t\t\"lost_percent\":\t0,\n\t\t\t\t\t\"out_of_order\":\t0,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}\n\t\t\t}],\n\t\t\"sum\":\t{\n\t\t\t\"start\":\t0,\n\t\t\t\"end\":\t30.064922,\n\t\t\t\"seconds\":\t30.064922,\n\t\t\t\"bytes\":\t18750200,\n\t\t\t\"bits_per_second\":\t5000026.4998577842,\n\t\t\t\"jitter_ms\":\t0.69790765272582345,\n\t\t\t\"lost_packets\":\t0,\n\t\t\t\"packets\":\t13393,\n\t\t\t\"lost_percent\":\t0,\n\t\t\t\"sender\":\ttrue\n\t\t},\n\t\t\"cpu_utilization_percent\":\t{\n\t\t\t\"host_total\":\t6.3642370960247971,\n\t\t\t\"host_user\":\t0.57307832658317548,\n\t\t\t\"host_system\":\t5.79116539937668,\n\t\t\t\"remote_total\":\t1.7343186871574972,\n\t\t\t\"remote_user\":\t0.35833113892598173,\n\t\t\t\"remote_system\":\t1.3759421019254172\n\t\t}\n\t}\n}\n",
+      "receiver_output": "-----------------------------------------------------------\nServer listening on 5710\n-----------------------------------------------------------\nAccepted connection from 10.0.0.1, port 35540\n[  7] local 10.0.0.16 port 5710 connected to 10.0.0.1 port 42193\n[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams\n[  7]   0.00-1.00   sec   573 KBytes  4.69 Mbits/sec  0.467 ms  0/419 (0%)  \n[  7]   1.00-2.00   sec   612 KBytes  5.02 Mbits/sec  0.846 ms  0/448 (0%)  \n[  7]   2.00-3.00   sec   610 KBytes  5.00 Mbits/sec  0.886 ms  0/446 (0%)  \n[  7]   3.00-4.00   sec   608 KBytes  4.99 Mbits/sec  0.746 ms  0/445 (0%)  \n[  7]   4.00-5.00   sec   612 KBytes  5.02 Mbits/sec  0.747 ms  0/448 (0%)  \n[  7]   5.00-6.00   sec   610 KBytes  4.99 Mbits/sec  0.724 ms  0/446 (0%)  \n[  7]   6.00-7.00   sec   610 KBytes  4.99 Mbits/sec  0.892 ms  0/446 (0%)  \n[  7]   7.00-8.00   sec   592 KBytes  4.83 Mbits/sec  0.575 ms  0/433 (0%)  \n[  7]   8.00-9.00   sec   629 KBytes  5.17 Mbits/sec  0.554 ms  0/460 (0%)  \n[  7]   9.00-10.00  sec   610 KBytes  5.00 Mbits/sec  0.708 ms  0/446 (0%)  \n[  7]  10.00-11.00  sec   612 KBytes  5.02 Mbits/sec  0.531 ms  0/448 (0%)  \n[  7]  11.00-12.00  sec   610 KBytes  4.99 Mbits/sec  0.632 ms  0/446 (0%)  \n[  7]  12.00-13.00  sec   610 KBytes  5.00 Mbits/sec  0.756 ms  0/446 (0%)  \n[  7]  13.00-14.00  sec   610 KBytes  5.00 Mbits/sec  1.132 ms  0/446 (0%)  \n[  7]  14.00-15.00  sec   611 KBytes  5.01 Mbits/sec  0.600 ms  0/447 (0%)  \n[  7]  15.00-16.00  sec   608 KBytes  4.99 Mbits/sec  0.913 ms  0/445 (0%)  \n[  7]  16.00-17.06  sec   529 KBytes  4.09 Mbits/sec  4.015 ms  0/387 (0%)  \n[  7]  17.06-18.00  sec   693 KBytes  6.05 Mbits/sec  0.671 ms  0/507 (0%)  \n[  7]  18.00-19.00  sec   611 KBytes  5.01 Mbits/sec  0.543 ms  0/447 (0%)  \n[  7]  19.00-20.00  sec   610 KBytes  5.00 Mbits/sec  0.798 ms  0/446 (0%)  \n[  7]  20.00-21.00  sec   610 KBytes  4.99 Mbits/sec  0.672 ms  0/446 (0%)  \n[  7]  21.00-22.00  sec   611 KBytes  5.01 Mbits/sec  0.790 ms  0/447 (0%)  \n[  7]  22.00-23.00  sec   610 KBytes  5.00 Mbits/sec  0.653 ms  0/446 (0%)  \n[  7]  23.00-24.00  sec   611 KBytes  5.01 Mbits/sec  0.522 ms  0/447 (0%)  \n[  7]  24.00-25.00  sec   610 KBytes  4.99 Mbits/sec  0.818 ms  0/446 (0%)  \n[  7]  25.00-26.00  sec   611 KBytes  5.01 Mbits/sec  0.507 ms  0/447 (0%)  \n[  7]  26.00-27.00  sec   608 KBytes  4.98 Mbits/sec  1.168 ms  0/445 (0%)  \n[  7]  27.00-28.03  sec   597 KBytes  4.76 Mbits/sec  3.960 ms  0/437 (0%)  \n[  7]  28.03-29.02  sec   541 KBytes  4.51 Mbits/sec  5.153 ms  0/396 (0%)  \n[  7]  29.02-30.00  sec   693 KBytes  5.77 Mbits/sec  0.860 ms  0/507 (0%)  \n[  7]  30.00-30.06  sec  35.5 KBytes  4.51 Mbits/sec  0.698 ms  0/26 (0%)  \n- - - - - - - - - - - - - - - - - - - - - - - - -\n[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams\n[SUM]  0.0-30.1 sec  2 datagrams received out-of-order\n[  7]   0.00-30.06  sec  17.9 MBytes  4.99 Mbits/sec  0.698 ms  0/13392 (0%)  receiver\n",
+      "final_path": [
+        1,
+        9,
+        17,
+        15,
+        8
+      ],
+      "sender_mbps": 5.0001014750580834,
+      "controller_tx_mbps": 5.122395333333333,
+      "error_percent": 2.445827527406918
+    },
+    {
+      "path": [
+        1,
+        9,
+        17,
+        15,
+        8
+      ],
+      "samples": [
+        {
+          "elapsed": 12.284443692999048,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18235.84259412,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000585,
+          "tx_mbps": 5.09584,
+          "sampled_at_monotonic": 18234.184177784,
+          "measurement_interval_seconds": 5.057926666002459,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.050958,
+          "utilization_percent": 5.096,
+          "ewma_utilization_percent": 4.784,
+          "congested_periods": 0,
+          "congested": false
+        },
+        {
+          "elapsed": 17.332007444001647,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18240.89015771,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000487,
+          "tx_mbps": 5.226346,
+          "sampled_at_monotonic": 18239.113489505,
+          "measurement_interval_seconds": 4.929311720999976,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.052263,
+          "utilization_percent": 5.226,
+          "ewma_utilization_percent": 5.005,
+          "congested_periods": 0,
+          "congested": false
+        },
+        {
+          "elapsed": 22.28805292100151,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18245.846204374,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000473,
+          "tx_mbps": 5.075808,
+          "sampled_at_monotonic": 18244.191267298,
+          "measurement_interval_seconds": 5.077777792997949,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.050758,
+          "utilization_percent": 5.076,
+          "ewma_utilization_percent": 5.04,
+          "congested_periods": 0,
+          "congested": false
+        }
+      ],
+      "started_unix": 1796672930.126366,
+      "started_monotonic": 18222.95618833,
+      "events": [
+        {
+          "monotonic": 18235.836534234,
+          "stage": "sample_12s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        },
+        {
+          "monotonic": 18240.88660452,
+          "stage": "sample_17s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        },
+        {
+          "monotonic": 18245.840302905,
+          "stage": "sample_22s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        }
+      ],
+      "client_command": [
+        "iperf3",
+        "-c",
+        "10.0.0.16",
+        "-p",
+        "5711",
+        "-u",
+        "-b",
+        "5000000",
+        "-l",
+        "1400",
+        "-i",
+        "1",
+        "-t",
+        "30",
+        "-J"
+      ],
+      "client_launch_monotonic": 18223.558147974,
+      "client_launch_unix": 1796672930.7283285,
+      "stage_before_cleanup": "client_completion",
+      "processes_before_cleanup": {
+        "client": {
+          "pid": 27256,
+          "returncode": 0
+        },
+        "server": {
+          "pid": 27255,
+          "returncode": 0
+        }
+      },
+      "terminated_by_cleanup": [],
+      "processes_after_cleanup": {
+        "client": {
+          "pid": 27256,
+          "returncode": 0
+        },
+        "server": {
+          "pid": 27255,
+          "returncode": 0
+        }
+      },
+      "finished_monotonic": 18253.959598289,
+      "finished_unix": 1796672961.129778,
+      "sender_output": "{\n\t\"start\":\t{\n\t\t\"connected\":\t[{\n\t\t\t\t\"socket\":\t7,\n\t\t\t\t\"local_host\":\t\"10.0.0.1\",\n\t\t\t\t\"local_port\":\t51611,\n\t\t\t\t\"remote_host\":\t\"10.0.0.16\",\n\t\t\t\t\"remote_port\":\t5711\n\t\t\t}],\n\t\t\"version\":\t\"iperf 3.9\",\n\t\t\"system_info\":\t\"Linux MSD3 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64\",\n\t\t\"timestamp\":\t{\n\t\t\t\"time\":\t\"Mon, 07 Dec 2026 19:48:50 GMT\",\n\t\t\t\"timesecs\":\t1796672930\n\t\t},\n\t\t\"connecting_to\":\t{\n\t\t\t\"host\":\t\"10.0.0.16\",\n\t\t\t\"port\":\t5711\n\t\t},\n\t\t\"cookie\":\t\"5trcai7ptgpyc4la7reybceghippux3wwavn\",\n\t\t\"sock_bufsize\":\t0,\n\t\t\"sndbuf_actual\":\t212992,\n\t\t\"rcvbuf_actual\":\t212992,\n\t\t\"test_start\":\t{\n\t\t\t\"protocol\":\t\"UDP\",\n\t\t\t\"num_streams\":\t1,\n\t\t\t\"blksize\":\t1400,\n\t\t\t\"omit\":\t0,\n\t\t\t\"duration\":\t30,\n\t\t\t\"bytes\":\t0,\n\t\t\t\"blocks\":\t0,\n\t\t\t\"reverse\":\t0,\n\t\t\t\"tos\":\t0\n\t\t}\n\t},\n\t\"intervals\":\t[{\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t0,\n\t\t\t\t\t\"end\":\t1.000225,\n\t\t\t\t\t\"seconds\":\t1.0002249479293823,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5005274.0739610717,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t0,\n\t\t\t\t\"end\":\t1.000225,\n\t\t\t\t\"seconds\":\t1.0002249479293823,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5005274.0739610717,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t1.000225,\n\t\t\t\t\t\"end\":\t2.000123,\n\t\t\t\t\t\"seconds\":\t0.99989801645278931,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995709.4801736223,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t1.000225,\n\t\t\t\t\"end\":\t2.000123,\n\t\t\t\t\"seconds\":\t0.99989801645278931,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995709.4801736223,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t2.000123,\n\t\t\t\t\t\"end\":\t3.000391,\n\t\t\t\t\t\"seconds\":\t1.00026798248291,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5005058.7319339048,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t2.000123,\n\t\t\t\t\"end\":\t3.000391,\n\t\t\t\t\"seconds\":\t1.00026798248291,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5005058.7319339048,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t3.000391,\n\t\t\t\t\t\"end\":\t4.000399,\n\t\t\t\t\t\"seconds\":\t1.0000079870224,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995160.1035443619,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t3.000391,\n\t\t\t\t\"end\":\t4.000399,\n\t\t\t\t\"seconds\":\t1.0000079870224,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995160.1035443619,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t4.000399,\n\t\t\t\t\t\"end\":\t5.000113,\n\t\t\t\t\t\"seconds\":\t0.99971401691436768,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4996628.9513652716,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t4.000399,\n\t\t\t\t\"end\":\t5.000113,\n\t\t\t\t\"seconds\":\t0.99971401691436768,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4996628.9513652716,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t5.000113,\n\t\t\t\t\t\"end\":\t6.00047,\n\t\t\t\t\t\"seconds\":\t1.0003570318222046,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5004613.1938319774,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t5.000113,\n\t\t\t\t\"end\":\t6.00047,\n\t\t\t\t\"seconds\":\t1.0003570318222046,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5004613.1938319774,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t6.00047,\n\t\t\t\t\t\"end\":\t7.000884,\n\t\t\t\t\t\"seconds\":\t1.00041401386261,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4993132.77381379,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t6.00047,\n\t\t\t\t\"end\":\t7.000884,\n\t\t\t\t\"seconds\":\t1.00041401386261,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4993132.77381379,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t7.000884,\n\t\t\t\t\t\"end\":\t8.000923,\n\t\t\t\t\t\"seconds\":\t1.0000389814376831,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5006204.8509375742,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t7.000884,\n\t\t\t\t\"end\":\t8.000923,\n\t\t\t\t\"seconds\":\t1.0000389814376831,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5006204.8509375742,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t8.000923,\n\t\t\t\t\t\"end\":\t9.002984,\n\t\t\t\t\t\"seconds\":\t1.0020610094070435,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4984926.020578173,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t8.000923,\n\t\t\t\t\"end\":\t9.002984,\n\t\t\t\t\"seconds\":\t1.0020610094070435,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4984926.020578173,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t9.002984,\n\t\t\t\t\t\"end\":\t10.00031,\n\t\t\t\t\t\"seconds\":\t0.99732601642608643,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5019822.9240428451,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t9.002984,\n\t\t\t\t\"end\":\t10.00031,\n\t\t\t\t\"seconds\":\t0.99732601642608643,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5019822.9240428451,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t10.00031,\n\t\t\t\t\t\"end\":\t11.012927,\n\t\t\t\t\t\"seconds\":\t1.0126169919967651,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4932960.8721556561,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t10.00031,\n\t\t\t\t\"end\":\t11.012927,\n\t\t\t\t\"seconds\":\t1.0126169919967651,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4932960.8721556561,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t11.012927,\n\t\t\t\t\t\"end\":\t12.000065,\n\t\t\t\t\t\"seconds\":\t0.98713797330856323,\n\t\t\t\t\t\"bytes\":\t623000,\n\t\t\t\t\t\"bits_per_second\":\t5048939.5958452132,\n\t\t\t\t\t\"packets\":\t445,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t11.012927,\n\t\t\t\t\"end\":\t12.000065,\n\t\t\t\t\"seconds\":\t0.98713797330856323,\n\t\t\t\t\"bytes\":\t623000,\n\t\t\t\t\"bits_per_second\":\t5048939.5958452132,\n\t\t\t\t\"packets\":\t445,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t12.000065,\n\t\t\t\t\t\"end\":\t13.000327,\n\t\t\t\t\t\"seconds\":\t1.0002620220184326,\n\t\t\t\t\t\"bytes\":\t627200,\n\t\t\t\t\t\"bits_per_second\":\t5016285.6227161018,\n\t\t\t\t\t\"packets\":\t448,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t12.000065,\n\t\t\t\t\"end\":\t13.000327,\n\t\t\t\t\"seconds\":\t1.0002620220184326,\n\t\t\t\t\"bytes\":\t627200,\n\t\t\t\t\"bits_per_second\":\t5016285.6227161018,\n\t\t\t\t\"packets\":\t448,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t13.000327,\n\t\t\t\t\t\"end\":\t14.000089,\n\t\t\t\t\t\"seconds\":\t0.999761998653412,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4996389.1473451462,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t13.000327,\n\t\t\t\t\"end\":\t14.000089,\n\t\t\t\t\"seconds\":\t0.999761998653412,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4996389.1473451462,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t14.000089,\n\t\t\t\t\t\"end\":\t15.00118,\n\t\t\t\t\t\"seconds\":\t1.0010910034179688,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5000943.9530541478,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t14.000089,\n\t\t\t\t\"end\":\t15.00118,\n\t\t\t\t\"seconds\":\t1.0010910034179688,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5000943.9530541478,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t15.00118,\n\t\t\t\t\t\"end\":\t16.00248,\n\t\t\t\t\t\"seconds\":\t1.0012999773025513,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4988714.7840118827,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t15.00118,\n\t\t\t\t\"end\":\t16.00248,\n\t\t\t\t\"seconds\":\t1.0012999773025513,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4988714.7840118827,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t16.00248,\n\t\t\t\t\t\"end\":\t17.001034,\n\t\t\t\t\t\"seconds\":\t0.998553991317749,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5013649.7811132558,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t16.00248,\n\t\t\t\t\"end\":\t17.001034,\n\t\t\t\t\"seconds\":\t0.998553991317749,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5013649.7811132558,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t17.001034,\n\t\t\t\t\t\"end\":\t18.000129,\n\t\t\t\t\t\"seconds\":\t0.99909502267837524,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4999724.6374112256,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t17.001034,\n\t\t\t\t\"end\":\t18.000129,\n\t\t\t\t\"seconds\":\t0.99909502267837524,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4999724.6374112256,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t18.000129,\n\t\t\t\t\t\"end\":\t19.00059,\n\t\t\t\t\t\"seconds\":\t1.0004609823226929,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4992898.3621160621,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t18.000129,\n\t\t\t\t\"end\":\t19.00059,\n\t\t\t\t\"seconds\":\t1.0004609823226929,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4992898.3621160621,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t19.00059,\n\t\t\t\t\t\"end\":\t20.001032,\n\t\t\t\t\t\"seconds\":\t1.0004420280456543,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5004188.0085544921,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t19.00059,\n\t\t\t\t\"end\":\t20.001032,\n\t\t\t\t\"seconds\":\t1.0004420280456543,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5004188.0085544921,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t20.001032,\n\t\t\t\t\t\"end\":\t21.002133,\n\t\t\t\t\t\"seconds\":\t1.001101016998291,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4989706.24860381,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t20.001032,\n\t\t\t\t\"end\":\t21.002133,\n\t\t\t\t\"seconds\":\t1.001101016998291,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4989706.24860381,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t21.002133,\n\t\t\t\t\t\"end\":\t22.000784,\n\t\t\t\t\t\"seconds\":\t0.99865102767944336,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5013162.6176096043,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t21.002133,\n\t\t\t\t\"end\":\t22.000784,\n\t\t\t\t\"seconds\":\t0.99865102767944336,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5013162.6176096043,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t22.000784,\n\t\t\t\t\t\"end\":\t23.000101,\n\t\t\t\t\t\"seconds\":\t0.9993169903755188,\n\t\t\t\t\t\"bytes\":\t623000,\n\t\t\t\t\t\"bits_per_second\":\t4987406.44660423,\n\t\t\t\t\t\"packets\":\t445,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t22.000784,\n\t\t\t\t\"end\":\t23.000101,\n\t\t\t\t\"seconds\":\t0.9993169903755188,\n\t\t\t\t\"bytes\":\t623000,\n\t\t\t\t\"bits_per_second\":\t4987406.44660423,\n\t\t\t\t\"packets\":\t445,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t23.000101,\n\t\t\t\t\t\"end\":\t24.000171,\n\t\t\t\t\t\"seconds\":\t1.0000699758529663,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5006049.6974024326,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t23.000101,\n\t\t\t\t\"end\":\t24.000171,\n\t\t\t\t\"seconds\":\t1.0000699758529663,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5006049.6974024326,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t24.000171,\n\t\t\t\t\t\"end\":\t25.000247,\n\t\t\t\t\t\"seconds\":\t1.0000760555267334,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994820.1163251139,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t24.000171,\n\t\t\t\t\"end\":\t25.000247,\n\t\t\t\t\"seconds\":\t1.0000760555267334,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994820.1163251139,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t25.000247,\n\t\t\t\t\t\"end\":\t26.000315,\n\t\t\t\t\t\"seconds\":\t1.0000679492950439,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5006059.8417628044,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t25.000247,\n\t\t\t\t\"end\":\t26.000315,\n\t\t\t\t\"seconds\":\t1.0000679492950439,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5006059.8417628044,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t26.000315,\n\t\t\t\t\t\"end\":\t27.017013,\n\t\t\t\t\t\"seconds\":\t1.0166980028152466,\n\t\t\t\t\t\"bytes\":\t593600,\n\t\t\t\t\t\"bits_per_second\":\t4670806.8540023947,\n\t\t\t\t\t\"packets\":\t424,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t26.000315,\n\t\t\t\t\"end\":\t27.017013,\n\t\t\t\t\"seconds\":\t1.0166980028152466,\n\t\t\t\t\"bytes\":\t593600,\n\t\t\t\t\"bits_per_second\":\t4670806.8540023947,\n\t\t\t\t\"packets\":\t424,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t27.017013,\n\t\t\t\t\t\"end\":\t28.000595,\n\t\t\t\t\t\"seconds\":\t0.9835820198059082,\n\t\t\t\t\t\"bytes\":\t656600,\n\t\t\t\t\t\"bits_per_second\":\t5340479.89311206,\n\t\t\t\t\t\"packets\":\t469,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t27.017013,\n\t\t\t\t\"end\":\t28.000595,\n\t\t\t\t\"seconds\":\t0.9835820198059082,\n\t\t\t\t\"bytes\":\t656600,\n\t\t\t\t\"bits_per_second\":\t5340479.89311206,\n\t\t\t\t\"packets\":\t469,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t28.000595,\n\t\t\t\t\t\"end\":\t29.000293,\n\t\t\t\t\t\"seconds\":\t0.999697983264923,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5007912.47337476,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t28.000595,\n\t\t\t\t\"end\":\t29.000293,\n\t\t\t\t\"seconds\":\t0.999697983264923,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5007912.47337476,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t29.000293,\n\t\t\t\t\t\"end\":\t30.000471,\n\t\t\t\t\t\"seconds\":\t1.0001779794692993,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994311.11515821,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t29.000293,\n\t\t\t\t\"end\":\t30.000471,\n\t\t\t\t\"seconds\":\t1.0001779794692993,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994311.11515821,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}],\n\t\"end\":\t{\n\t\t\"streams\":\t[{\n\t\t\t\t\"udp\":\t{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t0,\n\t\t\t\t\t\"end\":\t30.000471,\n\t\t\t\t\t\"seconds\":\t30.000471,\n\t\t\t\t\t\"bytes\":\t18750200,\n\t\t\t\t\t\"bits_per_second\":\t4999974.8337284438,\n\t\t\t\t\t\"jitter_ms\":\t0.85793277414837765,\n\t\t\t\t\t\"lost_packets\":\t0,\n\t\t\t\t\t\"packets\":\t13393,\n\t\t\t\t\t\"lost_percent\":\t0,\n\t\t\t\t\t\"out_of_order\":\t0,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}\n\t\t\t}],\n\t\t\"sum\":\t{\n\t\t\t\"start\":\t0,\n\t\t\t\"end\":\t30.063072,\n\t\t\t\"seconds\":\t30.063072,\n\t\t\t\"bytes\":\t18750200,\n\t\t\t\"bits_per_second\":\t4999974.8337284438,\n\t\t\t\"jitter_ms\":\t0.85793277414837765,\n\t\t\t\"lost_packets\":\t0,\n\t\t\t\"packets\":\t13393,\n\t\t\t\"lost_percent\":\t0,\n\t\t\t\"sender\":\ttrue\n\t\t},\n\t\t\"cpu_utilization_percent\":\t{\n\t\t\t\"host_total\":\t6.0190301019769414,\n\t\t\t\"host_user\":\t0.4563237308421676,\n\t\t\t\"host_system\":\t5.5612383570410433,\n\t\t\t\"remote_total\":\t1.901040457774152,\n\t\t\t\"remote_user\":\t0.46929511753235131,\n\t\t\t\"remote_system\":\t1.4317388477281559\n\t\t}\n\t}\n}\n",
+      "receiver_output": "-----------------------------------------------------------\nServer listening on 5711\n-----------------------------------------------------------\nAccepted connection from 10.0.0.1, port 49982\n[  7] local 10.0.0.16 port 5711 connected to 10.0.0.1 port 51611\n[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams\n[  7]   0.00-1.00   sec   573 KBytes  4.69 Mbits/sec  0.532 ms  0/419 (0%)  \n[  7]   1.00-2.00   sec   608 KBytes  4.98 Mbits/sec  0.990 ms  0/445 (0%)  \n[  7]   2.00-3.00   sec   611 KBytes  5.01 Mbits/sec  0.800 ms  0/447 (0%)  \n[  7]   3.00-4.00   sec   612 KBytes  5.01 Mbits/sec  0.620 ms  0/448 (0%)  \n[  7]   4.00-5.00   sec   610 KBytes  5.00 Mbits/sec  0.585 ms  0/446 (0%)  \n[  7]   5.00-6.00   sec   610 KBytes  5.00 Mbits/sec  0.719 ms  0/446 (0%)  \n[  7]   6.00-7.00   sec   610 KBytes  4.99 Mbits/sec  0.753 ms  0/446 (0%)  \n[  7]   7.00-8.00   sec   611 KBytes  5.01 Mbits/sec  0.736 ms  0/447 (0%)  \n[  7]   8.00-9.00   sec   608 KBytes  4.98 Mbits/sec  0.680 ms  0/445 (0%)  \n[  7]   9.00-10.00  sec   610 KBytes  5.00 Mbits/sec  1.254 ms  0/446 (0%)  \n[  7]  10.00-11.01  sec   611 KBytes  4.97 Mbits/sec  1.139 ms  0/447 (0%)  \n[  7]  11.01-12.00  sec   612 KBytes  5.06 Mbits/sec  0.621 ms  0/448 (0%)  \n[  7]  12.00-13.00  sec   608 KBytes  4.97 Mbits/sec  1.149 ms  0/445 (0%)  \n[  7]  13.00-14.00  sec   612 KBytes  5.03 Mbits/sec  0.676 ms  0/448 (0%)  \n[  7]  14.00-15.00  sec   610 KBytes  5.00 Mbits/sec  0.361 ms  0/446 (0%)  \n[  7]  15.00-16.00  sec   610 KBytes  4.99 Mbits/sec  0.510 ms  0/446 (0%)  \n[  7]  16.00-17.00  sec   610 KBytes  5.00 Mbits/sec  0.969 ms  0/446 (0%)  \n[  7]  17.00-18.00  sec   607 KBytes  4.96 Mbits/sec  1.665 ms  0/444 (0%)  \n[  7]  18.00-19.00  sec   615 KBytes  5.04 Mbits/sec  0.798 ms  0/450 (0%)  \n[  7]  19.00-20.00  sec   610 KBytes  5.01 Mbits/sec  0.623 ms  0/446 (0%)  \n[  7]  20.00-21.00  sec   610 KBytes  5.00 Mbits/sec  0.718 ms  0/446 (0%)  \n[  7]  21.00-22.00  sec   611 KBytes  5.00 Mbits/sec  0.558 ms  0/447 (0%)  \n[  7]  22.00-23.00  sec   608 KBytes  4.99 Mbits/sec  1.086 ms  0/445 (0%)  \n[  7]  23.00-24.00  sec   612 KBytes  5.02 Mbits/sec  0.789 ms  0/448 (0%)  \n[  7]  24.00-25.00  sec   608 KBytes  4.98 Mbits/sec  0.615 ms  0/445 (0%)  \n[  7]  25.00-26.04  sec   565 KBytes  4.44 Mbits/sec  5.258 ms  0/413 (0%)  \n[  7]  26.04-27.00  sec   580 KBytes  4.95 Mbits/sec  6.700 ms  0/424 (0%)  \n[  7]  27.00-28.00  sec   688 KBytes  5.64 Mbits/sec  0.750 ms  0/503 (0%)  \n[  7]  28.00-29.00  sec   611 KBytes  5.01 Mbits/sec  0.492 ms  0/447 (0%)  \n[  7]  29.00-30.00  sec   610 KBytes  4.99 Mbits/sec  0.878 ms  0/446 (0%)  \n[  7]  30.00-30.06  sec  38.3 KBytes  4.99 Mbits/sec  0.858 ms  0/28 (0%)  \n- - - - - - - - - - - - - - - - - - - - - - - - -\n[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams\n[  7]   0.00-30.06  sec  17.9 MBytes  4.99 Mbits/sec  0.858 ms  0/13393 (0%)  receiver\n",
+      "final_path": [
+        1,
+        9,
+        17,
+        15,
+        8
+      ],
+      "sender_mbps": 4.999646474757512,
+      "controller_tx_mbps": 5.132664666666667,
+      "error_percent": 2.6605519526379435
+    },
+    {
+      "path": [
+        1,
+        9,
+        17,
+        15,
+        8
+      ],
+      "samples": [
+        {
+          "elapsed": 12.263417293997918,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18268.354232261,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000487,
+          "tx_mbps": 5.228234,
+          "sampled_at_monotonic": 18264.175563652,
+          "measurement_interval_seconds": 4.929737894999562,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.052282,
+          "utilization_percent": 5.228,
+          "ewma_utilization_percent": 4.583,
+          "congested_periods": 0,
+          "congested": false
+        },
+        {
+          "elapsed": 17.231149888997606,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18273.321965739,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000479,
+          "tx_mbps": 5.143167,
+          "sampled_at_monotonic": 18269.184595838,
+          "measurement_interval_seconds": 5.009032186000695,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.051432,
+          "utilization_percent": 5.143,
+          "ewma_utilization_percent": 4.863,
+          "congested_periods": 0,
+          "congested": false
+        },
+        {
+          "elapsed": 22.28895703699891,
+          "path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "read_monotonic": 18278.379773862,
+          "switch": 1,
+          "port": 3,
+          "rx_mbps": 0.000217,
+          "tx_mbps": 3.089636,
+          "sampled_at_monotonic": 18278.015590076,
+          "measurement_interval_seconds": 8.83099423800013,
+          "network_generation": 1,
+          "topology_revision": 72,
+          "neighbor": 9,
+          "capacity_mbps": 100.0,
+          "utilization": 0.030896,
+          "utilization_percent": 3.09,
+          "ewma_utilization_percent": 3.976,
+          "congested_periods": 0,
+          "congested": false
+        }
+      ],
+      "started_unix": 1796672962.6550834,
+      "started_monotonic": 18255.484905406,
+      "events": [
+        {
+          "monotonic": 18268.351320454,
+          "stage": "sample_12s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        },
+        {
+          "monotonic": 18273.318756431,
+          "stage": "sample_17s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        },
+        {
+          "monotonic": 18278.375127042,
+          "stage": "sample_22s",
+          "expected_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ],
+          "observed_path": [
+            1,
+            9,
+            17,
+            15,
+            8
+          ]
+        }
+      ],
+      "client_command": [
+        "iperf3",
+        "-c",
+        "10.0.0.16",
+        "-p",
+        "5712",
+        "-u",
+        "-b",
+        "5000000",
+        "-l",
+        "1400",
+        "-i",
+        "1",
+        "-t",
+        "30",
+        "-J"
+      ],
+      "client_launch_monotonic": 18256.090813301,
+      "client_launch_unix": 1796672963.2609932,
+      "stage_before_cleanup": "client_completion",
+      "processes_before_cleanup": {
+        "client": {
+          "pid": 27376,
+          "returncode": 0
+        },
+        "server": {
+          "pid": 27375,
+          "returncode": 0
+        }
+      },
+      "terminated_by_cleanup": [],
+      "processes_after_cleanup": {
+        "client": {
+          "pid": 27376,
+          "returncode": 0
+        },
+        "server": {
+          "pid": 27375,
+          "returncode": 0
+        }
+      },
+      "finished_monotonic": 18286.479556883,
+      "finished_unix": 1796672993.6497374,
+      "sender_output": "{\n\t\"start\":\t{\n\t\t\"connected\":\t[{\n\t\t\t\t\"socket\":\t7,\n\t\t\t\t\"local_host\":\t\"10.0.0.1\",\n\t\t\t\t\"local_port\":\t52046,\n\t\t\t\t\"remote_host\":\t\"10.0.0.16\",\n\t\t\t\t\"remote_port\":\t5712\n\t\t\t}],\n\t\t\"version\":\t\"iperf 3.9\",\n\t\t\"system_info\":\t\"Linux MSD3 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64\",\n\t\t\"timestamp\":\t{\n\t\t\t\"time\":\t\"Mon, 07 Dec 2026 19:49:23 GMT\",\n\t\t\t\"timesecs\":\t1796672963\n\t\t},\n\t\t\"connecting_to\":\t{\n\t\t\t\"host\":\t\"10.0.0.16\",\n\t\t\t\"port\":\t5712\n\t\t},\n\t\t\"cookie\":\t\"ypm54ozm3e7unq7f46ezzoeqok3oce747l44\",\n\t\t\"sock_bufsize\":\t0,\n\t\t\"sndbuf_actual\":\t212992,\n\t\t\"rcvbuf_actual\":\t212992,\n\t\t\"test_start\":\t{\n\t\t\t\"protocol\":\t\"UDP\",\n\t\t\t\"num_streams\":\t1,\n\t\t\t\"blksize\":\t1400,\n\t\t\t\"omit\":\t0,\n\t\t\t\"duration\":\t30,\n\t\t\t\"bytes\":\t0,\n\t\t\t\"blocks\":\t0,\n\t\t\t\"reverse\":\t0,\n\t\t\t\"tos\":\t0\n\t\t}\n\t},\n\t\"intervals\":\t[{\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t0,\n\t\t\t\t\t\"end\":\t1.000784,\n\t\t\t\t\t\"seconds\":\t1.0007840394973755,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5002477.8597731916,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t0,\n\t\t\t\t\"end\":\t1.000784,\n\t\t\t\t\"seconds\":\t1.0007840394973755,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5002477.8597731916,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t1.000784,\n\t\t\t\t\t\"end\":\t2.000628,\n\t\t\t\t\t\"seconds\":\t0.9998440146446228,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995979.2996065058,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t1.000784,\n\t\t\t\t\"end\":\t2.000628,\n\t\t\t\t\"seconds\":\t0.9998440146446228,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995979.2996065058,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t2.000628,\n\t\t\t\t\t\"end\":\t3.031221,\n\t\t\t\t\t\"seconds\":\t1.0305930376052856,\n\t\t\t\t\t\"bytes\":\t592200,\n\t\t\t\t\t\"bits_per_second\":\t4596964.88053948,\n\t\t\t\t\t\"packets\":\t423,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t2.000628,\n\t\t\t\t\"end\":\t3.031221,\n\t\t\t\t\"seconds\":\t1.0305930376052856,\n\t\t\t\t\"bytes\":\t592200,\n\t\t\t\t\"bits_per_second\":\t4596964.88053948,\n\t\t\t\t\"packets\":\t423,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t3.031221,\n\t\t\t\t\t\"end\":\t4.00092,\n\t\t\t\t\t\"seconds\":\t0.96969902515411377,\n\t\t\t\t\t\"bytes\":\t658000,\n\t\t\t\t\t\"bits_per_second\":\t5428488.49328625,\n\t\t\t\t\t\"packets\":\t470,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t3.031221,\n\t\t\t\t\"end\":\t4.00092,\n\t\t\t\t\"seconds\":\t0.96969902515411377,\n\t\t\t\t\"bytes\":\t658000,\n\t\t\t\t\"bits_per_second\":\t5428488.49328625,\n\t\t\t\t\"packets\":\t470,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t4.00092,\n\t\t\t\t\t\"end\":\t5.000423,\n\t\t\t\t\t\"seconds\":\t0.99950301647186279,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4997683.7665107949,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t4.00092,\n\t\t\t\t\"end\":\t5.000423,\n\t\t\t\t\"seconds\":\t0.99950301647186279,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4997683.7665107949,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t5.000423,\n\t\t\t\t\t\"end\":\t6.00011,\n\t\t\t\t\t\"seconds\":\t0.99968701601028442,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5007967.41362148,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t5.000423,\n\t\t\t\t\"end\":\t6.00011,\n\t\t\t\t\"seconds\":\t0.99968701601028442,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5007967.41362148,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t6.00011,\n\t\t\t\t\t\"end\":\t7.00183,\n\t\t\t\t\t\"seconds\":\t1.0017199516296387,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4986623.249216117,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t6.00011,\n\t\t\t\t\"end\":\t7.00183,\n\t\t\t\t\"seconds\":\t1.0017199516296387,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4986623.249216117,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t7.00183,\n\t\t\t\t\t\"end\":\t8.000237,\n\t\t\t\t\t\"seconds\":\t0.998407006263733,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5014387.88849759,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t7.00183,\n\t\t\t\t\"end\":\t8.000237,\n\t\t\t\t\"seconds\":\t0.998407006263733,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5014387.88849759,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t8.000237,\n\t\t\t\t\t\"end\":\t9.000205,\n\t\t\t\t\t\"seconds\":\t0.99996799230575562,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995359.8899519984,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t8.000237,\n\t\t\t\t\"end\":\t9.000205,\n\t\t\t\t\"seconds\":\t0.99996799230575562,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995359.8899519984,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t9.000205,\n\t\t\t\t\t\"end\":\t10.001114,\n\t\t\t\t\t\"seconds\":\t1.0009089708328247,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5001853.461093802,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t9.000205,\n\t\t\t\t\"end\":\t10.001114,\n\t\t\t\t\"seconds\":\t1.0009089708328247,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5001853.461093802,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t10.001114,\n\t\t\t\t\t\"end\":\t11.000162,\n\t\t\t\t\t\"seconds\":\t0.99904799461364746,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4999959.9888409236,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t10.001114,\n\t\t\t\t\"end\":\t11.000162,\n\t\t\t\t\"seconds\":\t0.99904799461364746,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4999959.9888409236,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t11.000162,\n\t\t\t\t\t\"end\":\t12.000591,\n\t\t\t\t\t\"seconds\":\t1.0004290342330933,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4993057.8072728664,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t11.000162,\n\t\t\t\t\"end\":\t12.000591,\n\t\t\t\t\"seconds\":\t1.0004290342330933,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4993057.8072728664,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t12.000591,\n\t\t\t\t\t\"end\":\t13.000612,\n\t\t\t\t\t\"seconds\":\t1.0000209808349609,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995095.19873202,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t12.000591,\n\t\t\t\t\"end\":\t13.000612,\n\t\t\t\t\"seconds\":\t1.0000209808349609,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995095.19873202,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t13.000612,\n\t\t\t\t\t\"end\":\t14.000137,\n\t\t\t\t\t\"seconds\":\t0.999525010585785,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5008779.1170587447,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t13.000612,\n\t\t\t\t\"end\":\t14.000137,\n\t\t\t\t\"seconds\":\t0.999525010585785,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5008779.1170587447,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t14.000137,\n\t\t\t\t\t\"end\":\t15.000202,\n\t\t\t\t\t\"seconds\":\t1.0000649690628052,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5006074.76001451,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t14.000137,\n\t\t\t\t\"end\":\t15.000202,\n\t\t\t\t\"seconds\":\t1.0000649690628052,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5006074.76001451,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t15.000202,\n\t\t\t\t\t\"end\":\t16.000107,\n\t\t\t\t\t\"seconds\":\t0.999904990196228,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995674.63806707,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t15.000202,\n\t\t\t\t\"end\":\t16.000107,\n\t\t\t\t\"seconds\":\t0.999904990196228,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995674.63806707,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t16.000107,\n\t\t\t\t\t\"end\":\t17.000321,\n\t\t\t\t\t\"seconds\":\t1.0002139806747437,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4994131.3524034545,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t16.000107,\n\t\t\t\t\"end\":\t17.000321,\n\t\t\t\t\"seconds\":\t1.0002139806747437,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4994131.3524034545,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t17.000321,\n\t\t\t\t\t\"end\":\t21.581629,\n\t\t\t\t\t\"seconds\":\t4.5813078880310059,\n\t\t\t\t\t\"bytes\":\t47600,\n\t\t\t\t\t\"bits_per_second\":\t83120.368529447063,\n\t\t\t\t\t\"packets\":\t34,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t17.000321,\n\t\t\t\t\"end\":\t21.581629,\n\t\t\t\t\"seconds\":\t4.5813078880310059,\n\t\t\t\t\"bytes\":\t47600,\n\t\t\t\t\"bits_per_second\":\t83120.368529447063,\n\t\t\t\t\"packets\":\t34,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t21.581657,\n\t\t\t\t\t\"end\":\t22.051367,\n\t\t\t\t\t\"seconds\":\t0.46970999240875244,\n\t\t\t\t\t\"bytes\":\t3074400,\n\t\t\t\t\t\"bits_per_second\":\t52362522.4021138,\n\t\t\t\t\t\"packets\":\t2196,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t21.581657,\n\t\t\t\t\"end\":\t22.051367,\n\t\t\t\t\"seconds\":\t0.46970999240875244,\n\t\t\t\t\"bytes\":\t3074400,\n\t\t\t\t\"bits_per_second\":\t52362522.4021138,\n\t\t\t\t\"packets\":\t2196,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t22.051367,\n\t\t\t\t\t\"end\":\t23.000191,\n\t\t\t\t\t\"seconds\":\t0.94882398843765259,\n\t\t\t\t\t\"bytes\":\t628600,\n\t\t\t\t\t\"bits_per_second\":\t5300034.6336948071,\n\t\t\t\t\t\"packets\":\t449,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t22.051367,\n\t\t\t\t\"end\":\t23.000191,\n\t\t\t\t\"seconds\":\t0.94882398843765259,\n\t\t\t\t\"bytes\":\t628600,\n\t\t\t\t\"bits_per_second\":\t5300034.6336948071,\n\t\t\t\t\"packets\":\t449,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t23.000191,\n\t\t\t\t\t\"end\":\t24.002799,\n\t\t\t\t\t\"seconds\":\t1.0026079416275024,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4982206.6957613025,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t23.000191,\n\t\t\t\t\"end\":\t24.002799,\n\t\t\t\t\"seconds\":\t1.0026079416275024,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4982206.6957613025,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t24.002799,\n\t\t\t\t\t\"end\":\t25.006186,\n\t\t\t\t\t\"seconds\":\t1.0033869743347168,\n\t\t\t\t\t\"bytes\":\t620200,\n\t\t\t\t\t\"bits_per_second\":\t4944851.9134800676,\n\t\t\t\t\t\"packets\":\t443,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t24.002799,\n\t\t\t\t\"end\":\t25.006186,\n\t\t\t\t\"seconds\":\t1.0033869743347168,\n\t\t\t\t\"bytes\":\t620200,\n\t\t\t\t\"bits_per_second\":\t4944851.9134800676,\n\t\t\t\t\"packets\":\t443,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t25.006186,\n\t\t\t\t\t\"end\":\t26.004671,\n\t\t\t\t\t\"seconds\":\t0.998485028743744,\n\t\t\t\t\t\"bytes\":\t630000,\n\t\t\t\t\t\"bits_per_second\":\t5047647.0401775949,\n\t\t\t\t\t\"packets\":\t450,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t25.006186,\n\t\t\t\t\"end\":\t26.004671,\n\t\t\t\t\"seconds\":\t0.998485028743744,\n\t\t\t\t\"bytes\":\t630000,\n\t\t\t\t\"bits_per_second\":\t5047647.0401775949,\n\t\t\t\t\"packets\":\t450,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t26.004671,\n\t\t\t\t\t\"end\":\t27.000131,\n\t\t\t\t\t\"seconds\":\t0.99545997381210327,\n\t\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\t\"bits_per_second\":\t5029232.84883876,\n\t\t\t\t\t\"packets\":\t447,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t26.004671,\n\t\t\t\t\"end\":\t27.000131,\n\t\t\t\t\"seconds\":\t0.99545997381210327,\n\t\t\t\t\"bytes\":\t625800,\n\t\t\t\t\"bits_per_second\":\t5029232.84883876,\n\t\t\t\t\"packets\":\t447,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t27.000131,\n\t\t\t\t\t\"end\":\t28.005554,\n\t\t\t\t\t\"seconds\":\t1.0054229497909546,\n\t\t\t\t\t\"bytes\":\t620200,\n\t\t\t\t\t\"bits_per_second\":\t4934838.6179484017,\n\t\t\t\t\t\"packets\":\t443,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t27.000131,\n\t\t\t\t\"end\":\t28.005554,\n\t\t\t\t\"seconds\":\t1.0054229497909546,\n\t\t\t\t\"bytes\":\t620200,\n\t\t\t\t\"bits_per_second\":\t4934838.6179484017,\n\t\t\t\t\"packets\":\t443,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t28.005554,\n\t\t\t\t\t\"end\":\t29.000166,\n\t\t\t\t\t\"seconds\":\t0.99461197853088379,\n\t\t\t\t\t\"bytes\":\t630000,\n\t\t\t\t\t\"bits_per_second\":\t5067302.73593171,\n\t\t\t\t\t\"packets\":\t450,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t28.005554,\n\t\t\t\t\"end\":\t29.000166,\n\t\t\t\t\"seconds\":\t0.99461197853088379,\n\t\t\t\t\"bytes\":\t630000,\n\t\t\t\t\"bits_per_second\":\t5067302.73593171,\n\t\t\t\t\"packets\":\t450,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}, {\n\t\t\t\"streams\":\t[{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t29.000166,\n\t\t\t\t\t\"end\":\t30.000203,\n\t\t\t\t\t\"seconds\":\t1.0000369548797607,\n\t\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\t\"bits_per_second\":\t4995015.4098061277,\n\t\t\t\t\t\"packets\":\t446,\n\t\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}],\n\t\t\t\"sum\":\t{\n\t\t\t\t\"start\":\t29.000166,\n\t\t\t\t\"end\":\t30.000203,\n\t\t\t\t\"seconds\":\t1.0000369548797607,\n\t\t\t\t\"bytes\":\t624400,\n\t\t\t\t\"bits_per_second\":\t4995015.4098061277,\n\t\t\t\t\"packets\":\t446,\n\t\t\t\t\"omitted\":\tfalse,\n\t\t\t\t\"sender\":\ttrue\n\t\t\t}\n\t\t}],\n\t\"end\":\t{\n\t\t\"streams\":\t[{\n\t\t\t\t\"udp\":\t{\n\t\t\t\t\t\"socket\":\t7,\n\t\t\t\t\t\"start\":\t0,\n\t\t\t\t\t\"end\":\t30.000203,\n\t\t\t\t\t\"seconds\":\t30.000203,\n\t\t\t\t\t\"bytes\":\t18750200,\n\t\t\t\t\t\"bits_per_second\":\t5000019.49986805,\n\t\t\t\t\t\"jitter_ms\":\t0.677503725599773,\n\t\t\t\t\t\"lost_packets\":\t3,\n\t\t\t\t\t\"packets\":\t13393,\n\t\t\t\t\t\"lost_percent\":\t0.022399761069215263,\n\t\t\t\t\t\"out_of_order\":\t0,\n\t\t\t\t\t\"sender\":\ttrue\n\t\t\t\t}\n\t\t\t}],\n\t\t\"sum\":\t{\n\t\t\t\"start\":\t0,\n\t\t\t\"end\":\t30.060663,\n\t\t\t\"seconds\":\t30.060663,\n\t\t\t\"bytes\":\t18750200,\n\t\t\t\"bits_per_second\":\t5000019.49986805,\n\t\t\t\"jitter_ms\":\t0.677503725599773,\n\t\t\t\"lost_packets\":\t3,\n\t\t\t\"packets\":\t13393,\n\t\t\t\"lost_percent\":\t0.022399761069215263,\n\t\t\t\"sender\":\ttrue\n\t\t},\n\t\t\"cpu_utilization_percent\":\t{\n\t\t\t\"host_total\":\t4.8136259509039032,\n\t\t\t\"host_user\":\t0.28838875281212178,\n\t\t\t\"host_system\":\t4.5252405129050324,\n\t\t\t\"remote_total\":\t1.612366985664105,\n\t\t\t\"remote_user\":\t0.42703846569600812,\n\t\t\t\"remote_system\":\t1.1853317661005736\n\t\t}\n\t}\n}\n",
+      "receiver_output": "-----------------------------------------------------------\nServer listening on 5712\n-----------------------------------------------------------\nAccepted connection from 10.0.0.1, port 32816\n[  7] local 10.0.0.16 port 5712 connected to 10.0.0.1 port 52046\n[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams\n[  7]   0.00-1.02   sec   550 KBytes  4.41 Mbits/sec  4.659 ms  0/402 (0%)  \n[  7]   1.02-2.00   sec   634 KBytes  5.31 Mbits/sec  1.221 ms  0/464 (0%)  \n[  7]   2.00-3.08   sec   522 KBytes  3.96 Mbits/sec  8.992 ms  0/382 (0%)  \n[  7]   3.08-4.03   sec   678 KBytes  5.87 Mbits/sec  4.616 ms  0/496 (0%)  \n[  7]   4.03-5.00   sec   632 KBytes  5.32 Mbits/sec  0.829 ms  0/462 (0%)  \n[  7]   5.00-6.00   sec   611 KBytes  5.01 Mbits/sec  0.361 ms  0/447 (0%)  \n[  7]   6.00-7.00   sec   610 KBytes  4.99 Mbits/sec  0.760 ms  0/446 (0%)  \n[  7]   7.00-8.02   sec   566 KBytes  4.53 Mbits/sec  6.546 ms  0/414 (0%)  \n[  7]   8.02-9.00   sec   655 KBytes  5.50 Mbits/sec  0.796 ms  0/479 (0%)  \n[  7]   9.00-10.01  sec   578 KBytes  4.67 Mbits/sec  0.711 ms  0/423 (0%)  \n[  7]  10.01-11.00  sec   640 KBytes  5.30 Mbits/sec  0.941 ms  0/468 (0%)  \n[  7]  11.00-12.00  sec   611 KBytes  5.01 Mbits/sec  0.785 ms  0/447 (0%)  \n[  7]  12.00-13.00  sec   611 KBytes  5.01 Mbits/sec  0.612 ms  0/447 (0%)  \n[  7]  13.00-14.00  sec   611 KBytes  5.01 Mbits/sec  0.496 ms  0/447 (0%)  \n[  7]  14.00-15.00  sec   610 KBytes  5.00 Mbits/sec  0.873 ms  0/446 (0%)  \n[  7]  15.00-16.00  sec   611 KBytes  5.00 Mbits/sec  0.489 ms  0/447 (0%)  \n[  7]  16.00-17.00  sec   608 KBytes  4.98 Mbits/sec  0.705 ms  0/445 (0%)  \n[  7]  17.00-21.64  sec  77.9 KBytes   138 Kbits/sec  282.666 ms  1/58 (1.7%)  \n[  7]  21.64-22.01  sec  2.38 MBytes  53.4 Mbits/sec  0.374 ms  2/1782 (0.11%)  \n[  7]  22.01-23.00  sec  1.12 MBytes  9.51 Mbits/sec  0.857 ms  0/839 (0%)  \n[  7]  23.00-24.00  sec   592 KBytes  4.84 Mbits/sec  2.666 ms  0/433 (0%)  \n[  7]  24.00-25.00  sec   625 KBytes  5.13 Mbits/sec  2.375 ms  0/457 (0%)  \n[  7]  25.00-26.00  sec   612 KBytes  5.02 Mbits/sec  0.814 ms  0/448 (0%)  \n[  7]  26.00-27.00  sec   612 KBytes  5.01 Mbits/sec  0.800 ms  0/448 (0%)  \n[  7]  27.00-28.01  sec   607 KBytes  4.95 Mbits/sec  1.380 ms  0/444 (0%)  \n[  7]  28.01-29.00  sec   615 KBytes  5.06 Mbits/sec  0.753 ms  0/450 (0%)  \n[  7]  29.00-30.00  sec   610 KBytes  5.00 Mbits/sec  0.988 ms  0/446 (0%)  \n[  7]  30.00-30.06  sec  34.2 KBytes  4.71 Mbits/sec  0.678 ms  0/25 (0%)  \n- - - - - - - - - - - - - - - - - - - - - - - - -\n[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams\n[SUM]  0.0-30.1 sec  1 datagrams received out-of-order\n[  7]   0.00-30.06  sec  17.9 MBytes  4.99 Mbits/sec  0.678 ms  3/13392 (0.022%)  receiver\n",
+      "final_path": [
+        1,
+        9,
+        17,
+        15,
+        8
+      ]
+    }
+  ],
+  "stage": "calculate_error",
+  "active_trial": 3,
+  "active_client_launch_monotonic": 18256.090813301,
+  "error": "ValueError('Incomplete sender interval report')",
+  "error_stage": "calculate_error",
+  "error_monotonic": 18286.700542237,
+  "error_unix": 1796672993.8707216,
+  "saved_file": "/home/fouad/sdn-review-20261207-174946/experiments/results/iperf3-diagnostic-20261207T194745Z/accuracy-20261207T194816Z.json"
+}

@@ -1,0 +1,78 @@
+{
+  "adopted": true,
+  "canonical_root": "/home/fouad/sdn-project",
+  "live_result": "experiments/results/mininet-lifecycle-20261209T183925Z.json",
+  "controller_pid": 23295,
+  "actual_controller_cmdline": [
+    "/home/fouad/sdn-lab/.venv/bin/python",
+    "/home/fouad/sdn-lab/.venv/bin/osken-manager",
+    "--observe-links",
+    "--ofp-tcp-listen-port",
+    "6653",
+    "/home/fouad/sdn-project/vm-source/rest_api_controller.py"
+  ],
+  "phases": [
+    {
+      "name": "grid",
+      "cold_ping_loss_percent": 0.0,
+      "warm_ping_loss_percent": 0.0,
+      "same_controller_pid": 23295,
+      "after_disconnect": {
+        "status": "running",
+        "last_discovery_scheduler_gap": null,
+        "discovery_scheduler_gap_count": 0,
+        "topology": "auto",
+        "network_generation": 1,
+        "topology_revision": 52,
+        "poll_interval_seconds": 5.0,
+        "last_topology_change_monotonic": 10639.536682562,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      }
+    },
+    {
+      "name": "fattree",
+      "cold_ping_loss_percent": 0.0,
+      "warm_ping_loss_percent": 0.0,
+      "same_controller_pid": 23295,
+      "after_disconnect": {
+        "status": "running",
+        "last_discovery_scheduler_gap": null,
+        "discovery_scheduler_gap_count": 0,
+        "topology": "auto",
+        "network_generation": 2,
+        "topology_revision": 256,
+        "poll_interval_seconds": 5.0,
+        "last_topology_change_monotonic": 10678.798300529,
+        "discovery_ready": false,
+        "link_capacity_mbps": 100.0,
+        "routing_mode": "balanced",
+        "congestion_threshold_percent": 70.0,
+        "switches": 0,
+        "links": 0,
+        "hosts": 0
+      }
+    }
+  ],
+  "local_checks_passed": 59,
+  "environment": {
+    "unchanged": true,
+    "entries": 6733,
+    "checked_after_live_mininet": true
+  },
+  "backup_archive": "/home/fouad/sdn-backups/20261209-202626-before-adoption/sdn-project-before-adoption.tar.gz",
+  "new_result_conflicts": 0,
+  "review_unchanged": true,
+  "no_dependency_installs": true,
+  "no_performance_batches_repeated": true,
+  "no_github": true,
+  "raw_live_files_sha256": {
+    "mininet-lifecycle-20261209T183925Z.json": "77dd90bc585ce56d8c2de8390bf0d49e21cef64a10ab53a1b5d72da55bebad1a",
+    "mininet-lifecycle-20261209T183925Z.log": "0acb56614753b1f9b285017b192585ebfe8223a82d4563d9e3fc7bcb071f0a0a"
+  }
+}

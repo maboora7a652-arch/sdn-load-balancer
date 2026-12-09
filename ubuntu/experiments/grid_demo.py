@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # Legacy Mininet exec(open(...)) calls have no __file__; runpy supplies it.
-EXPERIMENTS = Path(globals().get("__file__", "/media/sf_sdn_transfer/experiments/grid_demo.py")).resolve().parent
+EXPERIMENTS = Path(globals().get("__file__", Path.cwd() / "experiments/grid_demo.py")).resolve().parent
 
 
 def api(path):

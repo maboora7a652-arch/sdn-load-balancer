@@ -1,0 +1,49 @@
+{
+  "derived_analysis": true,
+  "raw_inputs_unchanged": true,
+  "passed": false,
+  "completed_runs": 2,
+  "stopped_trial": 3,
+  "error": "RuntimeError('Measured first link changed during sampling')",
+  "valid_trial_errors_percent": [
+    2.464777527378182,
+    1.3276013014397658
+  ],
+  "measured_first_link_before": [
+    1,
+    9
+  ],
+  "observed_route_on_rejection": [
+    1,
+    10,
+    19,
+    16,
+    8
+  ],
+  "largest_openflow_capture_gap_seconds": 11.80700397491455,
+  "openflow_gap_unix": [
+    1796669665.066881,
+    1796669676.873885
+  ],
+  "port_status_during_calibration_before_error": [],
+  "tcp_reassembly_note": "No missing TCP stream bytes in the analyzed OpenFlow capture; see openflow-analysis.txt.",
+  "observed_chain": "OpenFlow/LLDP capture inactivity; LLDP receive ages exceed unchanged 10s timeout; LinkDelete; route changes; calibration rejects changed first link; cleanup then interrupts active trial3 processes.",
+  "receiver_grace_live_validation": "Trial2 server was alive after client success, exited naturally with code0 during bounded grace, and was not terminated by cleanup.",
+  "user_report": "VM remained running normally; user did not pause/suspend it or put the host to sleep.",
+  "cause_limit": "Scheduling/observation gap is established; underlying VM/host/kernel cause is not established. No attribution to an intentional VM pause or iperf3 binary crash.",
+  "source_sha256": {
+    "vm-source/rest_api_controller.py": "6ca46f1c1a59e665bb774c7a8db95bdd0e99f22de0b94c103d6b3f543132b05e",
+    "vm-source/custom_topology.py": "a58e59e34e9dcf634de963c9a73dc2f081a3de4cc941631015a1212aacdc60e0",
+    "experiments/bandwidth_accuracy.py": "53f9aed71cde855c8359c7523e22d72a36f87301a6eb5531388545f4cb9198e9",
+    "experiments/diagnose_iperf3.py": "1483b492e506d1d032f60b8e982d87c59b1b3e6802fc70b2b4801ca51d128083"
+  },
+  "pre_change_checkpoint": "ai-handoff/checkpoints/before-lldp-revalidation-20261207T190604Z",
+  "review_change": "Bounded live LLDP revalidation only after checker scheduling gap > LINK_TIMEOUT; actual receive times and PortStatus retained. Calibration rejects gaps overlapping its sample window.",
+  "verification": {
+    "local_checks": 44,
+    "synthetic_openflow_custom": "discovery-pause-20261207T190957Z/result.json",
+    "synthetic_openflow_fattree": "discovery-pause-20261207T191254Z/result.json",
+    "mininet_after_revalidation": false
+  },
+  "no_pooling_with_other_batches": true
+}

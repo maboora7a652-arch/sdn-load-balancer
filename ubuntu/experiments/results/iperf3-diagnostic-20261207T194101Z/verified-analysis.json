@@ -1,0 +1,58 @@
+{
+  "verified": true,
+  "completed_runs": 5,
+  "errors_percent": [
+    3.627320880944116,
+    3.1484186812780757,
+    5.095271644355757,
+    4.7975927120979796,
+    2.4597022108849393
+  ],
+  "mean_error_percent": 3.8256612259121736,
+  "sample_sd_error_percentage_points": 1.1090989378656135,
+  "sample_count": 15,
+  "sample_age_seconds_range": [
+    0.08383771800072282,
+    4.409422272001393
+  ],
+  "path": [
+    1,
+    9,
+    17,
+    15,
+    8
+  ],
+  "active_observations": 158,
+  "topology_revision": 72,
+  "links": 32,
+  "switches": 20,
+  "topology_changes_during_calibration": 0,
+  "rest_errors_during_calibration": 0,
+  "discovery_revalidation_events_during_calibration": 0,
+  "max_sampler_start_gap_seconds": 1.5389225709986931,
+  "client_and_server_exitcodes_all_zero": true,
+  "processes_terminated_by_cleanup": [],
+  "capture_exitcodes_all_zero": true,
+  "controller_exited": true,
+  "verified_source_checkpoint": "ai-handoff/checkpoints/verified-iperf5-20261207T194101Z",
+  "source_sha256": {
+    "vm-source/rest_api_controller.py": "65f4ff1e1cd4dbae1006154396081f72b871216666bdced8c15fa6bbabee8bec",
+    "vm-source/custom_topology.py": "a58e59e34e9dcf634de963c9a73dc2f081a3de4cc941631015a1212aacdc60e0",
+    "experiments/bandwidth_accuracy.py": "32014b4df5df2670dac886fd0f79d472af84651ab5c174e81e3f0c009ece7043",
+    "experiments/diagnose_iperf3.py": "1483b492e506d1d032f60b8e982d87c59b1b3e6802fc70b2b4801ca51d128083"
+  },
+  "raw_files_sha256": {
+    "accuracy-20261207T194139Z.json": "2ca42d91c5930013d8e9c0094bd99d1b7f9a952bf6ef48278fc7e88f5f1c39cb",
+    "diagnostic.json": "aba38f4350175c76ea2966aaa8563fd8a21aff465c3031db7a3542d0215061cc",
+    "observations.jsonl": "1089a96e677f11dfcb3e17de16cdf2051953e802fb7da31ca613967dcb6b8d2c",
+    "logging.ini": "ff72c6c40856bdd225cfe6a9d3ea60fca658f588ebbaf1c977ee4baada43c782",
+    "receiver.pcap": "1d4ffe646bbb7114f48e05769bd31b5c6fd1820b2aa088387882300746181e7e",
+    "receiver.capture.log": "e799136f21b72be9bd2e4964a7cd11bb5c8e7d20304fe421da40728a2e2859c3",
+    "sender.pcap": "6b3f14dfa3493cca693da00fede58621208289a96f43a4dfa5bfd3d9abdbb5bd",
+    "controller.log": "e4d35c8cd9fb508f35892d60341f85c742ab848514676a86f1f12581ff646055",
+    "openflow.pcap": "6e45abf15f5cf57430be37e64e898f57387ab5c97d238422bdba5e8eb88ae7c6",
+    "openflow.capture.log": "4f061cb7ec15d4343afaaf5e8041884d22ec304e8e13b00cfb9eb8dc3198ce1f",
+    "sender.capture.log": "c871d5eeb423e62f30c51dd2a0bb77b8175500349d5411652c92c2d62db7bd4c"
+  },
+  "limits": "One real Mininet five-run low-load calibration after the revalidation guard. No discovery scheduling gap occurred in this batch, so it does not demonstrate live Mininet recovery from a pause. Guard behavior is separately tested with synthetic OpenFlow. Earlier failed batch and underlying VM/system scheduling cause remain preserved and unpooled."
+}

@@ -1,6 +1,13 @@
 # Issues and limits
 
-## Current triage | 2026-11-26
+## Current triage | 2026-12-09
+
+- The adopted Ubuntu delivery has now been integrated locally on Windows after manifest verification (389 incoming files, 191.06 MiB). Current source/run.sh/topology match the saved adopted-root Mininet check, PID23295, with Grid then fat-tree and zero cold/warm ping loss in that check. The delivery's OpenFlow process check also covers a custom topology. These are saved Ubuntu observations, not newly executed Windows networks or a guarantee for arbitrary topologies.
+- Controller auto mode replaces fixed switch/link-count gates. Discovery quietness is a practical readiness condition, not proof of complete discovery of an unknown network. Support is limited to the documented OpenFlow1.3 bidirectional Layer2 graph, unique host identities, a single edge per switch pair and a configured common capacity.
+- iperf3 process startup/exit and atomic result persistence are improved; invalid measurement is reported separately from process failure. Windows recalculation matched 84 saved measured trials. Latest five-run Grid and fat-tree batches are separate from November report data. Guest scheduling delays, high-load loss and isolated live hold-down behavior remain open limits.
+- Local Windows verification passed 40 tests; the seventh sync test was blocked at symlink creation by WinError1314. The 12 lifecycle and 6 discovery tests depend on the installed OS-Ken environment and were not rerun on Windows. Ubuntu's saved adoption recorded 59 local passes. Fresh dependency installation is still unverified. Incoming host log/export folders are excluded from Git as duplicates; original experiment evidence is retained under ubuntu/experiments/results.
+
+## Previous triage | 2026-11-26
 
 - The standalone network runtime now lives entirely in ubuntu/. Copy that folder alone to ~/sdn-project. The new setup.sh installs dependencies on a fresh Ubuntu system and reuses an existing OS-Ken environment. A copied folder passed 16 logic and 6 install/preservation checks on Windows; no fresh Ubuntu dependency installation or new live network was tested. Historical source archives remain untouched. Report authoring stays outside the runtime folder.
 

@@ -213,7 +213,7 @@ class LogicChecks(unittest.TestCase):
     def test_host_pair_rate_counts_only_ingress(self):
         update = methods("update_flow_details")["update_flow_details"]
         controller = SimpleNamespace(
-            hosts={"a": {"switch": 1, "port": 3}}, flow_detail_snapshot={},
+            hosts={"a": {"switch": 1, "port": 3}}, link_capacity_mbps=100, flow_detail_snapshot={},
             flow_details={}, flow_sample_time={}, installed_paths={},
             route_priorities={}, logger=Mock(), evaluate_paths=Mock(return_value={}))
         flow = SimpleNamespace(match={"eth_src": "a", "eth_dst": "b", "in_port": 3},
@@ -232,19 +232,26 @@ class LogicChecks(unittest.TestCase):
         self.assertFalse(controller.flow_details[1][0]["elephant"])
 
     def test_switch_leave_removes_state_and_rebuilds(self):
-        remove = methods("switch_removed")["switch_removed"]
+        functions = methods("switch_removed", "forget_switch", "prune_host_state", "mark_topology_change")
+        gone, live = SimpleNamespace(id=1), SimpleNamespace(id=2)
         c = SimpleNamespace(
-            datapaths={1: "gone", 2: "live"}, switch_ports={1: {1}},
-            flow_data={1: {}}, flow_snapshot={1: (0, 0)},
+            datapaths={1: gone, 2: live}, switch_ports={1: {1}}, port_hw_addrs={},
+            flow_data={1: {}}, flow_snapshot={1: (0, 0)}, last_reroute={},
+            topology_revision=0, last_topology_change=0, network_generation=1,
             graph=Mock(has_node=Mock(return_value=True)),
-            hosts={"a": {"switch": 1}, "b": {"switch": 2}},
+            hosts={"a": {"switch": 1, "port": 3}, "b": {"switch": 2, "port": 4}},
             arp_table={"10.0.0.1": "a", "10.0.0.2": "b"},
-            pending_arp={"x": [{"switch": 1}, {"switch": 2}]},
+            pending_arp={"x": [dict(src_mac="a", switch=1, port=3),
+                                dict(src_mac="b", switch=2, port=4)]},
             rebuild_routes=Mock(), logger=Mock())
-        remove(c, SimpleNamespace(switch=SimpleNamespace(dp=SimpleNamespace(id=1))))
-        self.assertEqual(c.datapaths, {2: "live"})
+        for name in ("forget_switch", "prune_host_state", "mark_topology_change"):
+            setattr(c, name, lambda *args, name=name: functions[name](c, *args))
+        functions["switch_removed"](c, SimpleNamespace(switch=SimpleNamespace(dp=gone)))
+        self.assertEqual(c.datapaths, {2: live})
         self.assertEqual(c.arp_table, {"10.0.0.2": "b"})
-        self.assertEqual(c.pending_arp["x"], [{"switch": 2}])
+        self.assertEqual(c.pending_arp["x"], [dict(src_mac="b", switch=2, port=4)])
+        self.assertNotIn(1, c.flow_data)
+        self.assertNotIn(1, c.flow_snapshot)
         c.rebuild_routes.assert_called_once()
 
     def test_hold_down_and_improvement_gate(self):
@@ -360,10 +367,16 @@ class LogicChecks(unittest.TestCase):
             if "-c" in args:
                 stdout.write(final["sender_output"])
                 stdout.flush()
-            return Mock(poll=Mock(return_value=None), wait=Mock(return_value=0))
+            proc = Mock(pid=4242, poll=Mock(return_value=None))
+            def wait(timeout=None):
+                proc.poll.return_value = 0
+                return 0
+            proc.wait.side_effect = wait
+            return proc
 
         source = Mock(MAC=Mock(return_value="a"), popen=process)
-        target = Mock(MAC=Mock(return_value="b"), IP=Mock(return_value="10.0.0.16"), popen=process)
+        target = Mock(MAC=Mock(return_value="b"), IP=Mock(return_value="10.0.0.16"), popen=process,
+                      cmd=Mock(return_value="LISTEN 0 4096 *:5714 *:*\n"))
         route = dict(complete=True, path=[1, 9, 17, 15, 8])
         trace = Mock(side_effect=[route, route, route, route, ValueError("No route")])
 
@@ -385,7 +398,7 @@ class LogicChecks(unittest.TestCase):
             (root / "results").mkdir()
             (root / "results/previous.json").write_text(json.dumps(previous))
             with patch.dict(run.__globals__, EXPERIMENTS=root,
-                            time=SimpleNamespace(monotonic=lambda: clock.now, sleep=sleep)):
+                            time=SimpleNamespace(monotonic=lambda: clock.now, time=lambda: 1000 + clock.now, sleep=sleep)):
                 with patch.object(run.__globals__["runpy"], "run_path", return_value=helpers):
                     with patch.object(run.__globals__["shutil"], "which", return_value="iperf3"):
                         with redirect_stdout(io.StringIO()):

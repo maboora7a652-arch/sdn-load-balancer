@@ -1,0 +1,310 @@
+/home/fouad/sdn-lab/.venv/lib/python3.10/site-packages/os_ken/lib/hub.py:160: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app /home/fouad/sdn-review-20261207-174946/vm-source/rest_api_controller.py
+loading app os_ken.controller.ofp_handler
+loading app os_ken.topology.switches
+loading app os_ken.controller.ofp_handler
+instantiating app /home/fouad/sdn-review-20261207-174946/vm-source/rest_api_controller.py of HostDiscoveryController
+Discovery uses a monotonic clock; LLDP timeout: 10.0s; send guard: 0.01s
+LLDP wait is bounded while ports are present
+instantiating app os_ken.controller.ofp_handler of OFPHandler
+instantiating app os_ken.topology.switches of Switches
+C5 REST API started at http://127.0.0.1:8080
+Datapath registered: S1
+Table-miss rule installed on S1
+Datapath registered: S5
+Table-miss rule installed on S5
+Datapath registered: S2
+Table-miss rule installed on S2
+Datapath registered: S6
+Table-miss rule installed on S6
+Switch S1 discovered
+Datapath registered: S4
+Table-miss rule installed on S4
+Switch S2 discovered
+Switch S6 discovered
+Datapath registered: S3
+Table-miss rule installed on S3
+Switch S5 discovered
+Link: S1(port 1) <--> S2(port 1)
+Switch S4 discovered
+Switch S3 discovered
+Link: S6(port 2) <--> S5(port 1)
+Link: S2(port 3) <--> S5(port 2)
+Link: S1(port 2) <--> S4(port 2)
+Link: S4(port 1) <--> S5(port 3)
+Link: S3(port 1) <--> S2(port 2)
+Link: S3(port 2) <--> S6(port 1)
+Host discovered: MAC=00:00:00:00:00:01, Switch=S1, Port=3
+ARP learned: 10.0.0.1 --> 00:00:00:00:00:01
+ARP pending: 10.0.0.6 requested by 10.0.0.1
+ARP Probe: Who has 10.0.0.6? S1 ports [3]
+ARP Probe: Who has 10.0.0.6? S2 ports [4]
+ARP Probe: Who has 10.0.0.6? S6 ports [3]
+ARP Probe: Who has 10.0.0.6? S5 ports [4]
+ARP Probe: Who has 10.0.0.6? S4 ports [3]
+ARP Probe: Who has 10.0.0.6? S3 ports [3]
+Host discovered: MAC=00:00:00:00:00:06, Switch=S6, Port=3
+ARP learned: 10.0.0.6 --> 00:00:00:00:00:06
+Flow installed on S1: Port 3 -> Port 1
+Flow installed on S2: Port 1 -> Port 2
+Flow installed on S3: Port 1 -> Port 2
+Flow installed on S6: Port 1 -> Port 3
+Flow installed on S6: Port 3 -> Port 1
+Flow installed on S3: Port 2 -> Port 1
+Flow installed on S2: Port 2 -> Port 1
+Flow installed on S1: Port 1 -> Port 3
+Dynamic route installed: S1 -> S2 -> S3 -> S6
+Pending ARP resolved: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.6 is at 00:00:00:00:00:06 (reply to 10.0.0.1)
+Rebuilding routes after topology change
+Flow installed on S1: Port 3 -> Port 2
+Flow installed on S4: Port 2 -> Port 1
+Flow installed on S5: Port 3 -> Port 1
+Flow installed on S6: Port 2 -> Port 3
+Flow installed on S6: Port 3 -> Port 2
+Flow installed on S5: Port 1 -> Port 3
+Flow installed on S4: Port 1 -> Port 2
+Flow installed on S1: Port 2 -> Port 3
+Dynamic route installed: S1 -> S4 -> S5 -> S6
+Route rebuild requested for 1 host pairs
+Rebuilding routes after topology change
+No path available
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Network disconnected; controller is waiting for a new topology
+Datapath registered: S17
+Table-miss rule installed on S17
+Datapath registered: S18
+Table-miss rule installed on S18
+Switch S17 discovered
+Datapath registered: S19
+Table-miss rule installed on S19
+Switch S18 discovered
+Switch S19 discovered
+Datapath registered: S1
+Table-miss rule installed on S1
+Datapath registered: S10
+Table-miss rule installed on S10
+Datapath registered: S2
+Table-miss rule installed on S2
+Datapath registered: S20
+Table-miss rule installed on S20
+Datapath registered: S3
+Table-miss rule installed on S3
+Datapath registered: S9
+Table-miss rule installed on S9
+Datapath registered: S4
+Table-miss rule installed on S4
+Datapath registered: S12
+Table-miss rule installed on S12
+Switch S1 discovered
+Switch S9 discovered
+Switch S2 discovered
+Switch S10 discovered
+Switch S20 discovered
+Datapath registered: S7
+Table-miss rule installed on S7
+Datapath registered: S6
+Table-miss rule installed on S6
+Datapath registered: S14
+Table-miss rule installed on S14
+Datapath registered: S8
+Table-miss rule installed on S8
+Datapath registered: S15
+Table-miss rule installed on S15
+Datapath registered: S13
+Table-miss rule installed on S13
+Switch S3 discovered
+Switch S4 discovered
+Switch S12 discovered
+Datapath registered: S5
+Table-miss rule installed on S5
+Link: S2(port 4) <--> S10(port 2)
+Link: S10(port 1) <--> S1(port 4)
+Link: S9(port 4) <--> S18(port 1)
+Switch S6 discovered
+Switch S7 discovered
+Link: S2(port 3) <--> S9(port 2)
+Link: S10(port 4) <--> S20(port 1)
+Link: S10(port 3) <--> S19(port 1)
+Link: S9(port 3) <--> S17(port 1)
+Switch S14 discovered
+Link: S12(port 2) <--> S4(port 4)
+Link: S20(port 2) <--> S12(port 4)
+Switch S15 discovered
+Link: S12(port 1) <--> S3(port 4)
+Switch S13 discovered
+Switch S5 discovered
+Link: S9(port 1) <--> S1(port 3)
+Switch S8 discovered
+Datapath registered: S11
+Table-miss rule installed on S11
+Link: S6(port 4) <--> S14(port 2)
+Datapath registered: S16
+Table-miss rule installed on S16
+Link: S5(port 4) <--> S14(port 1)
+Link: S6(port 3) <--> S13(port 2)
+Link: S5(port 3) <--> S13(port 1)
+Link: S15(port 4) <--> S18(port 4)
+Link: S15(port 3) <--> S17(port 4)
+Link: S15(port 2) <--> S8(port 3)
+Link: S15(port 1) <--> S7(port 3)
+Link: S14(port 4) <--> S20(port 3)
+Link: S12(port 3) <--> S19(port 2)
+Link: S14(port 3) <--> S19(port 3)
+Switch S16 discovered
+Switch S11 discovered
+Link: S13(port 3) <--> S17(port 3)
+Link: S13(port 4) <--> S18(port 3)
+Link: S16(port 3) <--> S19(port 4)
+Link: S11(port 2) <--> S4(port 3)
+Link: S16(port 2) <--> S8(port 4)
+Link: S16(port 1) <--> S7(port 4)
+Link: S11(port 1) <--> S3(port 3)
+Link: S11(port 3) <--> S17(port 2)
+Link: S11(port 4) <--> S18(port 2)
+Link: S16(port 4) <--> S20(port 4)
+Host discovered: MAC=00:00:00:00:00:01, Switch=S1, Port=1
+ARP learned: 10.0.0.1 --> 00:00:00:00:00:01
+ARP pending: 10.0.0.16 requested by 10.0.0.1
+ARP Probe: Who has 10.0.0.16? S1 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S2 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S3 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S4 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S6 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S7 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S5 ports [1, 2]
+ARP Probe: Who has 10.0.0.16? S8 ports [1, 2]
+Host discovered: MAC=00:00:00:00:00:10, Switch=S8, Port=2
+ARP learned: 10.0.0.16 --> 00:00:00:00:00:10
+Flow installed on S1: Port 1 -> Port 3
+Flow installed on S9: Port 1 -> Port 3
+Flow installed on S17: Port 1 -> Port 4
+Flow installed on S15: Port 3 -> Port 2
+Flow installed on S8: Port 3 -> Port 2
+Flow installed on S8: Port 2 -> Port 3
+Flow installed on S15: Port 2 -> Port 3
+Flow installed on S17: Port 4 -> Port 1
+Flow installed on S9: Port 3 -> Port 1
+Flow installed on S1: Port 3 -> Port 1
+Dynamic route installed: S1 -> S9 -> S17 -> S15 -> S8
+Pending ARP resolved: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Proxy ARP: 10.0.0.16 is at 00:00:00:00:00:10 (reply to 10.0.0.1)
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Network disconnected; controller is waiting for a new topology
+Datapath registered: S101
+Table-miss rule installed on S101
+Switch S101 discovered
+Datapath registered: S205
+Table-miss rule installed on S205
+Datapath registered: S900
+Table-miss rule installed on S900
+Switch S205 discovered
+Switch S900 discovered
+Link: S101(port 1) <--> S205(port 1)
+Link: S205(port 2) <--> S900(port 1)
+Host discovered: MAC=00:00:00:00:00:01, Switch=S101, Port=2
+ARP learned: 192.168.50.1 --> 00:00:00:00:00:01
+ARP pending: 192.168.50.2 requested by 192.168.50.1
+ARP Probe: Who has 192.168.50.2? S101 ports [2]
+ARP Probe: Who has 192.168.50.2? S900 ports [2]
+Host discovered: MAC=00:00:00:00:00:02, Switch=S900, Port=2
+ARP learned: 192.168.50.2 --> 00:00:00:00:00:02
+Flow installed on S101: Port 2 -> Port 1
+Flow installed on S205: Port 1 -> Port 2
+Flow installed on S900: Port 1 -> Port 2
+Flow installed on S900: Port 2 -> Port 1
+Flow installed on S205: Port 2 -> Port 1
+Flow installed on S101: Port 1 -> Port 2
+Dynamic route installed: S101 -> S205 -> S900
+Pending ARP resolved: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Proxy ARP: 192.168.50.2 is at 00:00:00:00:00:02 (reply to 192.168.50.1)
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs
+Network disconnected; controller is waiting for a new topology

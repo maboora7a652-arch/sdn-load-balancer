@@ -1,0 +1,20 @@
+{
+  "tool": "iperf3",
+  "requested_bps": 5000000,
+  "source": "h1",
+  "target": "h6",
+  "trials": [
+    {
+      "path": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "samples": [],
+      "sender_output": "{\n\t\"start\":\t{\n\t\t\"connected\":\t[{\n\t\t\t\t\"socket\":\t7,\n\t\t\t\t\"local_host\":\t\"10.0.0.1\",\n\t\t\t\t\"local_port\":\t53216,\n\t\t\t\t\"remote_host\":\t\"10.0.0.6\",\n\t\t\t\t\"remote_port\":\t5710\n\t\t\t}],\n\t\t\"version\":\t\"iperf 3.9\",\n\t\t\"system_info\":\t\"Linux MSD3 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64\",\n\t\t\"timestamp\":\t{\n\t\t\t\"time\":\t\"Wed, 25 Nov 2026 18:59:53 GMT\",\n\t\t\t\"timesecs\":\t1795633193\n\t\t},\n\t\t\"connecting_to\":\t{\n\t\t\t\"host\":\t\"10.0.0.6\",\n\t\t\t\"port\":\t5710\n\t\t},\n\t\t\"cookie\":\t\"56n76hulnngbdm4i5xkgm3cyuzok3ssdsdup\",\n\t\t\"sock_bufsize\":\t0,\n\t\t\"sndbuf_actual\":\t212992,\n\t\t\"rcvbuf_actual\":\t212992,\n\t\t\"test_start\":\t{\n\t\t\t\"protocol\":\t\"UDP\",\n\t\t\t\"num_streams\":\t1,\n\t\t\t\"blksize\":\t1400,\n\t\t\t\"omit\":\t0,\n\t\t\t\"duration\":\t30,\n\t\t\t\"bytes\":\t0,\n\t\t\t\"blocks\":\t0,\n\t\t\t\"reverse\":\t0,\n\t\t\t\"tos\":\t0\n\t\t}\n\t},\n\t\"intervals\":\t[],\n\t\"end\":\t{\n\t}\n}\niperf3: error - control socket has closed unexpectedly\n",
+      "receiver_output": "iperf3: error - select failed: Bad file descriptor\n-----------------------------------------------------------\nServer listening on 5710\n-----------------------------------------------------------\nAccepted connection from 10.0.0.1, port 43506\n[  7] local 10.0.0.6 port 5710 connected to 10.0.0.1 port 53216\n[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams\n[  7]   0.00-111.19 sec  0.00 Bytes  0.00 bits/sec  0.000 ms  0/0 (0%)  \n"
+    }
+  ],
+  "error": "ValueError('No complete inter-switch route')"
+}

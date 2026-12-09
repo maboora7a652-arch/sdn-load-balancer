@@ -1,0 +1,48 @@
+{
+  "review_kind": "iperf_process_lifecycle_code_fixes",
+  "mininet_after_change": false,
+  "checkpoint_before": "ai-handoff/checkpoints/before-iperf-process-checks-20261207T210844Z",
+  "confirmed_before_fix": {
+    "test_kind": "unit_test_process_double",
+    "client_success_with_server_exit1_was_counted_as_complete": true,
+    "fixed_sleep_did_not_prove_a_listener": true
+  },
+  "changes": [
+    "observe TCP listener before launching iperf3 client, capped at3s",
+    "reject nonzero or forced/timed-out receiver exit after successful client",
+    "atomically save completed trials before starting next trial",
+    "unique report filenames preserve same-second probes",
+    "classify invalid measurement separately from process failure and retain interval duration details"
+  ],
+  "verification": {
+    "logic_checks_passed": 16,
+    "diagnostic_checks_passed": 18,
+    "real_iperf_local_process_cases_passed": 3,
+    "real_process_result": "experiments/results/iperf-startup-20261207T210952Z/result.json",
+    "historical_completed_trials_recomputed_without_metric_changes": 19
+  },
+  "unchanged": {
+    "client_wait_seconds": 60,
+    "receiver_exit_grace_seconds": 2,
+    "sampling_offsets_seconds": [
+      12,
+      17,
+      22
+    ],
+    "sender_window_seconds": [
+      5,
+      25
+    ],
+    "minimum_regular_interval_seconds": 18,
+    "monitoring_error_limit_percent": 10,
+    "automatic_retries": false
+  },
+  "source_sha256": {
+    "experiments/bandwidth_accuracy.py": "60b04e30d7f46d8aadb8ef081efb27832847ce9bf6e54e4743c1b896a62ac113",
+    "experiments/diagnose_iperf3.py": "018a0f66daaae71f526143e06d3b08e2d3bf9bcb6ed7fd94516793f1598e00cd",
+    "experiments/check_accuracy_diagnostics.py": "416085a0194193f87a98dd47df00a201f5c0970032e3ba13897ae621b54a318a",
+    "experiments/check_logic.py": "8fb9b85bd951f885f4711d1afd876c885c2dd805dc59c5252ca323d6fb52746e",
+    "experiments/check_iperf_startup.py": "e5c74c40a696e6dc641d7a2d06da874a28b90cef4380787848e59f4e2b2c93cf"
+  },
+  "limits": "Process lifecycle and evidence preservation are fixed/tested as described. The earlier VM-wide response/timing delays are not eliminated by these changes. Invalid intervals still stop the batch; no hidden retry, pooled batches, or invented success. The new startup/exit integration still needs one real Mininet probe."
+}

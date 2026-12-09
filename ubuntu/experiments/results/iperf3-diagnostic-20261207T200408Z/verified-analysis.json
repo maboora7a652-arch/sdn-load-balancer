@@ -1,0 +1,100 @@
+{
+  "verified": true,
+  "completed_runs": 5,
+  "errors_percent": [
+    3.478016038249339,
+    3.0536053065574165,
+    1.052237650055933,
+    3.079154363646259,
+    3.5416399581940414
+  ],
+  "mean_error_percent": 2.8409306633405977,
+  "sample_sd_error_percentage_points": 1.0244846291971295,
+  "sample_count": 15,
+  "sample_age_seconds_range": [
+    2.270706171999336,
+    4.973549098998774
+  ],
+  "sender_intervals": [
+    {
+      "selected_seconds": 19.99952,
+      "max_interval_seconds": 1.071302056312561
+    },
+    {
+      "selected_seconds": 20.00083,
+      "max_interval_seconds": 1.0534440279006958
+    },
+    {
+      "selected_seconds": 20.000324,
+      "max_interval_seconds": 1.0491269826889038
+    },
+    {
+      "selected_seconds": 19.999059000000003,
+      "max_interval_seconds": 1.0389460325241089
+    },
+    {
+      "selected_seconds": 20.005302,
+      "max_interval_seconds": 1.0562800168991089
+    }
+  ],
+  "active_observations": 162,
+  "path": [
+    1,
+    9,
+    17,
+    15,
+    8
+  ],
+  "switches": 20,
+  "links": 32,
+  "topology_revision": 72,
+  "topology_changes_during_measurement": 0,
+  "rest_errors_during_measurement": 0,
+  "discovery_revalidation_events": 0,
+  "all_client_server_exitcodes_zero": true,
+  "cleanup_terminated_no_processes": true,
+  "kernel_timing_journal_returncode": 0,
+  "kernel_timing_matches": 0,
+  "kernel_journal_limit": "Last200 kernel records scoped to run and filtered for timing/resource messages; zero matches does not prove there were no kernel/system issues.",
+  "largest_observer_gap": {
+    "seconds": 3.937972940999316,
+    "monotonic": [
+      19353.898437861,
+      19357.836410802
+    ],
+    "fifth_trial_seconds_after_client_launch": [
+      30.75558291299967,
+      34.69355585399899
+    ],
+    "previous_rest_duration_seconds": 0.014021800998307299,
+    "next_rest_duration_seconds": 0.02092057399931946,
+    "raw_clock_delta_seconds": 3.9380912380001973,
+    "boottime_delta_seconds": 3.9379732019988296,
+    "cpu_some_pressure_total_delta_seconds": 3.536062,
+    "io_some_pressure_total_delta_seconds": 0.00317,
+    "memory_some_pressure_total_delta_seconds": 0.0,
+    "interpretation": "Near the end of trial5, after the calibration samples/window. CPU waiting increased at the same time; this is correlation, not proof of a host/VM/kernel root cause. Zero reported steal does not exclude host scheduling delays."
+  },
+  "verified_source_checkpoint": "ai-handoff/checkpoints/verified-iperf5-20261207T200408Z",
+  "source_sha256": {
+    "vm-source/rest_api_controller.py": "65f4ff1e1cd4dbae1006154396081f72b871216666bdced8c15fa6bbabee8bec",
+    "vm-source/custom_topology.py": "a58e59e34e9dcf634de963c9a73dc2f081a3de4cc941631015a1212aacdc60e0",
+    "experiments/bandwidth_accuracy.py": "32014b4df5df2670dac886fd0f79d472af84651ab5c174e81e3f0c009ece7043",
+    "experiments/diagnose_iperf3.py": "0a324bd97319c57d4d283cf978261126ff013108e46e873b0948868496a67ad7"
+  },
+  "raw_files_sha256": {
+    "diagnostic.json": "0bde2b66083edd05c317ea40a85463ed447a7a9d767e06bb0b5f2f07ba3f72cc",
+    "observations.jsonl": "0f50906dec1c9d0af40a38dac7d96590df0557dc9dab01c98867b943e90ef93d",
+    "logging.ini": "ff72c6c40856bdd225cfe6a9d3ea60fca658f588ebbaf1c977ee4baada43c782",
+    "receiver.pcap": "88f9c1d8999ad40dbf650a72c0fb552900bb0b1b60c1d190d722a75f743e8a90",
+    "kernel-timing.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "accuracy-20261207T200454Z.json": "d472f704591c619fa7c1e85b75b55b2ceb705738f4003c8dd12d1555df1884b3",
+    "receiver.capture.log": "b4d96e28d2c6caedc24c8015e0f783e5b0c288b127de6c9e6858cc288d12e72f",
+    "sender.pcap": "35ae0e676c569b7c508b3c62ebdb245a499a7cc382bdff9aa01141926b696a71",
+    "controller.log": "2ec08bdb9e69ff68189435e9832dc2d0e3e290a82178e24bda9c457909a076f3",
+    "openflow.pcap": "8f2a467957422c03332c57eca0ac29c856f232c357be0d95bdd03cbba0028bb8",
+    "openflow.capture.log": "2a632b48ee8534cbec61b9753f6c11fa55d72626c3d8a3f456929b4cefb71f8e",
+    "sender.capture.log": "64b8171cd14a36a1401a019954a6d447884caa47f5d1204b90694019030234d2"
+  },
+  "limits": "Five-run success with a late observer scheduling gap; the earlier~4.5s/11.8s measurement-disrupting gaps were not reproduced in the measurement window. Intermittent timing root cause remains unresolved. No pooling with other batches, no VM/system changes, no claim of universal stability."
+}

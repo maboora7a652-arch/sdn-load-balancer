@@ -1,0 +1,91 @@
+{
+  "started_utc": "20261125T145452Z",
+  "failed_link": [
+    5,
+    6
+  ],
+  "source": "h1",
+  "destination": "h6",
+  "ping_interval_seconds": 0.2,
+  "requested_ping_count": 300,
+  "presentation_mode": true,
+  "before": {
+    "topology": {
+      "switches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "links": [
+        {
+          "source": 1,
+          "source_port": 1,
+          "destination": 2,
+          "destination_port": 1
+        },
+        {
+          "source": 1,
+          "source_port": 2,
+          "destination": 4,
+          "destination_port": 2
+        },
+        {
+          "source": 2,
+          "source_port": 2,
+          "destination": 3,
+          "destination_port": 1
+        },
+        {
+          "source": 2,
+          "source_port": 3,
+          "destination": 5,
+          "destination_port": 2
+        },
+        {
+          "source": 3,
+          "source_port": 2,
+          "destination": 6,
+          "destination_port": 1
+        },
+        {
+          "source": 4,
+          "source_port": 1,
+          "destination": 5,
+          "destination_port": 3
+        },
+        {
+          "source": 5,
+          "source_port": 1,
+          "destination": 6,
+          "destination_port": 2
+        }
+      ]
+    },
+    "flow_tables": {
+      "1": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=1397.403s, table=0, n_packets=2576, n_bytes=154560, priority=65535,dl_dst=01:80:c2:00:00:0e,dl_type=0x88cc actions=CONTROLLER:65535\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:02 actions=output:2\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:01 actions=output:3\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:03 actions=output:1\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:01 actions=output:3\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:04 actions=output:1\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:01 actions=output:3\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:05 actions=output:1\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:01 actions=output:3\n cookie=0x0, duration=208.657s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:06 actions=output:1\n cookie=0x0, duration=208.657s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:01 actions=output:3\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:03 actions=output:1\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:02 actions=output:2\n cookie=0x0, duration=208.657s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:05 actions=output:1\n cookie=0x0, duration=208.644s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:02 actions=output:2\n cookie=0x0, duration=1397.406s, table=0, n_packets=84, n_bytes=8310, priority=0 actions=CONTROLLER:65535\n",
+      "2": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=1397.421s, table=0, n_packets=3849, n_bytes=230940, priority=65535,dl_dst=01:80:c2:00:00:0e,dl_type=0x88cc actions=CONTROLLER:65535\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:03 actions=output:4\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:01 actions=output:1\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:04 actions=output:3\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:01 actions=output:1\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:05 actions=output:2\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:01 actions=output:1\n cookie=0x0, duration=208.676s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:06 actions=output:2\n cookie=0x0, duration=208.676s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:01 actions=output:1\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:03 actions=output:4\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:02 actions=output:1\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:05 actions=output:2\n cookie=0x0, duration=208.676s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:02 actions=output:1\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:04 actions=output:3\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:03 actions=output:4\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:05 actions=output:2\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:03 actions=output:4\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:06 actions=output:2\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:03 actions=output:4\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:05 actions=output:2\n cookie=0x0, duration=208.664s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:04 actions=output:3\n cookie=0x0, duration=1397.426s, table=0, n_packets=168, n_bytes=94745, priority=0 actions=CONTROLLER:65535\n",
+      "3": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=1397.430s, table=0, n_packets=2535, n_bytes=152100, priority=65535,dl_dst=01:80:c2:00:00:0e,dl_type=0x88cc actions=CONTROLLER:65535\n cookie=0x0, duration=208.685s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:05 actions=output:3\n cookie=0x0, duration=208.685s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:01 actions=output:1\n cookie=0x0, duration=208.685s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:06 actions=output:2\n cookie=0x0, duration=208.685s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:01 actions=output:1\n cookie=0x0, duration=208.685s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:05 actions=output:3\n cookie=0x0, duration=208.685s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:02 actions=output:1\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:05 actions=output:3\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:03 actions=output:1\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:06 actions=output:2\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:03 actions=output:1\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:05 actions=output:3\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:04 actions=output:1\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:06 actions=output:2\n cookie=0x0, duration=208.673s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:05 actions=output:3\n cookie=0x0, duration=1397.435s, table=0, n_packets=888, n_bytes=1228388, priority=0 actions=CONTROLLER:65535\n",
+      "4": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=1397.447s, table=0, n_packets=2577, n_bytes=154620, priority=65535,dl_dst=01:80:c2:00:00:0e,dl_type=0x88cc actions=CONTROLLER:65535\n cookie=0x0, duration=208.703s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:02 actions=output:3\n cookie=0x0, duration=208.703s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:01 actions=output:2\n cookie=0x0, duration=208.703s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:03 actions=output:2\n cookie=0x0, duration=208.703s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:02 actions=output:3\n cookie=0x0, duration=208.703s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:04 actions=output:1\n cookie=0x0, duration=208.703s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:02 actions=output:3\n cookie=0x0, duration=208.703s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:05 actions=output:2\n cookie=0x0, duration=208.689s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:02 actions=output:3\n cookie=0x0, duration=208.689s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:06 actions=output:1\n cookie=0x0, duration=208.689s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:02 actions=output:3\n cookie=0x0, duration=1397.452s, table=0, n_packets=81, n_bytes=8238, priority=0 actions=CONTROLLER:65535\n",
+      "5": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=1397.457s, table=0, n_packets=3859, n_bytes=231540, priority=65535,dl_dst=01:80:c2:00:00:0e,dl_type=0x88cc actions=CONTROLLER:65535\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:04 actions=output:4\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:01 actions=output:2\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:04 actions=output:4\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:02 actions=output:3\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:06 actions=output:1\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:02 actions=output:3\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:04 actions=output:4\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:03 actions=output:2\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:05 actions=output:2\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:04 actions=output:4\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=4,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:06 actions=output:1\n cookie=0x0, duration=208.700s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:04 actions=output:4\n cookie=0x0, duration=1397.462s, table=0, n_packets=140, n_bytes=15061, priority=0 actions=CONTROLLER:65535\n",
+      "6": "OFPST_FLOW reply (OF1.3) (xid=0x2):\n cookie=0x0, duration=1397.470s, table=0, n_packets=2572, n_bytes=154320, priority=65535,dl_dst=01:80:c2:00:00:0e,dl_type=0x88cc actions=CONTROLLER:65535\n cookie=0x0, duration=208.726s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:06 actions=output:3\n cookie=0x0, duration=208.726s, table=0, n_packets=44, n_bytes=4312, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:01 actions=output:1\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:06 actions=output:3\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:02 actions=output:2\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:03,dl_dst=00:00:00:00:00:06 actions=output:3\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:03 actions=output:1\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=2,dl_src=00:00:00:00:00:04,dl_dst=00:00:00:00:00:06 actions=output:3\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:04 actions=output:2\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=1,dl_src=00:00:00:00:00:05,dl_dst=00:00:00:00:00:06 actions=output:3\n cookie=0x0, duration=208.712s, table=0, n_packets=0, n_bytes=0, priority=20,ip,in_port=3,dl_src=00:00:00:00:00:06,dl_dst=00:00:00:00:00:05 actions=output:1\n cookie=0x0, duration=1397.475s, table=0, n_packets=160, n_bytes=85616, priority=0 actions=CONTROLLER:65535\n"
+    },
+    "forwarding": {
+      "path": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "priorities": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "complete": true
+    }
+  }
+}

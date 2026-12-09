@@ -32,19 +32,25 @@ if [ -e "$environment" ] && [ ! -x "$manager" ]; then
     exit 1
 fi
 
-sudo apt update
-sudo apt install -y mininet openvswitch-switch iperf iperf3 python3-venv curl
-sudo systemctl start openvswitch-switch
-if [ ! -x "$manager" ]; then
+if [ -x "$manager" ]; then
+    for command in mn ovs-vsctl iperf iperf3 curl ss; do
+        if ! command -v "$command" >/dev/null; then
+            echo "Missing $command. Existing environment preserved; install the missing Ubuntu package deliberately." >&2
+            exit 1
+        fi
+    done
+    echo "Existing OS-Ken environment and Ubuntu tools found; no apt/pip operation."
+else
+    sudo apt update
+    sudo apt install -y mininet openvswitch-switch iperf iperf3 python3-venv curl iproute2
+    sudo systemctl start openvswitch-switch
     mkdir -p -- "$HOME/sdn-lab"
     python3 -m venv "$environment"
     "$environment/bin/python" -m pip install -r "$project/requirements.txt"
-else
-    echo "Reusing the existing OS-Ken environment; no pip upgrade."
 fi
 
 printf '\nReady. Open three Ubuntu terminals and run one command in each:\n'
-printf 'bash ~/sdn-project/run.sh controller grid\n'
+printf 'bash ~/sdn-project/run.sh controller\n'
 printf 'bash ~/sdn-project/run.sh network grid\n'
 printf 'bash ~/sdn-project/run.sh dashboard\n'
 printf 'Then open http://127.0.0.1:8081 inside Ubuntu.\n'

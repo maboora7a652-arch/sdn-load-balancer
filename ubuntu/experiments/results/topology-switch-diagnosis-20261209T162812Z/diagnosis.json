@@ -1,0 +1,25 @@
+{
+  "diagnosis": "Original topology-specific controller is managing a different topology after switch",
+  "evidence": {
+    "loaded_source": "/home/fouad/sdn-project/vm-source/rest_api_controller.py",
+    "loaded_source_confirmed_in_log": true,
+    "observed_status": {
+      "status": "running",
+      "topology": "mynetwork",
+      "routing_mode": "balanced",
+      "congestion_threshold_percent": 70.0,
+      "switches": 20,
+      "links": 32,
+      "hosts": 0
+    },
+    "original_gate": "handle_arp returns if graph nodes != expected_switches; grid label sets expected_switches=6",
+    "updated_source": "/home/fouad/sdn-review-20261207-174946/vm-source/rest_api_controller.py"
+  },
+  "source_sha256": {
+    "/home/fouad/sdn-project/vm-source/rest_api_controller.py": "f4aafcfbff5505983da6685e8704446d1a716a644aa02dbf68e9d8ddc8eb6f5d",
+    "/home/fouad/sdn-review-20261207-174946/vm-source/rest_api_controller.py": "65f4ff1e1cd4dbae1006154396081f72b871216666bdced8c15fa6bbabee8bec"
+  },
+  "actions_taken": "Read-only state/log/source inspection and saved evidence. No process stopped, no network modified, no original file changed.",
+  "next_action": "User replaces the old running controller once with review controller; current Fat-tree may remain open, wait for auto20/32/discovery_ready then test ping. Further topology swaps keep that updated process running.",
+  "limits": "No post-switch-controller ping result yet. Do not claim successful repair until actual ping/status after loading updated source."
+}

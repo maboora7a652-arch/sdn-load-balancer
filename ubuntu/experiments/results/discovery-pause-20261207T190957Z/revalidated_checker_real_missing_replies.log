@@ -1,0 +1,43 @@
+/home/fouad/sdn-lab/.venv/lib/python3.10/site-packages/os_ken/lib/hub.py:160: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app /home/fouad/sdn-review-20261207-174946/vm-source/rest_api_controller.py
+loading app os_ken.topology.switches
+loading app os_ken.controller.ofp_handler
+instantiating app /home/fouad/sdn-review-20261207-174946/vm-source/rest_api_controller.py of HostDiscoveryController
+Discovery uses a monotonic clock; LLDP timeout: 10.0s; send guard: 0.01s
+LLDP wait is bounded while ports are present
+instantiating app os_ken.topology.switches of Switches
+instantiating app os_ken.controller.ofp_handler of OFPHandler
+C5 REST API started at http://127.0.0.1:8080
+TOPOLOGY_CHANGE mono=15929.175933437 generation=1 revision=1 switches=1 links=0
+Datapath registered: S101
+Table-miss rule installed on S101
+TOPOLOGY_CHANGE mono=15929.179878968 generation=1 revision=2 switches=2 links=0
+Datapath registered: S900
+Table-miss rule installed on S900
+TOPOLOGY_CHANGE mono=15929.182255231 generation=1 revision=3 switches=2 links=0
+Switch S101 discovered
+TOPOLOGY_CHANGE mono=15929.182555748 generation=1 revision=4 switches=3 links=0
+Datapath registered: S205
+Table-miss rule installed on S205
+TOPOLOGY_CHANGE mono=15929.186634739 generation=1 revision=5 switches=3 links=0
+Switch S900 discovered
+TOPOLOGY_CHANGE mono=15929.192812104 generation=1 revision=6 switches=3 links=0
+Switch S205 discovered
+TOPOLOGY_CHANGE mono=15929.194918132 generation=1 revision=7 switches=3 links=1
+Link: S101(port 1) <--> S205(port 1)
+TOPOLOGY_CHANGE mono=15929.196161849 generation=1 revision=8 switches=3 links=2
+Link: S900(port 1) <--> S205(port 2)
+LLDP_REVALIDATE mono=15943.238274395 check_gap=14.214585s grace=0.960s; LINK_TIMEOUT unchanged=10.0s
+TOPOLOGY_CHANGE mono=15944.209592202 generation=1 revision=9 switches=3 links=1
+Link removed: S101 - S205
+Rebuilding routes after topology change
+Route rebuild requested for 0 host pairs

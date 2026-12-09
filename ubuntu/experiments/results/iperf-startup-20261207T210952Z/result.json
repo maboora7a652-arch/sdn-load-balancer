@@ -1,0 +1,29 @@
+{
+  "test_kind": "real_local_iperf3_process_startup",
+  "mininet": false,
+  "controller": false,
+  "calibration": false,
+  "cases": [
+    {
+      "case": "delayed_real_listener",
+      "old_alive_check_would_proceed": true,
+      "listener_missing_at_old_deadline": true,
+      "actual_ready_after_seconds": 1.166012421999767,
+      "client_returncode": 0,
+      "server_returncode": 0
+    },
+    {
+      "case": "server_exits_before_listening",
+      "code": "receiver_start_failed",
+      "elapsed_seconds": 0.14591998900141334
+    },
+    {
+      "case": "alive_but_never_listens",
+      "code": "receiver_not_listening",
+      "elapsed_seconds": 0.3153432899998734
+    }
+  ],
+  "passed": true,
+  "source_sha256": "60b04e30d7f46d8aadb8ef081efb27832847ce9bf6e54e4743c1b896a62ac113",
+  "all_owned_processes_exited": true
+}
