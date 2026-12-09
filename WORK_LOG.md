@@ -462,3 +462,9 @@
 - Files: ubuntuوالأدلةالحاليةو.gitignoreو.gitattributesوAGENTS.md. تغيّرAGENTSلتوضيحالإذنالحاليوقيودالكنترولرالعام. التسليمالواردوVBox.logمحليانمُتجاهلانولاينسخانككتلةمكررةإلىGit.
 - Checked: جميع385ملفruntimeتطابقMANIFESTالأصلي، والملفالواردكله389مطابق. نجح40فحصًاWindows؛ فحصsymlinkظلWinError1314، دونتعديلالاختبارأوتغييرإعداداتWindows. فحوصOS-KenوMininetالمحفوظةلمتُعدهنا. صياغةPython/Bash/JavaScriptوقراءةJSONوروابطREADMEسليمة. بعدfetchكانالفرع6commitsأمامoriginولاcommitsخارجية.
 - Not checked: التثبيتالجديدوالشبكاتالحيةعلىWindows؛التأخيرالمتقطعلاتزالهحدودموثقة. Next step: commitثمpushوتحققالـremoteوملفاتالتشغيلالمنشورة، دوننشرأيخدمةأخرى. Last commit before item:3bccf54.
+
+### 2026-12-09 | Codex | تحقق نشر النسخة المعتمدة
+- Done: نُشر commit6f13df1 إلى origin/master بالمستودع العام الحالي، دون تغيير التقارير أو الفيديو أو التواريخ أو المؤلفين.
+- Files: HANDOFF.md وPLAN.md وهذا السجل لتسجيل نتيجة النشر.
+- Checked: remoteHEAD يطابق النسخة المحلية؛ صفحة GitHub تستجيبHTTP200 والمستودعPublic. تطابقت7Gitblobs تشمل README الرئيسي وUbuntu وrun.sh والكنترولر والمعايرة والداشبورد وsetup.sh. التسليم المكرر وVBox.log الجذري غير منشورين. شجرة العمل نظيفة قبل تسجيل هذه النتيجة.
+- Not checked: لم تُعد اختبارات Ubuntu الحية ضمن النشر. Next step: لا عمل معلق للنشر بعد رفع تسجيله؛ اتبع المهمة التالية من فؤاد. Last implementation commit:6f13df1.

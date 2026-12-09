@@ -2,7 +2,7 @@
 
 ## Now | 2026-12-09
 
-- آخر أداة: Codex على Windows. آخر commit قبل الدمج 3bccf54. فؤاد أذن صراحة باعتماد تسليم Ubuntu ورفعه إلى مستودع GitHub العام الحالي؛ لا تغيير للتواريخ أو المؤلفين.
+- آخر أداة: Codex على Windows. commit الاعتماد 6f13df1 منشور على origin/master؛ يتبعه commit تسجيل النشر. فؤاد أذن صراحة بالاعتماد والرفع؛ لا تغيير للتواريخ أو المؤلفين.
 - مصدر الدمج from-ubuntu-20261209-203657: طابقت 389 ملفًا مع MANIFEST، ثم دُمجت 14 نسخة مختلفة و195 ملفًا جديدًا إلى ubuntu. لم تُحذف نتيجة قديمة أو ai-handoff أو الأرشيفات؛ لا تعارض في النتائج المشتركة. المجلد الوارد وVBox.log في الجذر محليان ومُتجاهلان في Git.
 - النسخة المعتمدة على Ubuntu هي ~/sdn-project. المراجعة ~/sdn-review-20261207-174946 محفوظة، والباك أب /home/fouad/sdn-backups/20261209-202626-before-adoption/sdn-project-before-adoption.tar.gz محفوظ حسب سجل الاعتماد. بيئة OS-Ken ~/sdn-lab/.venv لم تتغير أثناء اعتماد Ubuntu.
 - التشغيل: bash ~/sdn-project/run.sh controller ثم network grid وdashboard في ترمينالات منفصلة. عند التبديل exit للشبكة فقط، انتظار status0/0/0، ثم network fattree مع استمرار الكنترولر والداشبورد. README داخل ubuntu يشرح الأوامر؛ لا حاجة لمسار المراجعة.
@@ -17,7 +17,7 @@
 
 ## Next
 
-1. إكمال الفحص النهائي المحلي بعد الدمج ثم commit وpushإلىorigin/master، والتحقق منremoteHEAD ومساراتالكود وREADME المنشورة. المستودع https://github.com/maboora7a652-arch/sdn-load-balancer .
+1. النشر تحقق: remoteHEAD يطابق6f13df1، والمستودعPublic وصفحتهHTTP200، و7ملفات تشغيل وREADME تطابقGitblobsالمحلية. المستودع https://github.com/maboora7a652-arch/sdn-load-balancer . لا إعادة نشر أو تجارب دون مهمة جديدة.
 2. نسخةUbuntu اعتُمدت بالفعل؛ لا تُعد تشغيلsetup أوupdaterأوالتجارب لمجرد تكرار الإثبات. أي تعديلWindowsلاحق لا يصل إلىUbuntuتلقائيًا.
 3. لا تُعدّل التقارير أوالفيديو ضمن نشرالكود. المساهمات الفردية وتقاريرالأسابيع والعرض25–35شريحة وتسجيلالديمو5–8دقائق لم يُثبت اكتمالها؛ اتبع PLAN.
 4. راجع WORK_LOG.md لتاريخ Windows وUbuntu المفصّل وISSUES_AND_RISKS.md للحدود. AGENTS.md يحددالمساراتالحالية؛ لا تعِد الملفاتالنشطة إلىجذرالمستودع.
