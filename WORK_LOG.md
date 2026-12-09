@@ -280,3 +280,9 @@
 - Files: ubuntu/ai-handoff وinstall_local.py وupdate_local.py وexperiments/check_sync.py وملفات الحالة.
 - Checked: إعداد VirtualBox يربط sdn_transfer بمجلد المشروع؛ obunto تعمل وGuest Additions7.2.22. Not checked: mount داخل Ubuntu أو وجود نسخة محلية من حزمة التسليم في Home. لا تحكم بالواجهة أو تشغيل أو تغيير للشبكة.
 - Decisions from Fouad: تجميع ملفات استلام AI ونقلها إلى Ubuntu دون المساس بالأصل. Next step: نسخ مجلد التسليم من الشير إلى مجلد Home جديد وفتحه للـAI. Last commit before item: 270deaa. لا push.
+
+### 2026-12-09 | Codex | قراءة بروفة Ubuntu ودليل AI المعدّل
+- Done: قراءة نصَّي الترمينال وREADME المرفقين؛ فصل التشغيل القديم من ~/sdn-project عن المراجعة /home/fouad/sdn-review-20261207-174946، وتصنيف الفحوص اليدوية والمعايرة والديمو والتشخيص الآلي.
+- Checked: النص يثبت Grid30/30 في نسخة المراجعة، iperf3يدوي انتهى بفقد0/13390، معايرة1/1=3.01% ثم5/5 mean3.04% وSD0.14pp، Grid173317Z نقلP1/20إلىP3/21؛ H6receiver79.8Mbps/loss5.9% وH5receiver27.4Mbps/loss8.7%. عطلH1 وصل299/300 وأكبرgap0.380295s؛ H2وصل300/300 وأكبرgap0.289379s، وليسا زمنتعافٍدقيقًا.
+- Not checked: كود الكنترولر العام أو إصلاحات iperf3 الجديدة أو خام دفعات9ديسمبر، فهي لم تُصدّر إلىWindows. محاولةFat-treeالمعروضة بدأتمنالقديم ثمأُوقفتأثناءX، ولا توجد نتيجةمحاولةجديدةمنالمراجعةفيالمرفق. ادعاءREADMEباختبارقديمGrid→Fat-tree→custom→Gridمحفوظكنصغيرمتحققمنخامه.
+- Decisions from Fouad: يريد فهم كثرة الاختبارات، وأوقف العمل عند Fat-tree. Next step: توضيح تجربة كل أمر، وعدم تكرارGrid أو إعادة تثبيت الأصل؛ تأكيدFat-treeعلىالمراجعة عند الاستكمال. Last commit before item: 018699e. لا تغييركود أو READMEتشغيلي أو VM أو push.
