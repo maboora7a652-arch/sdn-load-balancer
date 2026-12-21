@@ -1,12 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SDN Network Monitor</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body><header><strong>SDN / Network monitor</strong><span id="status" role="status">Connecting…</span></header>
-<main><h1>Network overview</h1><p id="summary">Waiting for controller data</p>
-<section><div class="bar"><h2>Topology</h2><label>Directed flow <select id="pick"><option>Loading…</option></select></label></div>
-<div class="map"><svg id="map" role="img" aria-label="Discovered switches, hosts and links"></svg></div>
-<div class="legend"><span>Link</span><span>Selected path</span><span>Congested</span></div>
-<p id="detail"></p></section>
-<div class="split"><section><h2>Link utilization</h2><div class="scroll"><table><thead><tr><th>Direction</th><th>TX Mbps</th><th>Use</th><th>State</th></tr></thead><tbody id="ports"></tbody></table></div></section>
-<section><h2>Traffic flows</h2><div class="scroll"><table><thead><tr><th>Source → Target</th><th>Mbps</th><th>Class</th></tr></thead><tbody id="flows"></tbody></table></div></section></div>
-<section><h2>Observed changes</h2><p class="note">Changes between successful samples in this tab · local observation time</p><ul id="events"><li>Waiting for the first sample.</li></ul></section></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDN · Network monitor</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#4741dd"/><path d="M11 26 20 11 29 26Z" stroke="#fff" stroke-width="2" fill="none"/><g fill="white"><circle cx="20" cy="11" r="4"/><circle cx="11" cy="26" r="4"/><circle cx="29" cy="26" r="4"/></g></svg>
+SDN Monitor <span>Network overview</span></div><div id="status" class="state" role="status">Connecting…</div></div></header>
+<main><div class="heading"><h1 id="title">Network topology</h1>
+<div class="stats">
+<span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h12l-3-3m3 7H6l3 3"/></svg><b id="sw">—</b>Switches</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 8 13 4a5 5 0 0 1 7 7l-4 4M15 16l-4 4a5 5 0 0 1-7-7l4-4M8 16l8-8"/></svg><b id="ln">—</b>Inter-switch links</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><b id="hs">—</b>Learned hosts</span></div></div>
+<section><div class="row"><div class="legend"><span>Link</span><span>Selected path</span><span>Congested</span></div><label>Directed flow<select id="pick"><option>Loading…</option></select></label></div>
+<div class="map"><p id="empty">Waiting for controller data…</p><svg hidden id="map" role="img" aria-label="Discovered switches, hosts and links"></svg></div>
+<div class="detail" id="detail">No flow selected</div></section>
+<div class="split"><section><div class="row"><h2>Link utilization</h2><span class="note">Per direction</span></div>
+<div class="scroll"><table><thead><tr><th>Direction</th><th>TX Mbps</th><th>Use</th><th>State</th></tr></thead><tbody id="ports"><tr><td colspan="4">Waiting for port samples</td></tr></tbody></table></div></section>
+<section><div class="row"><h2>Traffic flows</h2><span class="note">Per host pair</span></div>
+<div class="scroll"><table><thead><tr><th>Source → Target</th><th>Mbps</th><th>Class</th></tr></thead><tbody id="flows"><tr><td colspan="3">Waiting for flow samples</td></tr></tbody></table></div></section></div>
+<section><div class="row"><h2>Observed changes</h2><p class="note">Between successful samples in this tab · local time</p></div><ul id="events"><li>Waiting for the first sample.</li></ul></section></main>
+<script defer src="/app.js"></script></body></html>

@@ -90,7 +90,8 @@ def main():
     counts = {"updated": 0, "unchanged": 0, "conflict_saved": 0}
     mapping = [(source / "README.md", project / "README.md", False),
                (source / "run.sh", project / "run.sh", False)]
-    for name in ("requirements.txt", "setup.sh", "install_local.py", "update_local.py"):
+    for name in ("requirements.txt", "setup.sh", "install_local.py", "update_local.py",
+                 "OPERATE.md", "dashboard_preview.py"):
         if (source / name).is_file():
             mapping.append((source / name, project / name, False))
     for folder in ("vm-source", "experiments", "dashboard", "c1", "ai-handoff"):

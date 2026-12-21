@@ -11,7 +11,7 @@ class SyncChecks(unittest.TestCase):
     def source(self,base):
         source=base/'release';source.mkdir()
         for directory in ['vm-source','experiments','dashboard','c1']:(source/directory).mkdir()
-        for name in ['run.sh','setup.sh','requirements.txt','README.md','install_local.py','update_local.py',
+        for name in ['run.sh','setup.sh','requirements.txt','README.md','install_local.py','update_local.py','OPERATE.md','dashboard_preview.py',
                      'vm-source/rest_api_controller.py','vm-source/custom_topology.py',
                      'experiments/grid_demo.py','dashboard/serve.py']:
             (source/name).write_text('fixture data\n')
@@ -23,6 +23,8 @@ class SyncChecks(unittest.TestCase):
             (source/'experiments/__pycache__').mkdir();(source/'experiments/__pycache__/x.pyc').write_bytes(b'cache')
             (source/'experiments/.aws').mkdir();(source/'experiments/.aws/credentials').write_text('test fixture')
             with contextlib.redirect_stdout(io.StringIO()):install['install_project'](source,target)
+            for name in ('OPERATE.md','dashboard_preview.py'):
+                self.assertEqual((target/name).read_bytes(),(source/name).read_bytes())
             self.assertEqual((target/'vm-source/rest_api_controller.py').read_bytes(),(source/'vm-source/rest_api_controller.py').read_bytes())
             self.assertFalse((target/'experiments/__pycache__').exists());self.assertFalse((target/'experiments/.aws').exists())
 
