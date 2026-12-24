@@ -72,12 +72,12 @@ HEADER_TEXT = "ECE2606 \u00b7 Computer Networks \u2014 SDN Track 1: Intelligent 
 FOOTER_LEFT = "Helwan National University \u00b7 Intelligent Systems Engineering"
 
 TEAM_DEFAULT = [
-    ("921230064", "عبدالحميد أحمد"),
-    ("921230066", "عبدالرحمن أحمد محمد محمد"),
-    ("921230065", "عبدالرحمن أحمد فؤاد"),
-    ("921230069", "عبدالرحمن عمرو عبدالحليم"),
-    ("921230061", "صهيب وائل محمد"),
-    ("921230068", "عبدالرحمن صلاح الدين يحي"),
+    ("1", "عبدالحميد أحمد"),
+    ("2", "عبدالرحمن أحمد محمد محمد"),
+    ("3", "عبدالرحمن أحمد فؤاد"),
+    ("4", "عبدالرحمن عمرو عبدالحليم"),
+    ("5", "صهيب وائل محمد"),
+    ("6", "عبدالرحمن صلاح الدين يحي"),
 ]
 
 PPR_ORDER = ["pStyle", "keepNext", "keepLines", "pageBreakBefore", "framePr", "widowControl", "numPr",
@@ -874,7 +874,7 @@ def build_cover(doc, meta, team):
         style_cell(name_cell, widths[0], fill=fill, borders=rule_b, margins=mar, valign="center")
         style_cell(id_cell, widths[1], fill=fill, borders=rule_b, margins=mar, valign="center")
         name = "\u0627\u0644\u0627\u0633\u0645" if head else team[ri - 1][1]
-        sid = "Student ID" if head else team[ri - 1][0]
+        sid = "No." if head else team[ri - 1][0]
         np_ = name_cell.paragraphs[0]
         np_.style = doc.styles["Table Text"]
         insert_ordered(ppr_of(np_), el("bidi"), PPR_ORDER)
@@ -1343,7 +1343,7 @@ table.data-tbl code {{ font-size: 7.7pt; }}
     parts.append(f'<div class="cover-sub">{html_mod.escape(meta.get("subtitle", "ECE2606 \u2014 Computer Networks Course Project (Track 1)"))}</div>')
     parts.append('<hr class="rule-light">')
     parts.append('<div class="cover-label">Submitted by</div>')
-    parts.append('<table class="roster"><thead><tr><th class="ar" lang="ar-EG">الاسم</th><th class="sid">Student ID</th></tr></thead><tbody>')
+    parts.append('<table class="roster"><thead><tr><th class="ar" lang="ar-EG">الاسم</th><th class="sid">No.</th></tr></thead><tbody>')
     for sid, name in team:
         parts.append(f'<tr><td class="ar" lang="ar-EG">{html_mod.escape(name)}</td><td class="sid">{html_mod.escape(sid)}</td></tr>')
     parts.append('</tbody></table>')

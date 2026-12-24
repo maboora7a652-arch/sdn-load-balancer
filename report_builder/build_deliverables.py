@@ -27,12 +27,12 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "output/report"
 DATA = ROOT / "ubuntu/experiments/results"
 TEAM = [
-    ("عبدالحميد أحمد", "921230064"),
-    ("عبدالرحمن أحمد محمد محمد", "921230066"),
-    ("عبدالرحمن أحمد فؤاد", "921230065"),
-    ("عبدالرحمن عمرو عبدالحليم", "921230069"),
-    ("صهيب وائل محمد", "921230061"),
-    ("عبدالرحمن صلاح الدين يحي", "921230068"),
+    ("عبدالحميد أحمد", "1"),
+    ("عبدالرحمن أحمد محمد محمد", "2"),
+    ("عبدالرحمن أحمد فؤاد", "3"),
+    ("عبدالرحمن عمرو عبدالحليم", "4"),
+    ("صهيب وائل محمد", "5"),
+    ("عبدالرحمن صلاح الدين يحي", "6"),
 ]
 
 
@@ -84,7 +84,7 @@ def update_cover(doc):
     table.autofit = False
     table.columns[0].width = Inches(1.7)
     table.columns[1].width = Inches(3.6)
-    table.rows[0].cells[0].text = 'Student ID'
+    table.rows[0].cells[0].text = 'No.'
     table.rows[0].cells[1].text = 'الاسم'
     for name, student_id in TEAM:
         row = table.add_row()
@@ -464,9 +464,9 @@ def update_reports(data, plots):
         elif text.startswith('For the fat-tree, use fattree4 for both'):
             p.text = 'For the fat-tree, use fattree instead of grid in the controller and network launchers. Expect 20 switches, 32 inter-switch links and 240/240 directed ping replies in a successful test. The five-run iperf3 command and complete demo sequence are in ubuntu/README.md. Results stay under experiments/results/. Stop Mininet with exit, then stop the controller and dashboard with Ctrl+C.'
         elif text.startswith('The repository count is a snapshot before assembly'):
-            p.text = 'The six-member team and student IDs are listed on the cover as supplied by the team. The local Git count is a dated snapshot of version history. A shared commit identity cannot establish the division of work among students. Per-member contribution allocation remains to be supplied before submission.'
-        elif text.startswith('The six-member team and student IDs'):
-            p.text = 'The six-member team and student IDs are listed on the cover as supplied by the team. The local Git count is a dated snapshot of version history. A shared commit identity cannot establish the division of work among students. Per-member contribution allocation remains to be supplied before submission.'
+            p.text = 'The six-member team are listed on the cover as supplied by the team. The local Git count is a dated snapshot of version history. A shared commit identity cannot establish the division of work among students. Per-member contribution allocation remains to be supplied before submission.'
+        elif text.startswith('The six-member team'):
+            p.text = 'The six-member team are listed on the cover as supplied by the team. The local Git count is a dated snapshot of version history. A shared commit identity cannot establish the division of work among students. Per-member contribution allocation remains to be supplied before submission.'
     count = subprocess.run(['git', 'rev-list', '--count', 'HEAD'], cwd=ROOT,
                            capture_output=True, text=True, check=False).stdout.strip()
     contributions = next(t for t in combined.tables if t.cell(0, 0).text == 'Record')

@@ -231,14 +231,12 @@ The adopted Ubuntu check recorded 59 tests: 16 logic, 18 calibration diagnostics
 
 Course coordinator: **Prof. Ahmed M. Abdelhaleem**, as stated in the original course assignment.
 
-| الاسم | Student ID |
-| --- | --- |
-| عبدالحميد أحمد | 921230064 |
-| عبدالرحمن أحمد محمد محمد | 921230066 |
-| عبدالرحمن أحمد فؤاد | 921230065 |
-| عبدالرحمن عمرو عبدالحليم | 921230069 |
-| صهيب وائل محمد | 921230061 |
-| عبدالرحمن صلاح الدين يحي | 921230068 |
+- عبدالحميد أحمد
+- عبدالرحمن أحمد محمد محمد
+- عبدالرحمن أحمد فؤاد
+- عبدالرحمن عمرو عبدالحليم
+- صهيب وائل محمد
+- عبدالرحمن صلاح الدين يحي
 
 ## Repository layout
 
